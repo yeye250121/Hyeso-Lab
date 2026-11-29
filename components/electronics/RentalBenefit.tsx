@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, ChevronDown, ChevronRight, HelpCircle, Loader2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, HelpCircle, Loader2 } from 'lucide-react';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import SuccessOverlay from '@/components/shared/SuccessOverlay';
@@ -145,34 +145,6 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
         </section>
       </div>
 
-      {/* 왜 더 주는지 */}
-      <section className="bg-[#f9fafb] py-14">
-        <div className={col}>
-          <h2 className="text-[22px] leading-[1.4] font-bold break-keep">
-            어디서 해도 렌탈료는 같아요
-            <br />
-            <span className="text-[var(--action-primary)]">혜택</span>만 달라요
-          </h2>
-          <p className="mt-2 text-[14px] text-[#6b7684] break-keep">광고비와 중간 마진을 쓰지 않고 혜택으로 돌려드려요.</p>
-          <CompareChart word="혜택" />
-
-          <div className="mt-5 rounded-[20px] bg-white p-5 ring-[1.5px] ring-[var(--action-primary)]">
-            <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full bg-[#fff1f5] flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-5 h-5 text-[var(--action-primary)]" />
-              </span>
-              <div>
-                <p className="text-[13px] text-[#6b7684]">혜택연구소보다 더 주는 곳이 있다면</p>
-                <p className="text-[19px] font-bold">
-                  차액의 <span className="text-[var(--action-primary)]">120%</span>를 보상해요
-                </p>
-              </div>
-            </div>
-            <p className="mt-3 text-[12px] leading-[1.6] text-[#8b95a1] break-keep">같은 모델·약정·관리·할인 조건 기준이에요. 프로모션에 따라 렌탈료가 달라질 수 있어요.</p>
-          </div>
-        </div>
-      </section>
-
       {/* 상담 폼 */}
       <section ref={formRef} className="py-14 scroll-mt-16" data-testid="benefit-form">
         <div className={col}>
@@ -181,7 +153,6 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
             <br />
             상담으로 확인하세요
           </h2>
-          <p className="mt-2 text-[14px] text-[#6b7684]">필요한 가전만 고르세요. 모델명은 몰라도 괜찮아요.</p>
 
           <div className="mt-8 flex items-baseline justify-between">
             <p className="text-[15px] font-semibold">어떤 가전이 필요하세요?</p>
@@ -208,7 +179,6 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
 
           <label className="mt-7 block text-[13px] text-[#6b7684]" htmlFor="benefit-phone">연락처</label>
           <input id="benefit-phone" type="tel" inputMode="numeric" autoComplete="tel" value={phone} onChange={(e) => setPhone(formatPhone(e.target.value))} placeholder="휴대폰 번호" data-testid="benefit-phone" className="mt-1.5 w-full h-14 rounded-2xl bg-[#f4f5f7] px-4 text-[16px] outline-none focus:ring-[1.5px] focus:ring-[var(--action-primary)] placeholder:text-[#b0b8c1]" />
-          <p className="mt-1.5 text-[12px] text-[#8b95a1]">이름은 묻지 않아요.</p>
 
           <div className="mt-3 rounded-2xl bg-[#f4f5f7] px-4 py-3">
             <div className="flex items-center justify-between">
@@ -250,6 +220,19 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
             {submitting && <Loader2 className="w-5 h-5 animate-spin" />} 무료 상담 신청하기
           </button>
           <p className="mt-3 text-center text-[12px] text-[#8b95a1]">상담 신청만으로 계약되지 않아요</p>
+        </div>
+      </section>
+
+      {/* 왜 더 주는지 */}
+      <section className="bg-[#f9fafb] py-14">
+        <div className={col}>
+          <h2 className="text-[22px] leading-[1.4] font-bold break-keep">
+            어디서 해도 렌탈료는 같아요
+            <br />
+            <span className="text-[var(--action-primary)]">혜택</span>만 달라요
+          </h2>
+          <p className="mt-2 text-[14px] text-[#6b7684] break-keep">광고비와 중간 마진을 쓰지 않고 혜택으로 돌려드려요.</p>
+          <CompareChart word="혜택" />
         </div>
       </section>
 
