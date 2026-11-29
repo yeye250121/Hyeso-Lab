@@ -49,6 +49,8 @@ const open = async (page: Page, url: string) => {
   await page.waitForLoadState('networkidle')
   // 세션 확인 뒤 목록을 불러오므로 "불러오는 중" 이 사라질 때까지 기다린다
   await expect(page.locator('main')).not.toContainText('불러오는 중', { timeout: 15000 })
+  // 목록은 처음 불러오는 동안 스켈레톤을 보여준다. 스켈레톤이 걷힌 뒤에 데이터를 센다
+  await expect(page.locator('main .skel-in')).toHaveCount(0, { timeout: 15000 })
 }
 
 test.describe('오너 콘솔 (모바일)', () => {

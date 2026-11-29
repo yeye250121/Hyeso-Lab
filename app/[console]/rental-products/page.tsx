@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { ListSkeleton, TableSkeleton } from '@/components/admin/Skeleton'
 import Image from 'next/image'
 import { ExternalLink, ImagePlus, RefreshCw } from 'lucide-react'
 import { FilterRow, SearchForm, selectCls } from '@/components/admin/ui/Filters'
@@ -161,7 +162,7 @@ export default function RentalProductsPage() {
 
         {/* 모바일: 건당 카드 */}
         <ul className="md:hidden space-y-2.5" data-testid="product-cards">
-          {loading && <li className="rounded-card bg-bg-card px-5 py-10 text-center text-small text-text-secondary">불러오는 중…</li>}
+          {loading && <ListSkeleton card="rounded-card" />}
           {!loading && filtered.length === 0 && <li className="rounded-card bg-bg-card px-5 py-10 text-center text-small text-text-secondary">조건에 맞는 상품이 없습니다.</li>}
           {!loading &&
             filtered.slice(0, visible).map((p) => (
@@ -207,9 +208,7 @@ export default function RentalProductsPage() {
               </tr>
             </thead>
             <tbody>
-              {loading && (
-                <tr><td colSpan={6} className="px-4 py-12 text-center text-text-secondary">불러오는 중…</td></tr>
-              )}
+              {loading && <TableSkeleton cols={6} pad="px-4" />}
               {!loading && filtered.length === 0 && (
                 <tr><td colSpan={6} className="px-4 py-12 text-center text-text-secondary">조건에 맞는 상품이 없습니다.</td></tr>
               )}

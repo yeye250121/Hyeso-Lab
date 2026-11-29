@@ -566,6 +566,8 @@ body {
 
 /* ===== 메인 홈 ===== */
 .home-root { font-family: 'Pretendard Variable', Pretendard, var(--font-noto-sans-kr), sans-serif; }
+/* 메인은 스크롤 연동 연출·지연 로딩이 많아 브라우저의 스크롤 위치 자동 보정(scroll anchoring)이 엉뚱하게 튈 수 있다. 끈다 */
+html:has(.home-root), .home-root { overflow-anchor: none; }
 .home-root :focus-visible { outline: 2px solid #ff8fab; outline-offset: 3px; }
 /* 모바일 하단 고정 CTA 바가 마지막 CTA 슬롯에 도킹하므로, JS 가 붙은 뒤에는 슬롯 안 링크를 숨긴다 */
 @media (max-width: 1023px) { .home-root [data-testid="final-cta-slot"][data-js] a { visibility: hidden; } }
@@ -622,3 +624,10 @@ html[data-landing-theme='dark'] .landing-root {
 .landing-root[data-theme='dark'] .l-dark, html[data-landing-theme='dark'] .landing-root .l-dark { display: block; }
 /* 흰 배경 제품 사진은 다크에서 흰 네모로 뜨지 않게 살짝 눌러준다 */
 .landing-root[data-theme='dark'] img[data-product], html[data-landing-theme='dark'] .landing-root img[data-product] { filter: brightness(0.92); }
+
+/* ===== 스켈레톤(콘솔 공용) ===== */
+@keyframes skelPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes skelIn { from { opacity: 0; } to { opacity: 1; } }
+.skel { animation: skelPulse 1.6s ease-in-out infinite; }
+.skel-in { animation: skelIn 0.2s ease-out 0.15s both; }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } .skel-in { animation: none; } }

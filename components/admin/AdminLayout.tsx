@@ -9,6 +9,7 @@ import api from '@/lib/admin/api'
 import Sidebar from './Sidebar'
 import { useConsole } from '@/lib/admin/useConsole'
 import PushRegistrar from '@/components/admin/PushRegistrar'
+import { PageSkeleton } from '@/components/admin/Skeleton'
 import { useSidebarStore } from '@/lib/admin/sidebarStore'
 import { Menu, X } from 'lucide-react'
 
@@ -32,6 +33,9 @@ export default function AdminLayout({ children, wide = false }: AdminLayoutProps
     // 다크모드는 없앴다. 예전에 저장된 설정이 남아 있어도 적용하지 않는다.
     document.documentElement.classList.remove('dark')
     try { localStorage.removeItem('theme') } catch { /* ignore */ }
+    // 이미 로그인 정보가 저장돼 있으면 화면을 바로 그리고, 세션 확인은 뒤에서 한다(실패하면 로그인으로).
+    // 페이지를 옮길 때마다 화면 전체가 스피너로 바뀌던 것을 없앤다. 데이터 API 는 서버에서 따로 인증하므로 안전하다.
+    if (useAuthStore.getState().admin) setIsChecking(false)
     const verifySession = async () => {
       try {
         const response = await api.get('/admin/auth/session')
@@ -44,14 +48,6 @@ export default function AdminLayout({ children, wide = false }: AdminLayoutProps
 
     verifySession()
   }, [])
-
-  if (isChecking) {
-    return (
-      <div className="min-h-screen bg-bg-primary flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-action-primary border-t-transparent rounded-full animate-spin" />
-      </div>
-    )
-  }
 
   return (
     <div className="min-h-screen bg-bg-primary">
@@ -104,8 +100,8 @@ export default function AdminLayout({ children, wide = false }: AdminLayoutProps
 
       {/* 메인 콘텐츠 */}
       <main className={`${collapsed ? 'lg:ml-0' : 'lg:ml-[224px]'} pt-16 lg:pt-0 min-h-screen`}>
-        <div className={`${wide ? 'max-w-[1610px]' : 'max-w-[1240px]'} mx-auto p-5 lg:px-10 lg:py-8 ${collapsed ? 'lg:pt-[72px]' : ''}`}>{children}</div>
-        <PushRegistrar />
+        <div className={`${wide ? 'max-w-[1610px]' : 'max-w-[1240px]'} mx-auto p-5 lg:px-10 lg:py-8 ${collapsed ? 'lg:pt-[72px]' : ''}`}>{isChecking ? <PageSkeleton /> : children}</div>
+        {!isChecking && <PushRegistrar />}
       </main>
     </div>
   )

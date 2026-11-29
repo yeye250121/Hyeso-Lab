@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { ListSkeleton, TableSkeleton } from '@/components/admin/Skeleton'
 import { RefreshCw } from 'lucide-react'
 import api from '@/lib/admin/api'
 import { LEAD_STATUS, SERVICE_LABEL, formatDateTime } from '@/components/admin/labels'
@@ -49,7 +50,7 @@ export default function MarketerLeads() {
 
       {/* 모바일: 건당 카드 */}
       <ul className="md:hidden space-y-2.5" data-testid="marketer-lead-cards">
-        {loading && <li className="rounded-2xl bg-bg-card px-5 py-10 text-center text-[13px] text-text-secondary">불러오는 중…</li>}
+        {loading && <ListSkeleton card="rounded-2xl" />}
         {!loading && rows.length === 0 && <li className="rounded-2xl bg-bg-card px-5 py-10 text-center text-[13px] text-text-secondary">조건에 맞는 상담이 없어요.</li>}
         {!loading && rows.map((r) => {
           const st = LEAD_STATUS[r.status] ?? LEAD_STATUS.new
@@ -88,7 +89,7 @@ export default function MarketerLeads() {
             </tr>
           </thead>
           <tbody>
-            {loading && <tr><td colSpan={5} className="px-5 py-12 text-center text-text-secondary">불러오는 중…</td></tr>}
+            {loading && <TableSkeleton cols={5} pad="px-5" />}
             {!loading && rows.length === 0 && <tr><td colSpan={5} className="px-5 py-12 text-center text-text-secondary">조건에 맞는 상담이 없어요.</td></tr>}
             {!loading && rows.map((r) => {
               const st = LEAD_STATUS[r.status] ?? LEAD_STATUS.new

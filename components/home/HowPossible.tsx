@@ -10,9 +10,12 @@ export default function HowPossible() {
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'center 45%'] })
   const p = reduce ? { get: () => 1 } : scrollYProgress
-  const ad = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [96, 0])
-  const margin = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [56, 0])
-  const ours = useTransform(scrollYProgress, [0, 1], reduce ? [232, 232] : [80, 232])
+  // 높이(height)를 스크롤마다 바꾸면 매 프레임 레이아웃이 다시 계산돼 모바일(특히 iOS)에서 스크롤이 튄다.
+  // 크기는 고정하고 clip-path·opacity 로만 줄이고 늘린다(레이아웃 변화 0).
+  const adClip = useTransform(scrollYProgress, [0, 1], reduce ? ['inset(100% 0 0 0 round 12px)', 'inset(100% 0 0 0 round 12px)'] : ['inset(0% 0 0 0 round 12px)', 'inset(100% 0 0 0 round 12px)'])
+  const marginClip = useTransform(scrollYProgress, [0, 1], reduce ? ['inset(100% 0 0 0 round 12px)', 'inset(100% 0 0 0 round 12px)'] : ['inset(0% 0 0 0 round 12px)', 'inset(100% 0 0 0 round 12px)'])
+  const fade = useTransform(scrollYProgress, [0, 0.9], reduce ? [0, 0] : [1, 0])
+  const oursClip = useTransform(scrollYProgress, [0, 1], reduce ? ['inset(0% 0 0 0 round 12px)', 'inset(0% 0 0 0 round 12px)'] : [`inset(${((232 - 80) / 232) * 100}% 0 0 0 round 12px)`, 'inset(0% 0 0 0 round 12px)'])
   void p
   return (
     <section className="bg-[#191f28] text-white mt-24 lg:mt-40">
@@ -25,12 +28,12 @@ export default function HowPossible() {
         <div ref={ref} className="rounded-[24px] bg-white/[0.06] ring-1 ring-white/10 p-6 lg:p-8">
           <div className="grid grid-cols-2 gap-8 items-end h-[280px]">
             <div className="flex flex-col justify-end gap-1.5 h-full">
-              <motion.div style={{ height: ad }} className="rounded-xl bg-white/10 overflow-hidden flex items-center justify-center text-[12px] text-white/90">광고비</motion.div>
-              <motion.div style={{ height: margin }} className="rounded-xl bg-white/10 overflow-hidden flex items-center justify-center text-[12px] text-white/90">중간 마진</motion.div>
+              <motion.div style={{ clipPath: adClip, opacity: fade }} className="h-[96px] rounded-xl bg-white/10 flex items-center justify-center text-[12px] text-white/90">광고비</motion.div>
+              <motion.div style={{ clipPath: marginClip, opacity: fade }} className="h-[56px] rounded-xl bg-white/10 flex items-center justify-center text-[12px] text-white/90">중간 마진</motion.div>
               <div className="h-[80px] rounded-xl bg-white/25 flex items-center justify-center text-[13px] font-medium">사은품</div>
             </div>
             <div className="flex flex-col justify-end h-full">
-              <motion.div style={{ height: ours }} className="rounded-xl bg-[#ff8fab] text-[#191f28] flex items-center justify-center text-[14px] font-semibold shadow-[0_12px_30px_rgba(255,143,171,0.35)]">사은품</motion.div>
+              <motion.div style={{ clipPath: oursClip }} className="h-[232px] rounded-xl bg-[#ff8fab] text-[#191f28] flex items-end justify-center pb-7 text-[14px] font-semibold">사은품</motion.div>
             </div>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-8 text-center text-[13px]"><span className="text-white/75">다른 곳</span><span className="font-semibold">혜택연구소</span></div>

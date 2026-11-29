@@ -1,6 +1,7 @@
 'use client'
 
 import { Suspense, useCallback, useEffect, useState } from 'react'
+import { ListSkeleton, TableSkeleton } from '@/components/admin/Skeleton'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { ChevronRight, Eye, EyeOff, RefreshCw } from 'lucide-react'
@@ -173,7 +174,7 @@ function ApplicationsInner() {
 
         {/* 모바일: 건당 카드 */}
         <ul className="md:hidden space-y-2.5" data-testid="app-cards">
-          {loading && <li className="rounded-card bg-bg-card px-5 py-10 text-center text-small text-text-secondary">불러오는 중…</li>}
+          {loading && <ListSkeleton card="rounded-card" />}
           {!loading && rows.length === 0 && <li className="rounded-card bg-bg-card px-5 py-10 text-center text-small text-text-secondary">조건에 맞는 신청서가 없습니다.</li>}
           {!loading &&
             rows.map((r) => (
@@ -214,9 +215,7 @@ function ApplicationsInner() {
               </tr>
             </thead>
             <tbody>
-              {loading && (
-                <tr><td colSpan={8} className="px-4 py-12 text-center text-text-secondary">불러오는 중…</td></tr>
-              )}
+              {loading && <TableSkeleton cols={8} pad="px-4" />}
               {!loading && rows.length === 0 && (
                 <tr><td colSpan={8} className="px-4 py-12 text-center text-text-secondary">조건에 맞는 신청서가 없습니다.</td></tr>
               )}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { ListSkeleton, TableSkeleton } from '@/components/admin/Skeleton'
 import Link from 'next/link'
 import { ChevronRight, Phone, RefreshCw } from 'lucide-react'
 import AdminLayout from '@/components/admin/AdminLayout'
@@ -162,7 +163,7 @@ function AdminLeadsPage() {
 
         {/* 모바일: 건당 카드. 누르면 상세 시트 */}
         <ul className="md:hidden space-y-2.5" data-testid="lead-cards">
-          {loading && <li className="rounded-card bg-bg-card px-5 py-10 text-center text-small text-text-secondary">불러오는 중…</li>}
+          {loading && <ListSkeleton card="rounded-card" />}
           {!loading && leads.length === 0 && <li className="rounded-card bg-bg-card px-5 py-10 text-center text-small text-text-secondary">조건에 맞는 상담 신청이 없습니다.</li>}
           {!loading &&
             leads.map((l) => (
@@ -204,9 +205,7 @@ function AdminLeadsPage() {
               </tr>
             </thead>
             <tbody>
-              {loading && (
-                <tr><td colSpan={7} className="px-4 py-12 text-center text-text-secondary">불러오는 중…</td></tr>
-              )}
+              {loading && <TableSkeleton cols={7} pad="px-4" />}
               {!loading && leads.length === 0 && (
                 <tr><td colSpan={7} className="px-4 py-12 text-center text-text-secondary">조건에 맞는 상담 신청이 없습니다.</td></tr>
               )}

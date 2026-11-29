@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { ListSkeleton, TableSkeleton } from '@/components/admin/Skeleton'
 import { ChevronDown } from 'lucide-react'
 import api from '@/lib/admin/api'
 import Avatar from '@/components/admin/Avatar'
@@ -113,7 +114,7 @@ export default function MembersPage() {
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
         {/* 모바일: 구성원별 카드. 누르면 역할·전화·알림 설정이 펼쳐진다 */}
         <ul className="md:hidden space-y-2.5" data-testid="member-cards">
-          {loading && <li className="rounded-2xl bg-bg-card px-5 py-10 text-center text-[13px] text-text-secondary">불러오는 중…</li>}
+          {loading && <ListSkeleton card="rounded-2xl" />}
           {!loading &&
             list.map((m) => {
               const open = expanded === m.id
@@ -168,7 +169,7 @@ export default function MembersPage() {
               </tr>
             </thead>
             <tbody>
-              {loading && <tr><td colSpan={6} className="px-5 py-12 text-center text-text-secondary">불러오는 중…</td></tr>}
+              {loading && <TableSkeleton cols={6} pad="px-5" />}
               {!loading &&
                 list.map((m) => (
                   <tr key={m.id} className="border-b border-border last:border-0">
