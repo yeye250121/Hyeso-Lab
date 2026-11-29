@@ -158,7 +158,7 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
       {/* 상담 폼 */}
       <section ref={formRef} className="py-14 scroll-mt-16" data-testid="benefit-form">
         <div className={col}>
-          <h2 className="text-[20px] leading-[1.4] font-bold break-keep">
+          <h2 className="text-[20px] md:text-[24px] leading-[1.4] font-bold break-keep">
             내게 맞는 혜택,
             <br />
             상담으로 확인하세요
@@ -233,7 +233,7 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
       {/* 왜 더 주는지 */}
       <section className="bg-[#f9fafb] py-14">
         <div className={col}>
-          <h2 className="text-[22px] leading-[1.4] font-bold break-keep">
+          <h2 className="text-[20px] md:text-[22px] leading-[1.4] font-bold break-keep">
             어디서 해도 렌탈료는 같아요
             <br />
             <span className="text-[var(--action-primary)]">혜택</span>만 달라요
