@@ -7,11 +7,11 @@ import { ChevronRight } from 'lucide-react';
 // - 문구는 왼쪽 아래 흰 글자 + 옅은 검정 그라데이션. 누르면 상담 신청.
 export default function PromoBanner() {
   return (
-    <Link href="/apply" data-testid="promo-banner" className="group relative block h-[340px] lg:h-[380px] rounded-3xl overflow-hidden bg-[#f6e9ee]">
+    <Link href="/apply" data-testid="promo-banner" className="group relative block h-[340px] lg:h-[380px] rounded-3xl overflow-hidden bg-[#f6dadc]">
       <picture>
-        <source media="(max-width: 639px)" srcSet="/electronics/hero-banner-m.webp" />
+        <source media="(max-width: 639px)" srcSet="/electronics/hero-banner-2-m.webp" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/electronics/hero-banner.webp" alt="정수기와 공기청정기" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-[50%_0%] sm:object-[70%_50%] lg:object-center" />
+        <img src="/electronics/hero-banner-2.webp" alt="정수기와 공기청정기" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-[50%_0%] sm:object-[70%_50%] lg:object-center" />
       </picture>
       {/* 흰 글자가 읽히도록 아래에서 위로 옅은 검정 그라데이션 */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black/45 via-black/20 to-transparent" />
