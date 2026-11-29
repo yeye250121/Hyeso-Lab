@@ -356,7 +356,7 @@ export default function PartnerLanding({
 }
 
 // 광고비·마진 vs 지원금 비교 그래프. 화면에 들어오면 막대가 아래에서 자라고, 120% 배지가 떠오른다.
-function CompareChart() {
+export function CompareChart() {
   const ref = useRef<HTMLDivElement>(null)
   const [grow, setGrow] = useState(false)
   useEffect(() => {

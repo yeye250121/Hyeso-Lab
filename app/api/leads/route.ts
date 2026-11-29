@@ -29,6 +29,9 @@ const bodySchema = z.object({
   contractMonths: z.number().int().positive().max(240).nullable().optional(),
   careType: z.string().trim().max(20).nullable().optional(),
 
+  /** 지원금 상담 페이지(/electronics/benefit)에서 고른 관심 가전 이름들 */
+  interests: z.array(z.string().trim().min(1).max(20)).max(8).optional(),
+
   referrerUrl: z.string().trim().max(500).nullable().optional(),
   marketerCode: z.string().trim().max(40).optional(),
   /** 파트너 랜딩 1차 여과 답변: 처음(new) / 쓰는 중(existing) */
@@ -112,6 +115,11 @@ export async function POST(request: NextRequest) {
     if (parsed.marketerCode) {
       const { data: m } = await supabaseAdmin.from('admin_users').select('unique_code').eq('unique_code', parsed.marketerCode).maybeSingle()
       if (m) marketerCode = m.unique_code as string
+    }
+
+    // 상품 없이 관심 가전만 고른 접수: 콘솔·명세서에 그대로 보이도록 스냅샷에 남긴다
+    if (parsed.service === 'electronics' && !productId && parsed.interests?.length) {
+      snapshot = { displayName: `관심 가전: ${parsed.interests.join(', ')}`, interests: parsed.interests, capturedAt: new Date().toISOString() }
     }
 
     const row = {

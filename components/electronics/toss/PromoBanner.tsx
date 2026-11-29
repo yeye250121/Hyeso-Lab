@@ -7,7 +7,7 @@ import { ChevronRight } from 'lucide-react';
 // - 문구는 왼쪽 아래 흰 글자 + 옅은 검정 그라데이션. 누르면 상담 신청.
 export default function PromoBanner() {
   return (
-    <Link href="/apply" data-testid="promo-banner" className="group relative block h-[340px] lg:h-[380px] rounded-3xl overflow-hidden bg-[#f6dadc]">
+    <Link href="/electronics/benefit" data-testid="promo-banner" className="group relative block h-[340px] lg:h-[380px] rounded-3xl overflow-hidden bg-[#f6dadc]">
       <picture>
         <source media="(max-width: 639px)" srcSet="/electronics/hero-banner-2-m.webp" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
