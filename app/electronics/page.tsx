@@ -1,4 +1,3 @@
-import { Headset, Heart, LayoutGrid, Sparkles } from 'lucide-react';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import FaqSection from '@/components/shared/FaqSection';
@@ -7,7 +6,6 @@ import { getAllProducts, getCategoryTree } from '@/lib/electronicsApi';
 import ShopGnb from '@/components/electronics/toss/ShopGnb';
 import { buildGnbTabs } from '@/components/electronics/toss/gnbTabs';
 import PromoBanner from '@/components/electronics/toss/PromoBanner';
-import CircleShortcuts from '@/components/electronics/toss/CircleShortcuts';
 import Best4, { type Best4Tab } from '@/components/electronics/toss/Best4';
 import { POPULAR_CATEGORY_SLUGS } from '@/components/electronics/popularCategories';
 import CategoryTiles from '@/components/electronics/toss/CategoryTiles';
@@ -19,13 +17,6 @@ export const metadata = {
   title: '가전 렌탈 | 혜택 연구소',
   description: '정수기·공기청정기·비데까지, 약정과 관리방법에 따라 실제로 월 얼마인지 비교해 보세요.',
 };
-
-const SHORTCUTS = [
-  { label: '상담 신청', href: '/apply', icon: Headset },
-  { label: '전체 카테고리', href: '/electronics/category', icon: LayoutGrid },
-  { label: '찜 목록', href: '/electronics/wishlist', icon: Heart },
-  { label: '인기 정수기', href: '/electronics/water-purifier', icon: Sparkles },
-];
 
 export default async function ElectronicsHubPage() {
   const [tabs, tree, products] = await Promise.all([
@@ -88,8 +79,9 @@ export default async function ElectronicsHubPage() {
           <PromoBanner />
         </section>
 
+        {/* 배너 바로 아래 카테고리 타일(바로가기 4개는 없앴다) */}
         <section className="pt-8">
-          <CircleShortcuts items={SHORTCUTS} />
+          <CategoryTiles categories={categories} />
         </section>
 
         {best4Tabs.length > 0 && (
@@ -97,11 +89,6 @@ export default async function ElectronicsHubPage() {
             <Best4 tabs={best4Tabs} />
           </div>
         )}
-
-        <section className="pt-14">
-          <h2 className="text-xl font-bold text-[#333d4b] mb-5">카테고리</h2>
-          <CategoryTiles categories={categories} />
-        </section>
 
         <FaqSection items={RENTAL_FAQ} className="pt-16" />
       </main>
