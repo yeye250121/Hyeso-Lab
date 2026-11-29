@@ -9,7 +9,8 @@ import { useWishlist } from './useWishlist';
 // 탭은 가로 스크롤(활성 = 회색 알약)이다. sticky 라 스크롤해도 남는다.
 export type GnbTab = { label: string; href: string };
 
-export default function ShopGnb({ tabs }: { tabs: GnbTab[] }) {
+// hideTabsOnDesktop: 허브(가전 홈)는 데스크톱에서 탭 줄을 숨긴다(모바일은 그대로)
+export default function ShopGnb({ tabs, hideTabsOnDesktop = false }: { tabs: GnbTab[]; hideTabsOnDesktop?: boolean }) {
   const pathname = usePathname();
   const { count } = useWishlist();
 
@@ -56,7 +57,7 @@ export default function ShopGnb({ tabs }: { tabs: GnbTab[] }) {
         {/* 카테고리 탭 */}
         <nav
           data-testid="gnb-tabs"
-          className="flex items-center gap-1 -mx-2 px-2 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+          className={`${hideTabsOnDesktop ? 'flex lg:hidden' : 'flex'} items-center gap-1 -mx-2 px-2 overflow-x-auto pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]`}
         >
           {tabs.map((tab) => {
             const active = isActive(tab.href);

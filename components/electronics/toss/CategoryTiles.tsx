@@ -30,7 +30,7 @@ export default function CategoryTiles({ categories }: { categories: CategoryNode
             <Link href={`/electronics/${c.slug}`} className="group flex flex-col items-center gap-2">
               <span className={`relative w-full ${tile}`}>
                 {c.icon_url ? (
-                  <Image src={c.icon_url} alt="" fill sizes="(min-width: 1024px) 140px, 25vw" className="object-contain p-3 mix-blend-multiply" />
+                  <Image src={c.icon_url} alt="" fill sizes="(min-width: 1024px) 140px, 25vw" className="object-contain p-3 scale-[0.8] mix-blend-multiply" />
                 ) : (
                   <Icon className="w-8 h-8 text-gray-400" strokeWidth={1.4} />
                 )}

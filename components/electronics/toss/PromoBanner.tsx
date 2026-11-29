@@ -16,7 +16,7 @@ export default function PromoBanner() {
       {/* 흰 글자가 읽히도록 아래에서 위로 옅은 검정 그라데이션 */}
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black/45 via-black/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 px-6 pb-7 sm:px-10 sm:pb-10 lg:px-12 lg:pb-12">
-        <p className="text-[24px] lg:text-[32px] font-bold text-white leading-[1.3] tracking-[-0.01em] whitespace-nowrap [text-shadow:0_1px_8px_rgba(0,0,0,0.18)]">내 지원금 눌러서 받기</p>
+        <p className="text-[24px] lg:text-[32px] font-bold text-white leading-[1.3] tracking-[-0.01em] whitespace-nowrap [text-shadow:0_1px_8px_rgba(0,0,0,0.18)]">내 혜택 눌러서 받기</p>
         <p className="mt-2 inline-flex items-center gap-0.5 text-[14px] lg:text-[16px] font-medium text-white/90">당일 현금으로 받으세요 <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" /></p>
       </div>
     </Link>

@@ -72,7 +72,7 @@ export default async function ElectronicsHubPage() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
-      <ShopGnb tabs={tabs} />
+      <ShopGnb tabs={tabs} hideTabsOnDesktop />
 
       <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 pb-24">
         <section className="pt-4">
