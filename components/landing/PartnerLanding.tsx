@@ -356,7 +356,7 @@ export default function PartnerLanding({
 }
 
 // 광고비·마진 vs 지원금 비교 그래프. 화면에 들어오면 막대가 아래에서 자라고, 120% 배지가 떠오른다.
-export function CompareChart() {
+export function CompareChart({ word = '지원금' }: { word?: string } = {}) {
   const ref = useRef<HTMLDivElement>(null)
   const [grow, setGrow] = useState(false)
   useEffect(() => {
@@ -378,7 +378,7 @@ export function CompareChart() {
         <div className="flex flex-col justify-end gap-1 h-full">
           {seg(52, 'bg-[var(--l-sub,#f2f4f6)] text-[var(--l-faint,#b0b8c1)]', '광고비', 0)}
           {seg(36, 'bg-[var(--l-sub,#f2f4f6)] text-[var(--l-faint,#b0b8c1)]', '중간 마진', 80)}
-          {seg(64, 'bg-[var(--l-line-strong,#d1d6db)] text-[var(--l-text-3,#4e5968)] font-medium', '지원금', 160)}
+          {seg(64, 'bg-[var(--l-line-strong,#d1d6db)] text-[var(--l-text-3,#4e5968)] font-medium', word, 160)}
         </div>
         {/* 혜택연구소: 전부 지원금 + 보상 배지 */}
         <div className="relative flex flex-col justify-end gap-1 h-full">
@@ -386,7 +386,7 @@ export function CompareChart() {
             <span className="text-[var(--action-primary)]">+</span> 차액 × 120%
             <span className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-2 h-2 rotate-45 bg-[#191f28]" />
           </div>
-          {seg(152, 'bg-gradient-to-t from-[#ff7096] to-[#ff9fb8] text-white font-semibold text-[13px] shadow-[0_8px_20px_rgba(255,143,171,0.35)]', '지원금', 240)}
+          {seg(152, 'bg-gradient-to-t from-[#ff7096] to-[#ff9fb8] text-white font-semibold text-[13px] shadow-[0_8px_20px_rgba(255,143,171,0.35)]', word, 240)}
         </div>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-5 text-center text-[12px]">
@@ -395,8 +395,8 @@ export function CompareChart() {
       </div>
       <div className="mt-4 pt-3 border-t border-[var(--l-sub,#f2f4f6)] flex items-center justify-center gap-4 text-[11px] text-[var(--l-muted-2,#8b95a1)]">
         <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-[3px] bg-[var(--l-sub,#f2f4f6)] border border-[var(--l-line,#e5e8eb)]" /> 광고비 · 마진</span>
-        <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-[3px] bg-[var(--l-line-strong,#d1d6db)]" /> 지원금</span>
-        <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-[3px] bg-[var(--action-primary)]" /> 혜택연구소 지원금</span>
+        <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-[3px] bg-[var(--l-line-strong,#d1d6db)]" /> {word}</span>
+        <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-[3px] bg-[var(--action-primary)]" /> 혜택연구소 {word}</span>
       </div>
     </div>
   )

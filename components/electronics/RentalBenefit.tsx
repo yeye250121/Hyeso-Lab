@@ -133,15 +133,15 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
           <h1 className="mt-3 text-[30px] leading-[1.35] font-bold tracking-[-0.02em] break-keep">
             같은 제품, 같은 비용.
             <br />
-            지원금은 <span className="text-[var(--action-primary)]">더 많이</span>
+            혜택은 <span className="text-[var(--action-primary)]">더 많이</span>
           </h1>
           <button type="button" onClick={scrollToForm} data-testid="benefit-hero-cta" className="mt-7 w-full h-14 rounded-2xl bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] text-white text-[17px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors">
-            내 지원금 확인하기 <ArrowRight className="w-5 h-5" />
+            내 혜택 확인하기 <ArrowRight className="w-5 h-5" />
           </button>
           <Link href="/electronics" className="mt-4 inline-flex items-center gap-0.5 text-[14px] text-[#6b7684] hover:text-[#333d4b]">
             직접 상품 비교하기 <ChevronRight className="w-4 h-4" />
           </Link>
-          <Image src="/landing/rental-lineup.webp" alt="렌탈할 수 있는 가전" width={1200} height={839} priority className="mt-6 w-full h-auto" />
+          <Image src="/landing/rental-lineup.webp" alt="렌탈할 수 있는 가전" width={1200} height={839} priority className="mt-6 w-[70%] mx-auto h-auto" />
         </section>
       </div>
 
@@ -151,10 +151,10 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
           <h2 className="text-[22px] leading-[1.4] font-bold break-keep">
             어디서 해도 렌탈료는 같아요
             <br />
-            <span className="text-[var(--action-primary)]">지원금</span>만 달라요
+            <span className="text-[var(--action-primary)]">혜택</span>만 달라요
           </h2>
-          <p className="mt-2 text-[14px] text-[#6b7684] break-keep">광고비와 중간 마진을 쓰지 않고 지원금으로 돌려드려요.</p>
-          <CompareChart />
+          <p className="mt-2 text-[14px] text-[#6b7684] break-keep">광고비와 중간 마진을 쓰지 않고 혜택으로 돌려드려요.</p>
+          <CompareChart word="혜택" />
 
           <div className="mt-5 rounded-[20px] bg-white p-5 ring-[1.5px] ring-[var(--action-primary)]">
             <div className="flex items-center gap-3">
@@ -177,7 +177,7 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
       <section ref={formRef} className="py-14 scroll-mt-16" data-testid="benefit-form">
         <div className={col}>
           <h2 className="text-[24px] leading-[1.4] font-bold break-keep">
-            내게 맞는 지원금,
+            내게 맞는 혜택,
             <br />
             상담으로 확인하세요
           </h2>
@@ -253,14 +253,14 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
         </div>
       </section>
 
-      {cases.length > 0 && <CaseMarquee cases={cases} className="pb-16" />}
+      {cases.length > 0 && <CaseMarquee cases={cases} title="혜택 지급 사례" className="pb-16" />}
 
       <Footer />
 
       {/* 폼이 안 보이는 동안 하단 고정 버튼(모바일) */}
       <div className={`md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] bg-gradient-to-t from-white via-white to-transparent transition-all duration-300 ${formInView || done ? 'translate-y-full opacity-0 pointer-events-none' : ''}`}>
         <button type="button" onClick={scrollToForm} className="w-full h-[52px] rounded-2xl bg-[var(--action-primary)] text-white text-[16px] font-semibold">
-          내 지원금 확인하기
+          내 혜택 확인하기
         </button>
       </div>
     </div>

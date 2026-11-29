@@ -7,8 +7,8 @@ import { POPULAR_CATEGORY_SLUGS } from '@/components/electronics/popularCategori
 export const revalidate = 3600;
 
 export const metadata = {
-  title: '가전렌탈 지원금 상담 | 혜택 연구소',
-  description: '같은 제품, 같은 비용. 지원금은 더 많이. 필요한 가전만 고르면 받을 수 있는 지원금을 알려드려요.',
+  title: '가전렌탈 혜택 상담 | 혜택 연구소',
+  description: '같은 제품, 같은 비용. 혜택은 더 많이. 필요한 가전만 고르면 받을 수 있는 혜택을 알려드려요.',
 };
 
 export default async function RentalBenefitPage() {
