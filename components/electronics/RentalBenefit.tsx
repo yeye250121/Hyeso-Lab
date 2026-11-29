@@ -148,7 +148,7 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
           <button ref={heroCtaRef} type="button" onClick={scrollToForm} data-testid="benefit-hero-cta" className="mt-6 w-full h-[50px] md:h-14 rounded-2xl bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] text-white text-[14px] md:text-[17px] font-semibold inline-flex items-center justify-center transition-colors">
             내 혜택 확인하기
           </button>
-          <Link href="/electronics" className="mt-3.5 inline-flex items-center gap-0.5 text-[12px] md:text-[14px] text-[#6b7684] hover:text-[#333d4b]">
+          <Link href="/electronics/category" className="mt-3.5 inline-flex items-center gap-0.5 text-[12px] md:text-[14px] text-[#6b7684] hover:text-[#333d4b]">
             직접 상품 비교하기 <ChevronRight className="w-3.5 h-3.5" />
           </Link>
           <Image src="/landing/rental-lineup.webp" alt="렌탈할 수 있는 가전" width={1200} height={839} priority className="mt-6 w-[70%] mx-auto h-auto translate-x-[4%]" />
