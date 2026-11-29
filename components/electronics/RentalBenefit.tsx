@@ -141,7 +141,7 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
           <Link href="/electronics" className="mt-4 inline-flex items-center gap-0.5 text-[14px] text-[#6b7684] hover:text-[#333d4b]">
             직접 상품 비교하기 <ChevronRight className="w-4 h-4" />
           </Link>
-          <Image src="/landing/rental-lineup.webp" alt="렌탈할 수 있는 가전" width={1200} height={839} priority className="mt-6 w-[70%] mx-auto h-auto" />
+          <Image src="/landing/rental-lineup.webp" alt="렌탈할 수 있는 가전" width={1200} height={839} priority className="mt-6 w-[70%] mx-auto h-auto translate-x-[4%]" />
         </section>
       </div>
 
