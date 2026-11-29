@@ -158,7 +158,7 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
       {/* 상담 폼 */}
       <section ref={formRef} className="py-14 scroll-mt-16" data-testid="benefit-form">
         <div className={col}>
-          <h2 className="text-[24px] leading-[1.4] font-bold break-keep">
+          <h2 className="text-[20px] leading-[1.4] font-bold break-keep">
             내게 맞는 혜택,
             <br />
             상담으로 확인하세요
