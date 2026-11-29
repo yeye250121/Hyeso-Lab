@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { GallerySkeleton, TreeSkeleton } from '@/components/admin/Skeleton'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ChevronDown, ChevronLeft, ChevronRight, FileText, FolderTree, Plus, Search, X } from 'lucide-react'
@@ -155,7 +156,7 @@ export default function LibraryShell({ activeId }: { activeId: string | null }) 
       ) : (
         <div className="flex-1 overflow-y-auto" data-testid="library-tree">
           {loading ? (
-            <p className="px-2 py-6 text-center text-small text-text-tertiary">불러오는 중…</p>
+            <TreeSkeleton />
           ) : docs.length === 0 ? (
             <p className="px-2 py-6 text-center text-small text-text-tertiary">아직 문서가 없어요</p>
           ) : (
@@ -174,7 +175,7 @@ export default function LibraryShell({ activeId }: { activeId: string | null }) 
 
   // 파트너스(열람 전용)는 트리 대신 갤러리로 본다. 문서를 열면 뒤로가기 한 줄 + 본문.
   if (consoleName === 'partners') {
-    if (!activeId) return loading ? <div className="rounded-2xl bg-bg-card h-[320px] animate-pulse" /> : <LibraryGallery docs={docs} />
+    if (!activeId) return loading ? <GallerySkeleton /> : <LibraryGallery docs={docs} />
     return (
       <div className="space-y-4">
         <Link href={cp('/library')} className="inline-flex items-center gap-1 text-[13px] text-text-secondary hover:text-text-primary">

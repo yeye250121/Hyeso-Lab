@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { DashboardSkeleton } from '@/components/admin/Skeleton'
 import Link from 'next/link'
 import { ClipboardList, FileText, ImageOff, Package, PhoneCall } from 'lucide-react'
 import AdminLayout from '@/components/admin/AdminLayout'
@@ -32,9 +33,7 @@ export default function DashboardPage() {
   if (!stats) {
     return (
       <AdminLayout>
-        <div className="flex items-center justify-center h-64">
-          <div className="w-8 h-8 border-4 border-action-primary border-t-transparent rounded-full animate-spin" />
-        </div>
+        <DashboardSkeleton />
       </AdminLayout>
     )
   }

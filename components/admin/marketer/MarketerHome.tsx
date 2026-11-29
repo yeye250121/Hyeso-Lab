@@ -58,7 +58,7 @@ export default function MarketerHome() {
             )}
           </div>
           <div className="mt-4">
-            {traffic ? <TrafficChart data={traffic.series} showLeads /> : <div className="h-[140px] rounded-xl bg-bg-primary animate-pulse" />}
+            {traffic ? <TrafficChart data={traffic.series} showLeads /> : <div className="h-[140px] rounded-xl bg-[#e5e8eb] skel skel-in" />}
           </div>
           {traffic && traffic.referrers.length > 0 && (
             <p className="mt-3 text-[12px] text-text-secondary truncate">

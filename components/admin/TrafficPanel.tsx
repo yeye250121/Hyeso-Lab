@@ -54,7 +54,7 @@ export default function TrafficPanel() {
       </div>
 
       {error && <p className="mt-4 text-small text-text-secondary">방문 추이를 불러오지 못했어요.</p>}
-      {!data && !error && <div className="mt-3 h-[180px] rounded-xl bg-bg-primary animate-pulse" />}
+      {!data && !error && <div className="mt-3 h-[180px] rounded-xl bg-[#e5e8eb] skel skel-in" />}
       {data && (
         <>
           <div className="mt-4 grid grid-cols-3 gap-2">

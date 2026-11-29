@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { DocSkeleton } from '@/components/admin/Skeleton'
 import dynamic from 'next/dynamic'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Check, Eye, EyeOff, Pencil, Trash2 } from 'lucide-react'
@@ -133,7 +134,7 @@ export default function DocView({ id, onChanged }: { id: string; onChanged: () =
   const hasToc = useMemo(() => toc.length >= 2, [toc])
 
   if (notFound) return <div className="rounded-card bg-bg-card px-6 py-16 text-center text-small text-text-secondary">문서를 찾을 수 없어요.</div>
-  if (!doc) return <div className="rounded-card bg-bg-card h-[320px] animate-pulse" />
+  if (!doc) return <DocSkeleton />
 
   return (
     <div className={hasToc && !editing ? 'xl:grid xl:grid-cols-[minmax(0,1fr)_200px] xl:gap-6 xl:items-start' : ''}>

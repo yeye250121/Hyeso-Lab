@@ -50,3 +50,72 @@ export function PageSkeleton() {
     </div>
   )
 }
+
+/** 오너·관리자 홈: 숫자 카드 4장 + 방문 추이 줄 + 차트·최근 목록 */
+export function DashboardSkeleton() {
+  return (
+    <div className="space-y-6" aria-hidden data-testid="dashboard-skeleton">
+      <Skel className="skel-in h-7 w-16" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <div key={i} className="skel-in bg-bg-card rounded-card p-5">
+            <div className="flex items-center justify-between"><Skel className="h-4 w-28" /><Skel className="h-9 w-9 rounded-xl" /></div>
+            <Skel className="mt-4 h-8 w-16" />
+            <Skel className="mt-3 h-3 w-[70%]" />
+          </div>
+        ))}
+      </div>
+      <div className="skel-in bg-bg-card rounded-card px-5 py-4"><Skel className="h-5 w-24" /></div>
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <div className="skel-in bg-bg-card rounded-card p-5 md:p-6">
+          <Skel className="h-5 w-36" />
+          <div className="mt-5 flex items-end gap-2 h-36">{[40, 70, 30, 90, 55, 75, 45].map((h, i) => <div key={i} className="flex-1 flex items-end h-full"><span className="skel block w-full rounded-t bg-[#e5e8eb]" style={{ height: `${h}%` }} /></div>)}</div>
+        </div>
+        <div className="skel-in bg-bg-card rounded-card p-5 md:p-6 xl:col-span-2">
+          <Skel className="h-5 w-32" />
+          <div className="mt-4 space-y-4">{Array.from({ length: 5 }).map((_, i) => <Skel key={i} className={`h-4 ${WIDTHS[i % WIDTHS.length]}`} />)}</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/** 라이브러리 왼쪽 문서 트리 */
+export function TreeSkeleton() {
+  return (
+    <div className="px-2 py-2 space-y-3" aria-hidden>
+      {['w-[70%]', 'w-[50%] ml-4', 'w-[60%] ml-4', 'w-[65%]', 'w-[45%] ml-4', 'w-[55%]'].map((w, i) => <Skel key={i} className={`skel-in h-4 ${w}`} />)}
+    </div>
+  )
+}
+
+/** 파트너 라이브러리 갤러리: 제목 + 탭 + 카드 격자 */
+export function GallerySkeleton() {
+  return (
+    <div className="space-y-5" aria-hidden data-testid="gallery-skeleton">
+      <Skel className="skel-in h-8 w-32" />
+      <div className="flex gap-1.5">{[64, 84, 96].map((w) => <span key={w} className="skel block h-9 rounded-full bg-[#e5e8eb]" style={{ width: w }} />)}</div>
+      <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-5 gap-y-8">
+        {Array.from({ length: 4 }).map((_, i) => (
+          <li key={i} className="skel-in">
+            <Skel className="aspect-[16/10] rounded-2xl" />
+            <Skel className="mt-3 h-3 w-16" />
+            <Skel className="mt-2 h-4 w-[75%]" />
+            <Skel className="mt-2 h-3 w-20" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+/** 문서 한 장: 제목 + 본문 줄 */
+export function DocSkeleton() {
+  return (
+    <div className="rounded-card bg-bg-card px-5 py-6 lg:px-8" aria-hidden data-testid="doc-skeleton">
+      <Skel className="skel-in h-3.5 w-40" />
+      <Skel className="skel-in mt-6 h-8 w-[55%]" />
+      <div className="mt-8 space-y-3">{['w-full', 'w-[92%]', 'w-[80%]', 'w-[96%]', 'w-[60%]', 'w-[88%]', 'w-[70%]'].map((w, i) => <Skel key={i} className={`skel-in h-4 ${w}`} />)}</div>
+    </div>
+  )
+}
