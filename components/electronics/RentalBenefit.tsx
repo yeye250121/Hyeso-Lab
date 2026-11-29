@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Check, ChevronDown, ChevronRight, HelpCircle, Loader2 } from 'lucide-react';
+import { Check, ChevronDown, ChevronRight, HelpCircle, Loader2 } from 'lucide-react';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import SuccessOverlay from '@/components/shared/SuccessOverlay';
@@ -38,11 +38,21 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
   const [touched, setTouched] = useState(false);
   const formRef = useRef<HTMLElement>(null);
   const [formInView, setFormInView] = useState(false);
+  const heroCtaRef = useRef<HTMLButtonElement>(null);
+  const [heroCtaInView, setHeroCtaInView] = useState(true);
 
   useEffect(() => {
     const el = formRef.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setFormInView(e.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  // 히어로 버튼이 보이는 동안에는 같은 내용의 하단 고정 버튼을 띄우지 않는다
+  useEffect(() => {
+    const el = heroCtaRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setHeroCtaInView(e.isIntersecting));
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -98,7 +108,7 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
   const col = 'max-w-[480px] mx-auto px-6';
 
   return (
-    <div className="min-h-screen bg-white text-[#191f28]" data-testid="rental-benefit">
+    <div className="min-h-screen bg-white text-[#333d4b]" data-testid="rental-benefit">
       {(submitting || done) && (
         <SuccessOverlay
           done={done}
@@ -129,17 +139,17 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
       <div className="bg-gradient-to-b from-[#fff1f5] via-[#fff6f8] to-white">
         <Navbar />
         <section className={`${col} pt-10 pb-6 text-center`}>
-          <p className="text-[14px] font-semibold text-[var(--action-primary)]">가전렌탈은 혜소에서</p>
-          <h1 className="mt-3 text-[30px] leading-[1.35] font-bold tracking-[-0.02em] break-keep">
+          <p className="text-[12px] font-semibold text-[var(--action-primary)]">가전렌탈은 혜소에서</p>
+          <h1 className="mt-2.5 text-[24px] leading-[1.4] font-bold tracking-[-0.02em] break-keep">
             같은 제품, 같은 비용.
             <br />
             혜택은 <span className="text-[var(--action-primary)]">더 많이</span>
           </h1>
-          <button type="button" onClick={scrollToForm} data-testid="benefit-hero-cta" className="mt-7 w-full h-14 rounded-2xl bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] text-white text-[17px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors">
-            내 혜택 확인하기 <ArrowRight className="w-5 h-5" />
+          <button ref={heroCtaRef} type="button" onClick={scrollToForm} data-testid="benefit-hero-cta" className="mt-6 w-full h-[50px] rounded-2xl bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] text-white text-[14px] font-semibold inline-flex items-center justify-center transition-colors">
+            내 혜택 확인하기
           </button>
-          <Link href="/electronics" className="mt-4 inline-flex items-center gap-0.5 text-[14px] text-[#6b7684] hover:text-[#333d4b]">
-            직접 상품 비교하기 <ChevronRight className="w-4 h-4" />
+          <Link href="/electronics" className="mt-3.5 inline-flex items-center gap-0.5 text-[12px] text-[#6b7684] hover:text-[#333d4b]">
+            직접 상품 비교하기 <ChevronRight className="w-3.5 h-3.5" />
           </Link>
           <Image src="/landing/rental-lineup.webp" alt="렌탈할 수 있는 가전" width={1200} height={839} priority className="mt-6 w-[70%] mx-auto h-auto translate-x-[4%]" />
         </section>
@@ -164,13 +174,10 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
               return (
                 <li key={o.slug}>
                   <button type="button" onClick={() => toggle(o.slug)} aria-pressed={on} data-testid={`benefit-opt-${o.slug}`} className={`relative w-full rounded-2xl px-2 pt-4 pb-3 flex flex-col items-center gap-1.5 transition-colors ${on ? 'bg-[#fff1f5] ring-[1.5px] ring-[var(--action-primary)]' : 'bg-[#f4f5f7] hover:bg-[#eceef1]'}`}>
-                    <span className={`absolute top-2 right-2 w-5 h-5 rounded-full flex items-center justify-center ${on ? 'bg-[var(--action-primary)] text-white' : 'bg-white text-transparent border border-[#d1d6db]'}`}>
-                      <Check className="w-3 h-3" strokeWidth={3} />
-                    </span>
                     <span className="relative w-14 h-14 flex items-center justify-center">
                       {o.icon ? <Image src={o.icon} alt="" fill sizes="56px" className="object-contain mix-blend-multiply" /> : <HelpCircle className="w-7 h-7 text-[#b0b8c1]" strokeWidth={1.5} />}
                     </span>
-                    <span className={`text-[13px] font-medium leading-tight break-keep ${on ? 'text-[#191f28]' : 'text-[#4e5968]'}`}>{o.name}</span>
+                    <span className={`text-[13px] font-medium leading-tight break-keep ${on ? 'text-[#333d4b]' : 'text-[#4e5968]'}`}>{o.name}</span>
                   </button>
                 </li>
               );
@@ -241,7 +248,7 @@ export default function RentalBenefit({ options, cases }: { options: InterestOpt
       <Footer />
 
       {/* 폼이 안 보이는 동안 하단 고정 버튼(모바일) */}
-      <div className={`md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] bg-gradient-to-t from-white via-white to-transparent transition-all duration-300 ${formInView || done ? 'translate-y-full opacity-0 pointer-events-none' : ''}`}>
+      <div className={`md:hidden fixed inset-x-0 bottom-0 z-40 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] bg-gradient-to-t from-white via-white to-transparent transition-all duration-300 ${formInView || heroCtaInView || done ? 'translate-y-full opacity-0 pointer-events-none' : ''}`}>
         <button type="button" onClick={scrollToForm} className="w-full h-[52px] rounded-2xl bg-[var(--action-primary)] text-white text-[16px] font-semibold">
           내 혜택 확인하기
         </button>
