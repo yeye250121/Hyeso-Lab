@@ -8,6 +8,7 @@ import { buildGnbTabs } from '@/components/electronics/toss/gnbTabs';
 import CategoryDrawer from '@/components/electronics/toss/CategoryDrawer';
 import { categoryIcon } from '@/components/electronics/categoryIcons';
 import { POPULAR_CATEGORY_SLUGS } from '@/components/electronics/popularCategories';
+import { pageMeta } from '@/lib/seo';
 
 // 카테고리 목차. 모바일은 서랍(좌측 대분류 사이드바 + 우측 원형 썸네일),
 // 데스크톱은 허브와 같은 회색 타일을 그룹별로 7열로 깐다(상품 수 표시, 사이드바·탭 줄 없음).
@@ -16,10 +17,11 @@ import { POPULAR_CATEGORY_SLUGS } from '@/components/electronics/popularCategori
 // 'category' 라는 슬러그를 가진 카테고리는 만들지 말 것(영영 가려진다).
 export const revalidate = 3600;
 
-export const metadata = {
-  title: '전체 카테고리 | 혜택 연구소',
-  description: '가전 렌탈 카테고리를 한눈에 보고 원하는 상품군으로 이동하세요.',
-};
+export const metadata = pageMeta({
+  title: '가전렌탈 전체 카테고리',
+  description: '정수기·공기청정기·비데·매트리스 등 가전렌탈 카테고리를 한눈에 보고 원하는 상품군의 월 렌탈료를 비교하세요.',
+  path: '/electronics/category',
+});
 
 export default async function CategoryIndexPage() {
   const [tabs, tree] = await Promise.all([buildGnbTabs(), getCategoryTree()]);

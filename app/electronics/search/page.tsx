@@ -15,7 +15,7 @@ import RecentSearches from '@/components/electronics/toss/RecentSearches';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: '렌탈 상품 검색 | 혜택 연구소',
+  title: '렌탈 상품 검색',
   description: '등록된 모든 가전 렌탈 상품을 한 곳에서 검색하고 비교해 보세요.',
 };
 

@@ -7,13 +7,21 @@ import CircleShortcuts from '@/components/electronics/toss/CircleShortcuts';
 import CarrierGrid from '@/components/internet/CarrierGrid';
 import InternetNotes from '@/components/internet/InternetNotes';
 import { getCarriers, getInternetProducts } from '@/lib/internetApi';
+import JsonLd from '@/components/shared/JsonLd';
+import { breadcrumbLd, manwon, pageMeta } from '@/lib/seo';
 
 export const revalidate = 3600;
 
-export const metadata = {
-  title: '인터넷 가입 | 혜택 연구소',
-  description: 'KT·LG U+·SK 인터넷과 TV를 통신사별로 비교하고, 조건을 고르면 월 요금과 사은품을 바로 확인하세요.',
-};
+export async function generateMetadata() {
+  const [carriers, products] = await Promise.all([getCarriers(), getInternetProducts()]);
+  const consumerIds = new Set(carriers.filter((c) => !c.business_only).map((c) => c.id));
+  const maxGift = Math.max(0, ...products.filter((p) => consumerIds.has(p.carrier_id)).map((p) => p.customer_gift ?? 0));
+  return pageMeta({
+    title: '인터넷 가입 사은품 비교 · KT·SK·LG U+ 요금제',
+    description: `KT·SK·LG U+ 인터넷·TV 요금제와 가입 사은품을 통신사별로 비교하세요.${maxGift > 0 ? ` 현금 사은품 최대 ${manwon(maxGift)},` : ''} 설치 당일 지급, 다른 곳이 더 주면 차액의 120% 보상.`,
+    path: '/internet',
+  });
+}
 
 const SHORTCUTS = [
   { label: '상담 신청', href: '/apply?service=internet', icon: Headset },
@@ -61,6 +69,8 @@ export default async function InternetHubPage() {
       <Navbar />
 
       <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 pb-24">
+        <h1 className="sr-only">인터넷 가입 사은품 비교</h1>
+        <JsonLd data={breadcrumbLd([{ name: '인터넷 가입', path: '/internet' }])} />
         <section className="pt-4">
           <BannerCarousel slides={slides} />
         </section>

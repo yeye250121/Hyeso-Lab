@@ -5,7 +5,7 @@ import CopyButton from './CopyButton'
 // 담당자 전용 명세서 페이지. 알림톡 버튼(/s/<token>)으로만 들어오고 검색엔진에 노출하지 않는다.
 // 토큰이 만료·폐기됐거나 없으면 안내만 보여준다.
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = { title: '접수 명세서 | 혜택연구소', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: '접수 명세서', robots: { index: false, follow: false } }
 
 function kst(iso: string) {
   const d = new Date(new Date(iso).getTime() + 9 * 3600 * 1000)

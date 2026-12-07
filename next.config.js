@@ -4,6 +4,16 @@ const nextConfig = {
   async redirects() {
     return [{ source: '/electronics/apply', destination: '/apply', permanent: false }];
   },
+  // 검색 결과에 나오면 안 되는 페이지(준비 중·신청서·토큰 링크·개인 화면)는 응답 헤더로 색인을 막는다.
+  // 카드·휴대폰은 준비 중이라 넣었다. 정식 오픈하면 해당 줄을 지우고 app/sitemap.ts 에 추가한다.
+  async headers() {
+    const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, follow' }];
+    return [
+      '/card', '/card/:path*', '/phone', '/login', '/reset/:path*',
+      '/electronics/application', '/internet/application', '/electronics/search', '/electronics/wishlist',
+      '/m/:path*', '/s/:path*', '/c/:path*',
+    ].map((source) => ({ source, headers: noindex }));
+  },
   images: {
     // 2026-11-19: Vercel 이미지 최적화 한도 초과(402)로 새 원본이 깨져서 최적화를 끈다. 원본을 그대로 서빙하므로
     // 상품 사진은 업로드 때 900px webp 로 줄이고(이미 그렇게 함), public 에 넣는 이미지도 표시 크기의 webp 로 넣는다.

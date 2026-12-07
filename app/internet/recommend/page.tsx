@@ -1,15 +1,17 @@
 import Navbar from '@/components/shared/Navbar';
 import RecommendWizard from '@/components/internet/RecommendWizard';
 import { getCarriers, getInternetProducts } from '@/lib/internetApi';
+import { pageMeta } from '@/lib/seo';
 
 // 맞춤 추천. 신청서와 같은 "창" 틀(데스크톱은 모바일 폭 카드) 안에서 질문 몇 개에 답하면
 // 추천 상품이 나온다.
 export const revalidate = 3600;
 
-export const metadata = {
-  title: '나에게 맞는 인터넷 찾기 | 혜택 연구소',
-  description: '몇 명이 쓰는지, TV를 보는지만 알려주시면 통신사별로 딱 맞는 요금제를 골라드려요.',
-};
+export const metadata = pageMeta({
+  title: '인터넷 요금제 추천 · 나에게 맞는 인터넷 찾기',
+  description: '몇 명이 쓰는지, TV를 보는지만 알려주시면 통신사별로 딱 맞는 인터넷 요금제와 사은품을 골라드려요.',
+  path: '/internet/recommend',
+});
 
 export default async function InternetRecommendPage() {
   const [carriers, products] = await Promise.all([getCarriers(), getInternetProducts()]);

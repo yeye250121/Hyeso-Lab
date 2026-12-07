@@ -13,7 +13,7 @@ const schema = z.object({
   marketerCode: z.string().max(40).optional().nullable(),
 })
 
-const INTERNAL = /^\/(owner|admin|partners|s|api|_next)(\/|$)/
+const INTERNAL = /^\/(owner|admin|partners|s|c|reset|api|_next)(\/|$)/
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|pingdom|facebookexternalhit|preview/i
 
 function hostOf(url: string | null | undefined): string | null {

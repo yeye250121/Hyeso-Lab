@@ -3,7 +3,9 @@ import { notFound } from 'next/navigation';
 import { ChevronRight } from 'lucide-react';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
-import { getProductBySlug, getProductInsights } from '@/lib/electronicsApi';
+import { displayModelCode, getProductBySlug, getProductInsights } from '@/lib/electronicsApi';
+import JsonLd from '@/components/shared/JsonLd';
+import { absUrl, breadcrumbLd, pageMeta } from '@/lib/seo';
 import PlanSelector from '@/components/electronics/PlanSelector';
 import ImageSwiper from '@/components/electronics/toss/ImageSwiper';
 import PdpHeader from '@/components/electronics/toss/PdpHeader';
@@ -78,14 +80,20 @@ function decodeSlug(slug: string): string {
   }
 }
 
+const productPath = (category: string, slug: string) =>
+  `/electronics/${encodeURIComponent(category)}/${encodeURIComponent(slug)}`;
+
 export async function generateMetadata({ params }: PageProps) {
   const product = await getProductBySlug(decodeSlug(params.slug));
   if (!product) return {};
   const min = Math.min(...product.plans.map((p) => p.monthly_fee));
-  return {
-    title: `${product.brand} ${product.display_name} 렌탈 | 혜택 연구소`,
-    description: `${product.brand} ${product.display_name}${product.model_code ? `(${product.model_code})` : ''} 월 ${min.toLocaleString()}원부터. 약정·관리방법별 실제 렌탈료와 총 납부액을 확인하세요.`,
-  };
+  const model = displayModelCode(product.model_code ?? '');
+  return pageMeta({
+    title: `${product.brand} ${product.display_name} 렌탈 가격 · 월 ${min.toLocaleString()}원부터`,
+    description: `${product.brand} ${product.display_name}${model ? `(${model})` : ''} 렌탈 월 ${min.toLocaleString()}원부터. 약정·관리방법별 실제 렌탈료와 총 납부액을 확인하세요. 설치 당일 현금 사은품, 차액 120% 보상.`,
+    path: productPath(product.category.slug || params.category, product.slug),
+    image: product.image_urls?.[0],
+  });
 }
 
 export default async function ProductDetailPage({ params }: PageProps) {
@@ -94,6 +102,38 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   const insights = await getProductInsights(product);
   const minFee = Math.min(...product.plans.map((p) => p.monthly_fee));
+
+  const categorySlug = product.category.slug || params.category;
+  const fees = product.plans.map((p) => p.monthly_fee);
+  const model = displayModelCode(product.model_code ?? '');
+  // 가격은 월 렌탈료다. 요금제가 여러 개라 최저~최고 범위로 알린다.
+  const productLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: `${product.brand} ${product.display_name}`,
+    brand: { '@type': 'Brand', name: product.brand },
+    ...(model ? { model, sku: model } : {}),
+    ...(product.image_urls?.length ? { image: product.image_urls.slice(0, 5) } : {}),
+    description:
+      product.description ||
+      `${product.brand} ${product.display_name} 렌탈. 약정·관리방법별 월 렌탈료 비교.`,
+    category: product.category.name || undefined,
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'KRW',
+      lowPrice: minFee,
+      highPrice: Math.max(...fees),
+      offerCount: product.plans.length,
+      availability: 'https://schema.org/InStock',
+      url: absUrl(productPath(categorySlug, product.slug)),
+      description: '월 렌탈료 기준',
+    },
+  };
+  const crumbLd = breadcrumbLd([
+    { name: '가전렌탈', path: '/electronics' },
+    { name: `${product.category.name || '전체'} 렌탈`, path: `/electronics/${encodeURIComponent(categorySlug)}` },
+    { name: `${product.brand} ${product.display_name}`, path: productPath(categorySlug, product.slug) },
+  ]);
 
   const wishItem = {
     slug: product.slug,
@@ -127,6 +167,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
       </div>
       <PdpHeader title={product.display_name} />
       <RecordRecentProduct product={wishItem} />
+      <JsonLd data={[productLd, crumbLd]} />
 
       <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 pb-28 lg:pb-24 lg:pt-8">
         <nav className="hidden lg:flex items-center gap-1.5 text-sm text-gray-400 mb-6 flex-wrap">

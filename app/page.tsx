@@ -13,10 +13,16 @@ import { getHomeCatalog } from '@/lib/content/catalog'
 // 네브바는 다른 고객 화면과 같은 공용 Navbar(sticky 58px)를 쓴다.
 export const revalidate = 600
 
+import JsonLd from '@/components/shared/JsonLd'
+import { pageMeta } from '@/lib/seo'
 export const metadata: Metadata = {
-  title: '인터넷 가입 사은품 · 가전렌탈 지원금 | 혜택연구소',
-  description: '광고 모델 대신 그 돈을 사은품으로. 인터넷·TV 최대 지원금과 가전렌탈 552종 비교, 다른 곳이 더 주면 차액의 120% 보상, 설치 당일 현금 지급.',
-  openGraph: { title: '놓치고 있던 혜택, 대신 알아볼게요 | 혜택연구소', description: '광고 모델 대신, 그 돈을 사은품으로 드려요. 차액 120% 보상 · 설치 당일 현금 · 권유 없음', url: 'https://www.hyeso.kr/', siteName: '혜택연구소', images: [{ url: '/og-home.png', width: 1200, height: 630 }], locale: 'ko_KR', type: 'website' },
+  ...pageMeta({
+    title: '인터넷 가입 사은품 · 가전렌탈 지원금 | 혜택연구소',
+    description: '광고 모델 대신 그 돈을 사은품으로. 인터넷·TV 최대 지원금과 가전렌탈 552종 비교, 다른 곳이 더 주면 차액의 120% 보상, 설치 당일 현금 지급.',
+    path: '/',
+    absoluteTitle: true,
+  }),
+  openGraph: { title: '놓치고 있던 혜택, 대신 알아볼게요 | 혜택연구소', description: '광고 모델 대신, 그 돈을 사은품으로 드려요. 차액 120% 보상 · 설치 당일 현금 · 권유 없음', url: '/', siteName: '혜택연구소', images: [{ url: '/og-home.png', width: 1200, height: 630 }], locale: 'ko_KR', type: 'website' },
 }
 
 const FOOTER_LINKS = [
@@ -36,10 +42,11 @@ export default async function HomePage() {
     telephone: '+82-10-7469-4385',
     address: { '@type': 'PostalAddress', addressLocality: '창원시 진해구', addressRegion: '경상남도', streetAddress: '충장로 68-1, 2층 1호', addressCountry: 'KR' },
   }
+  const siteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: '혜택연구소', alternateName: ['혜소', '혜택 연구소'], url: 'https://www.hyeso.kr' }
   return (
     <div className="home-root relative min-h-screen bg-white text-[#191f28]" data-testid="home">
       <PretendardLink />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+      <JsonLd data={[orgLd, siteLd]} />
       <Navbar />
       <main>
         <Hero />

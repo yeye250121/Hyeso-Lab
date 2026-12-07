@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
+import JsonLd from '@/components/shared/JsonLd';
+import { absUrl, breadcrumbLd, pageMeta } from '@/lib/seo';
 import { getCategoryBySlug, getCategoryTree, getProductsForCategory } from '@/lib/electronicsApi';
 import ProductListFilter from '@/components/electronics/ProductListFilter';
 import ShopGnb from '@/components/electronics/toss/ShopGnb';
@@ -24,10 +26,26 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const category = await getCategoryBySlug(params.category);
   if (!category) return {};
-  return {
-    title: `${category.name} 렌탈 비교 | 혜택 연구소`,
-    description: `${category.name} 렌탈료를 약정기간·관리방법 조건별로 비교해 보세요.`,
-  };
+  const products = await getProductsForCategory(params.category);
+  const path = `/electronics/${category.slug}`;
+  if (products.length === 0) {
+    return pageMeta({
+      title: `${category.name} 렌탈 가격비교`,
+      description: `${category.name} 렌탈료를 약정기간·관리방법 조건별로 비교해 보세요.`,
+      path,
+    });
+  }
+  const min = Math.min(...products.map((p) => p.minFee));
+  // 상품이 많은 브랜드 순으로 네 곳까지 설명에 넣는다
+  const counts = new Map<string, number>();
+  products.forEach((p) => counts.set(p.brand, (counts.get(p.brand) ?? 0) + 1));
+  const brands = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([b]) => b);
+  return pageMeta({
+    title: `${category.name} 렌탈 가격비교 · 월 ${min.toLocaleString()}원부터`,
+    description: `${brands.join('·')} 등 ${category.name} 렌탈 ${products.length}종의 월 렌탈료를 약정·관리방법별로 비교하세요. 설치 당일 현금 사은품, 다른 곳이 더 주면 차액의 120% 보상.`,
+    path,
+    image: products[0].image_urls?.[0],
+  });
 }
 
 export default async function CategoryListPage({ params }: PageProps) {
@@ -54,6 +72,31 @@ export default async function CategoryListPage({ params }: PageProps) {
       <ShopGnb tabs={tabs} />
 
       <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 pt-4 pb-24">
+        <h1 className="sr-only">{category.name} 렌탈 가격비교</h1>
+        <JsonLd
+          data={[
+            breadcrumbLd([
+              { name: '가전렌탈', path: '/electronics' },
+              { name: `${category.name} 렌탈`, path: `/electronics/${category.slug}` },
+            ]),
+            ...(products.length > 0
+              ? [
+                  {
+                    '@context': 'https://schema.org',
+                    '@type': 'ItemList',
+                    name: `${category.name} 렌탈`,
+                    numberOfItems: products.length,
+                    itemListElement: products.slice(0, 30).map((p, i) => ({
+                      '@type': 'ListItem',
+                      position: i + 1,
+                      name: `${p.brand} ${p.display_name}`,
+                      url: absUrl(`/electronics/${encodeURIComponent(category.slug)}/${encodeURIComponent(p.slug)}`),
+                    })),
+                  },
+                ]
+              : []),
+          ]}
+        />
         <SubcategoryRail items={rail} activeSlug={category.slug} />
 
         {products.length > 0 ? (

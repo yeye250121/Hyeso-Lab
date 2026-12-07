@@ -2,16 +2,18 @@ import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import LeadForm, { type LeadProduct, type LeadService } from '@/components/shared/LeadForm';
 import { getAllProducts } from '@/lib/electronicsApi';
+import { pageMeta } from '@/lib/seo';
 
 // 사이트 공통 상담 신청(명세서) 입구. 메인 히어로·푸터·가전 상세가 모두 여기로 온다.
 // searchParams 를 서버에서 읽어 props 로 넘긴다. 클라이언트에서 useSearchParams 를
 // 쓰면 이 라우트가 통째로 클라이언트 렌더링으로 폴백된다(카드 목록에서 겪은 것).
 export const revalidate = 3600;
 
-export const metadata = {
-  title: '상담 신청 | 혜택 연구소',
+export const metadata = pageMeta({
+  title: '인터넷·가전렌탈 사은품 상담 신청',
   description: '전화번호만 남기면 혜택연구소 전문가가 오늘 중 연락드립니다.',
-};
+  path: '/apply',
+});
 
 const SERVICES: LeadService[] = ['card', 'internet', 'electronics'];
 

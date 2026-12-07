@@ -9,7 +9,7 @@ import { buildGnbTabs } from '@/components/electronics/toss/gnbTabs';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: '찜 목록 | 혜택 연구소',
+  title: '찜 목록',
   description: '찜해둔 렌탈 상품을 한곳에서 다시 확인하세요.',
 };
 

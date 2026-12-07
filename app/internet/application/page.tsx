@@ -8,7 +8,7 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: '인터넷 신청서 작성하기 | 혜택 연구소',
+  title: '인터넷 신청서 작성하기',
   description: '인터넷·TV 가입 신청서를 직접 작성하세요. 접수 후 담당자가 확인해 연락드립니다.',
 };
 

@@ -8,7 +8,7 @@ import { getSupabaseAdmin } from '@/lib/supabase-admin';
 export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  title: '신청서 작성하기 | 혜택 연구소',
+  title: '신청서 작성하기',
   description: '가전 렌탈 신청서를 직접 작성하세요. 접수 후 담당자가 확인해 연락드립니다.',
 };
 

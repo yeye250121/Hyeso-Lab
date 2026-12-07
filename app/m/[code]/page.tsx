@@ -9,7 +9,7 @@ import { maskName } from '@/lib/admin/mask'
 export const dynamic = 'force-dynamic'
 
 export const metadata = {
-  title: '다른 곳이 더 주면 차액의 120% 보상 | 혜택연구소',
+  title: '다른 곳이 더 주면 차액의 120% 보상',
   description: '광고 모델 없이 그 비용을 전부 고객 지원금으로. 인터넷·가전렌탈 사은품, 상담 전에 먼저 확인하세요.',
 }
 

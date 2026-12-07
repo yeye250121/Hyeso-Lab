@@ -1,5 +1,7 @@
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
+import JsonLd from '@/components/shared/JsonLd';
+import { breadcrumbLd, pageMeta } from '@/lib/seo';
 import FaqSection from '@/components/shared/FaqSection';
 import { RENTAL_FAQ } from '@/lib/content/rentalFaq';
 import { getAllProducts, getCategoryTree } from '@/lib/electronicsApi';
@@ -13,10 +15,14 @@ import CategoryTiles from '@/components/electronics/toss/CategoryTiles';
 // 카탈로그는 실시간성이 필요 없다. 관리자 수정 시 revalidateTag 로 즉시 갱신한다.
 export const revalidate = 3600;
 
-export const metadata = {
-  title: '가전 렌탈 | 혜택 연구소',
-  description: '정수기·공기청정기·비데까지, 약정과 관리방법에 따라 실제로 월 얼마인지 비교해 보세요.',
-};
+export async function generateMetadata() {
+  const products = await getAllProducts();
+  return pageMeta({
+    title: '가전렌탈 가격비교 · 정수기·공기청정기·비데 렌탈',
+    description: `정수기·공기청정기·비데 등 가전렌탈 ${products.length}종의 월 렌탈료를 브랜드·약정·관리방법별로 비교하세요. 설치 당일 현금 사은품, 다른 곳이 더 주면 차액의 120% 보상.`,
+    path: '/electronics',
+  });
+}
 
 export default async function ElectronicsHubPage() {
   const [tabs, tree, products] = await Promise.all([
@@ -75,6 +81,8 @@ export default async function ElectronicsHubPage() {
       <ShopGnb tabs={tabs} hideTabsOnDesktop />
 
       <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 pb-24">
+        <h1 className="sr-only">가전렌탈 가격비교</h1>
+        <JsonLd data={breadcrumbLd([{ name: '가전렌탈', path: '/electronics' }])} />
         <section className="pt-4">
           <PromoBanner />
         </section>

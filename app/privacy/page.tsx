@@ -2,7 +2,7 @@ import Navbar from '@/components/shared/Navbar'
 import Footer from '@/components/shared/Footer'
 
 export const metadata = {
-  title: '개인정보처리방침 | 혜택 연구소',
+  title: '개인정보처리방침',
   robots: { index: false },
 }
 
