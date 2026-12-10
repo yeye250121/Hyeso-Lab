@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { ChevronRight, Headset, Search, Wifi } from 'lucide-react';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
-import BannerCarousel, { type BannerSlide } from '@/components/electronics/toss/BannerCarousel';
+import RecommendShelf from '@/components/internet/RecommendShelf';
+import { buildPicks } from '@/lib/internetPicks';
 import CircleShortcuts from '@/components/electronics/toss/CircleShortcuts';
 import CarrierGrid from '@/components/internet/CarrierGrid';
 import InternetNotes from '@/components/internet/InternetNotes';
@@ -31,38 +32,8 @@ const SHORTCUTS = [
 export default async function InternetHubPage() {
   const [carriers, products] = await Promise.all([getCarriers(), getInternetProducts()]);
 
-  const consumer = products.filter((p) => !carriers.find((c) => c.id === p.carrier_id)?.business_only);
-  const cheapest = consumer.length ? consumer.reduce((m, p) => (p.monthly_fee < m.monthly_fee ? p : m)) : null;
-  const cheapestCarrier = cheapest ? carriers.find((c) => c.id === cheapest.carrier_id) : null;
-
-  // 배너는 실데이터 기반 문구만 쓴다
-  const slides: BannerSlide[] = [
-    {
-      eyebrow: `통신사 ${carriers.filter((c) => !c.business_only).length}곳 비교 중`,
-      title: '통신사만 고르면\n월 요금과 사은품이 바로 보여요',
-      caption: '로그인 없이 조건만 고르고 신청까지 끝나요',
-      href: '#carriers',
-      bg: 'bg-[#f0f7ff]',
-    },
-    ...(cheapest && cheapestCarrier
-      ? [
-          {
-            eyebrow: '오늘 기준 최저 요금',
-            title: `인터넷 단독 월 ${cheapest.monthly_fee.toLocaleString()}원부터`,
-            caption: `${cheapestCarrier.name} ${cheapest.speed} · 3년 약정 기준`,
-            href: `/internet/${cheapestCarrier.id}?addon=${cheapest.addon_type}&speed=${cheapest.speed}`,
-            bg: 'bg-[#fff1f5]',
-          },
-        ]
-      : []),
-    {
-      eyebrow: '고르기 어려우면',
-      title: '몇 가지만 답하면\n딱 맞는 요금제를 골라드려요',
-      caption: '몇 명이 쓰는지, TV를 보는지만 알려주세요',
-      href: '/internet/recommend',
-      bg: 'bg-[#f4f5f7]',
-    },
-  ];
+  const consumerCarriers = carriers.filter((c) => !c.business_only);
+  const picks = buildPicks(consumerCarriers, products);
 
   return (
     <div className="min-h-screen flex flex-col bg-white">
@@ -71,20 +42,21 @@ export default async function InternetHubPage() {
       <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 pb-24">
         <h1 className="sr-only">인터넷 가입 사은품 비교</h1>
         <JsonLd data={breadcrumbLd([{ name: '인터넷 가입', path: '/internet' }])} />
-        <section className="pt-4">
-          <BannerCarousel slides={slides} />
-        </section>
+        <div className="pt-8 lg:pt-12">
+          <RecommendShelf picks={picks} />
+        </div>
 
         <section className="pt-8">
           <CircleShortcuts items={SHORTCUTS} align="left" />
         </section>
 
-        <section id="carriers" className="pt-10 scroll-mt-20">
+        <section id="carriers" className="pt-12 scroll-mt-20">
+          <h2 className="mb-4 text-xl font-bold text-[#333d4b]">통신사부터 고르기</h2>
           <CarrierGrid carriers={carriers} />
         </section>
 
         <section className="pt-12">
-          <h2 className="text-xl font-bold text-[#333d4b]">내게 딱 맞는 요금제 비교</h2>
+          <h2 className="text-xl font-bold text-[#333d4b]">조건을 직접 고르고 싶다면</h2>
           <Link
             href="/internet/recommend"
             data-testid="recommend-entry"

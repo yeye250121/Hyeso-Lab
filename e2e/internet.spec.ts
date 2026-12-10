@@ -9,6 +9,14 @@ test.describe('인터넷 메인 · 맞춤 추천', () => {
     await expect(page.getByTestId('carrier-card-kt')).toBeVisible();
     await expect(page.getByTestId('carrier-card-lg-soho')).toHaveCount(0);
 
+    // 상황별 추천 선반: 카드가 여러 장이고, 비교 링크는 질문 없이 결과 화면으로 간다
+    expect(await page.getByTestId('pick-card').count()).toBeGreaterThanOrEqual(3);
+    await expect(page.getByTestId('pick-price').first()).toContainText('월');
+    await page.getByTestId('pick-compare').first().click();
+    await expect(page).toHaveURL(/\/internet\/recommend\?tier=3-4&tv=yes/);
+    await expect(page.getByTestId('rec-result-screen')).toBeVisible();
+    await page.goto('/internet');
+
     await page.getByTestId('recommend-entry').click();
     await expect(page).toHaveURL(/\/internet\/recommend$/);
 

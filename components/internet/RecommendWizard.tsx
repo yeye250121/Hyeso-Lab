@@ -15,6 +15,7 @@ type CarrierPref = 'any' | string;
 type Sort = 'price' | 'gift';
 
 const HOUSEHOLD: { key: Household; label: string; sub: string; chip: string; speeds: string[] }[] = [
+  // speeds 는 메인 추천 카드(lib/internetPicks.ts TIER_SPEEDS)와 같은 구간이다
   { key: '1-2', label: '1~2명', sub: '웹서핑, 영상 시청 위주', chip: '100M급', speeds: ['100M', '160M', '200M'] },
   { key: '3-4', label: '3~4명', sub: '게임, 여러 기기 동시 사용', chip: '500M', speeds: ['500M'] },
   { key: 'heavy', label: '5명 이상 · 재택근무', sub: '고화질 스트리밍, 대용량 작업', chip: '1G', speeds: ['1G'] },
@@ -31,19 +32,25 @@ const STEPS = ['인원', 'TV', '통신사'];
 export default function RecommendWizard({
   carriers,
   products,
+  initial,
 }: {
   carriers: Carrier[];
   products: InternetProduct[];
+  /** 메인의 추천 카드에서 넘어온 조건(?tier=3-4&tv=yes). 둘 다 유효하면 질문을 건너뛰고 결과부터 보여준다 */
+  initial?: { tier?: string; tv?: string; sort?: string };
 }) {
-  const [step, setStep] = useState(0);
-  const [household, setHousehold] = useState<Household | null>(null);
-  const [tv, setTv] = useState<TvAnswer | null>(null);
-  const [pref, setPref] = useState<CarrierPref | null>(null);
+  const preTier = HOUSEHOLD.find((h) => h.key === initial?.tier)?.key ?? null;
+  const preTv = TV.find((t) => t.key === initial?.tv)?.key ?? null;
+  const preset = !!(preTier && preTv);
+  const [step, setStep] = useState(preset ? STEPS.length : 0);
+  const [household, setHousehold] = useState<Household | null>(preset ? preTier : null);
+  const [tv, setTv] = useState<TvAnswer | null>(preset ? preTv : null);
+  const [pref, setPref] = useState<CarrierPref | null>(preset ? 'any' : null);
   const done = step === STEPS.length;
 
   // 결과 화면에서 바로 바꾸는 보기 설정
   const [withGift, setWithGift] = useState(true); // 대표 가격에 사은품을 반영할지(체감가)
-  const [sort, setSort] = useState<Sort>('price');
+  const [sort, setSort] = useState<Sort>(preset && initial?.sort === 'gift' ? 'gift' : 'price');
   const [open, setOpen] = useState<string | null>(null);
 
   const results = useMemo(() => {
