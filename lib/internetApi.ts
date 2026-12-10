@@ -98,3 +98,15 @@ export function giftLabel(p: Pick<InternetProduct, 'customer_gift'>): string {
   if (p.customer_gift == null) return '상담 시 안내';
   return `${(p.customer_gift / 10000).toLocaleString()}만원`;
 }
+
+/** 요금은 전부 통신사 3년 약정 기준이다 */
+export const CONTRACT_MONTHS = 36;
+
+/**
+ * 체감가: 현금 사은품을 약정 기간으로 나눠 월 요금에서 뺀 값(10원 단위 버림).
+ * 실제 청구액이 아니라 비교용 숫자다. 사은품 금액이 정해지지 않은 상품은 null.
+ */
+export function effectiveFee(p: Pick<InternetProduct, 'monthly_fee' | 'customer_gift'>): number | null {
+  if (p.customer_gift == null) return null;
+  return Math.max(0, Math.floor((p.monthly_fee - p.customer_gift / CONTRACT_MONTHS) / 10) * 10);
+}

@@ -7,6 +7,8 @@ import { Check } from 'lucide-react';
 import {
   addonLabel,
   giftLabel,
+  CONTRACT_MONTHS,
+  effectiveFee,
   speedHint,
   type AddonType,
   type Carrier,
@@ -366,6 +368,16 @@ function Summary({
               <dt className="text-gray-500">약정</dt>
               <dd className="font-medium text-[#333d4b]">3년</dd>
             </div>
+            <div className="flex justify-between">
+              <dt className="text-gray-500">36개월 요금 합계</dt>
+              <dd className="font-medium text-[#333d4b] tabular-nums">{(product.monthly_fee * CONTRACT_MONTHS).toLocaleString()}원</dd>
+            </div>
+            {effectiveFee(product) != null && (
+              <div className="flex justify-between border-t border-[#e5e8eb] pt-2" data-testid="cfg-effective">
+                <dt className="font-semibold text-[#333d4b]">사은품 반영 체감가</dt>
+                <dd className="font-bold text-[#191f28] tabular-nums">월 {effectiveFee(product)!.toLocaleString()}원</dd>
+              </div>
+            )}
           </dl>
           <p className="mt-3 text-[12px] text-gray-400 leading-relaxed">
             통신사 3년 약정 기준 요금이에요. 휴대폰 결합 할인은 설치 후 고객센터에 직접 신청하면 추가로 적용돼요.

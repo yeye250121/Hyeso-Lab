@@ -31,6 +31,18 @@ test.describe('인터넷 메인 · 맞춤 추천', () => {
     await expect(page.getByTestId('rec-top-gift')).toContainText('만원');
     await expect(page.getByTestId('rec-gift').first()).toContainText('사은품');
 
+    // 요금 상세를 펼치면 체감가 계산이 보이고, 사은품 반영을 끄면 대표 가격이 실제 월 요금으로 바뀐다
+    await page.getByTestId('rec-detail-toggle').first().click();
+    await expect(page.getByTestId('rec-detail')).toContainText('체감가');
+    await page.getByTestId('rec-gift-toggle').click();
+    const rawFee = Number(((await top.textContent())?.match(/월 ([\d,]+)원/) ?? [])[1]?.replace(/,/g, ''));
+    expect(rawFee).toBeGreaterThan(topFee);
+    // 조건을 결과 화면에서 바로 바꾼다
+    await page.getByTestId('rec-seg-speed-heavy').click();
+    await expect(page.getByTestId('rec-top')).toContainText('1G');
+    await page.getByTestId('rec-seg-speed-3-4').click();
+    await expect(page.getByTestId('rec-consult')).toHaveAttribute('href', '/apply?service=internet');
+
     // 결과를 누르면 조건이 미리 선택된 설정기로 간다
     await top.click();
     await expect(page).toHaveURL(/\/internet\/[a-z-]+\?addon=tv&speed=500M/);
