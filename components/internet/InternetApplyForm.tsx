@@ -230,6 +230,7 @@ export default function InternetApplyForm({
         <h1 className="text-[26px] font-semibold text-[#333d4b] leading-snug mb-7">이 조건으로 신청할게요</h1>
         <ProductCard carrier={selectedCarrier} product={selectedProduct} />
         <AgreementSheet
+          context="internet"
           open={agreementOpen}
           agreements={AGREEMENTS}
           value={form.agreements}
@@ -314,6 +315,7 @@ export default function InternetApplyForm({
       />
 
       <AgreementSheet
+        context="internet"
         open={agreementOpen}
         agreements={AGREEMENTS}
         value={form.agreements}

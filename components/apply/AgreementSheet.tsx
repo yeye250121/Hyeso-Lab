@@ -3,6 +3,8 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
+import AgreementDocButton from './AgreementDocButton';
+import type { AgreementContext } from '@/lib/content/agreements';
 
 // 약관 동의 바텀시트. 상품을 고른 직후 한 번 띄워서 필수 약관을 받고 다음 단계로 넘어간다.
 export type Agreement = { key: string; label: string; required: boolean };
@@ -14,6 +16,7 @@ export default function AgreementSheet({
   onChange,
   onClose,
   onConfirm,
+  context,
 }: {
   open: boolean;
   agreements: readonly Agreement[];
@@ -21,6 +24,8 @@ export default function AgreementSheet({
   onChange: (next: Record<string, boolean>) => void;
   onClose: () => void;
   onConfirm: () => void;
+  /** 어느 신청서의 약관인지. 본문(수집 항목 등)이 달라진다 */
+  context: AgreementContext;
 }) {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -60,8 +65,8 @@ export default function AgreementSheet({
           </label>
           <ul className="pt-2 pb-2">
             {agreements.map((a) => (
-              <li key={a.key}>
-                <label className="flex items-center gap-3 cursor-pointer px-4 py-2.5">
+              <li key={a.key} className="flex items-center">
+                <label className="flex-1 min-w-0 flex items-center gap-3 cursor-pointer px-4 py-2.5">
                   <input
                     type="checkbox"
                     checked={!!value[a.key]}
@@ -73,6 +78,7 @@ export default function AgreementSheet({
                     {a.label}
                   </span>
                 </label>
+                <AgreementDocButton k={a.key} context={context} />
               </li>
             ))}
           </ul>

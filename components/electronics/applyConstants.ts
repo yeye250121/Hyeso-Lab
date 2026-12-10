@@ -28,11 +28,11 @@ export const BANKS = [
   '수협은행',
 ] as const;
 
-// 약관. 상세 본문은 아직 확정 전이라 링크 자리만 둔다.
+// 약관. 본문은 lib/content/agreements.ts 에 있고 각 항목 옆 "보기"로 연다.
+// 주민등록번호 등 고유식별정보는 받지 않으므로 그 동의 항목은 두지 않는다.
 export const AGREEMENTS = [
   { key: 'must_read', label: '필독사항', required: true },
   { key: 'terms', label: '이용약관', required: true },
-  { key: 'unique_id', label: '고유식별정보 수집 및 처리 동의', required: true },
   { key: 'privacy', label: '개인정보 수집 및 활용 동의', required: true },
   { key: 'third_party', label: '개인정보 제3자 제공 및 활용 동의', required: true },
   { key: 'age14', label: '만 14세 이상입니다', required: true },

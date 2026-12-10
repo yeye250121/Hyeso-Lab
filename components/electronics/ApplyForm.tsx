@@ -1,5 +1,6 @@
 'use client';
 
+import AgreementDocButton from '@/components/apply/AgreementDocButton';
 import { trackEvent } from '@/lib/analytics';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
@@ -954,8 +955,8 @@ export default function ApplyForm({
 
             <ul className="pt-2">
               {AGREEMENTS.map((a) => (
-                <li key={a.key}>
-                  <label className="flex items-center gap-3 cursor-pointer py-2.5">
+                <li key={a.key} className="flex items-center">
+                  <label className="flex-1 min-w-0 flex items-center gap-3 cursor-pointer py-2.5">
                     <input
                       type="checkbox"
                       checked={!!form.agreements[a.key]}
@@ -971,6 +972,7 @@ export default function ApplyForm({
                       {a.label}
                     </span>
                   </label>
+                  <AgreementDocButton k={a.key} context="electronics" />
                 </li>
               ))}
             </ul>

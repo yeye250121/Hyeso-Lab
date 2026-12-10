@@ -1,3 +1,4 @@
+import { COMPANY } from '@/lib/content/company';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -29,12 +30,12 @@ interface FooterProps {
 }
 
 const defaultCompanyInfo = {
-  name: '피움',
-  representative: '신예준',
-  businessNumber: '573-07-03391',
-  mailOrderNumber: '2026-창원진해-0365',
-  address: '경상남도 창원시 진해구 충장로 68-1, 2층 1호(충무동)',
-  phone: '010-7469-4385',
+  name: COMPANY.name,
+  representative: COMPANY.representative,
+  businessNumber: COMPANY.businessNumber,
+  mailOrderNumber: COMPANY.mailOrderNumber,
+  address: COMPANY.address,
+  phone: COMPANY.phone,
 };
 
 const defaultLinkSections: FooterLinkSection[] = [
@@ -85,7 +86,9 @@ export default function Footer({
               {companyInfo.mailOrderNumber && <p>통신판매업 신고번호 : {companyInfo.mailOrderNumber}</p>}
               <p>주소 : {companyInfo.address}</p>
               <p className="pt-1 text-xs text-[var(--l-muted,#6b7280)]">
-                <Link href="/privacy" className="hover:text-[var(--l-text-3,#374151)]">개인정보처리방침</Link>
+                <Link href="/terms" className="hover:text-[var(--l-text-3,#374151)]">이용약관</Link>
+                <span className="mx-1.5">·</span>
+                <Link href="/privacy" className="font-semibold hover:text-[var(--l-text-3,#374151)]">개인정보처리방침</Link>
               </p>
             </div>
           </div>

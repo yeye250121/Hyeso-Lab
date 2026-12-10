@@ -116,6 +116,11 @@ window.daum.Postcode = function (options) {
     await page.getByTestId('iapply-bridge-next').click();
     await expect(page.getByTestId('agreement-sheet')).toBeVisible();
     await expect(page.getByTestId('agree-confirm')).toBeDisabled();
+    // 동의 항목마다 본문을 볼 수 있다(주민등록번호를 받지 않으므로 고유식별정보 항목은 없다)
+    await expect(page.getByTestId('agreement-sheet')).not.toContainText('고유식별정보');
+    await page.getByTestId('agree-view-third_party').click();
+    await expect(page.getByTestId('agreement-doc')).toContainText('제공받는 자');
+    await page.getByTestId('agreement-doc').getByRole('button', { name: '확인' }).click();
     await page.getByTestId('agree-all').check();
     await page.getByTestId('agree-confirm').click();
 

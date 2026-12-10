@@ -1,5 +1,6 @@
 'use client'
 
+import AgreementDocButton from '@/components/apply/AgreementDocButton'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -269,13 +270,14 @@ export default function PartnerLanding({
           {agreementsOpen && (
             <ul className="mt-3 pt-3 border-t border-[var(--l-line,#e5e8eb)] space-y-2.5">
               {LEAD_AGREEMENTS.map((a) => (
-                <li key={a.key}>
+                <li key={a.key} className="flex items-center justify-between">
                   <label className="flex items-center gap-2.5 cursor-pointer text-[13px] text-[var(--l-text-3,#4e5968)]">
                     <input type="checkbox" checked={!!agreements[a.key]} onChange={(e) => setAgreements({ ...agreements, [a.key]: e.target.checked })} className="w-4 h-4 accent-[var(--action-primary)]" />
                     <span>
                       <span className={a.required ? 'text-[var(--l-text-3,#4e5968)]' : 'text-[var(--l-muted-2,#8b95a1)]'}>({a.required ? '필수' : '선택'})</span> {a.label}
                     </span>
                   </label>
+                  <AgreementDocButton k={a.key} context="lead" />
                 </li>
               ))}
             </ul>

@@ -49,7 +49,7 @@ const bodySchema = z.object({
   leadId: z.string().uuid().nullable().optional(),
 })
 
-const REQUIRED_AGREEMENTS = ['must_read', 'terms', 'unique_id', 'privacy', 'third_party', 'age14']
+const REQUIRED_AGREEMENTS = ['must_read', 'terms', 'privacy', 'third_party', 'age14']
 
 export async function POST(request: NextRequest) {
   let p: z.infer<typeof bodySchema>

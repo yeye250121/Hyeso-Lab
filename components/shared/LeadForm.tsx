@@ -1,5 +1,6 @@
 'use client';
 
+import AgreementDocButton from '@/components/apply/AgreementDocButton';
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -298,7 +299,7 @@ export default function LeadForm({
         {agreementsOpen && (
           <ul className="border-t border-white py-2">
             {LEAD_AGREEMENTS.map((a) => (
-              <li key={a.key} className="py-2">
+              <li key={a.key} className="flex items-center justify-between py-2">
                 <CheckBox
                   checked={!!agreements[a.key]}
                   onChange={(v) => setAgreements((prev) => ({ ...prev, [a.key]: v }))}
@@ -313,6 +314,7 @@ export default function LeadForm({
                   }
                   small
                 />
+                <AgreementDocButton k={a.key} context="lead" />
               </li>
             ))}
           </ul>
