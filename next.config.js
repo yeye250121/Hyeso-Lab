@@ -2,7 +2,12 @@
 const nextConfig = {
   // 상담 신청은 사이트 공통 /apply 로 옮겼다. 예전 링크(랜딩·공유 URL)는 쿼리까지 그대로 넘긴다.
   async redirects() {
-    return [{ source: '/electronics/apply', destination: '/apply', permanent: false }];
+    return [
+      { source: '/electronics/apply', destination: '/apply', permanent: false },
+      // 콘텐츠 주소가 /guide 였던 때의 링크
+      { source: '/guide', destination: '/contents', permanent: true },
+      { source: '/guide/:slug', destination: '/contents/:slug', permanent: true },
+    ];
   },
   // 검색 결과에 나오면 안 되는 페이지(준비 중·신청서·토큰 링크·개인 화면)는 응답 헤더로 색인을 막는다.
   // 카드·휴대폰은 준비 중이라 넣었다. 정식 오픈하면 해당 줄을 지우고 app/sitemap.ts 에 추가한다.

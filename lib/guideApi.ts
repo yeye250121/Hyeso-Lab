@@ -1,7 +1,7 @@
 import { unstable_cache } from 'next/cache'
 import { getSupabaseAdmin } from './supabase-admin'
 
-// 공개 블로그(/guide) 데이터 접근 레이어. 글은 콘솔의 "블로그 글"(guides 테이블)에서 쓴다.
+// 공개 콘텐츠(/guide) 데이터 접근 레이어. 글은 콘솔의 "콘텐츠"(guides 테이블)에서 쓴다.
 // guides 는 RLS 로 막혀 있어 서버에서만 읽고, 공개(is_published)된 글만 내보낸다.
 
 export const GUIDE_CACHE_TAG = 'guides'

@@ -10,7 +10,7 @@ export const formatDate = (iso: string) => {
 export default function PostRow({ post }: { post: GuideSummary }) {
   return (
     <li className="border-b border-[#e5e8eb]">
-      <Link href={`/guide/${post.slug}`} className="group flex items-start gap-5 py-7" data-testid="guide-row">
+      <Link href={`/contents/${post.slug}`} className="group flex items-start gap-5 py-7" data-testid="guide-row">
         <div className="min-w-0 flex-1">
           <p className="text-[13px] text-[#8b95a1]">
             {post.category && <span className="font-semibold text-[#ff6b92]">{post.category.name}</span>}

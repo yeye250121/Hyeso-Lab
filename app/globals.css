@@ -632,7 +632,7 @@ html[data-landing-theme='dark'] .landing-root {
 .skel-in { animation: skelIn 0.2s ease-out 0.15s both; }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } .skel-in { animation: none; } }
 
-/* ── 공개 블로그 본문(app/guide/[slug]). 콘솔 편집기(TipTap)가 만든 HTML 을 읽기 좋게 ── */
+/* ── 공개 콘텐츠 본문(app/contents/[slug]). 콘솔 편집기(TipTap)가 만든 HTML 을 읽기 좋게 ── */
 .guide-post { color: #333d4b; font-size: 17px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
 .guide-post h1, .guide-post h2 { font-size: 23px; font-weight: 700; line-height: 1.4; color: #191f28; margin: 52px 0 14px; }
 .guide-post h3 { font-size: 19px; font-weight: 700; line-height: 1.45; color: #191f28; margin: 36px 0 10px; }

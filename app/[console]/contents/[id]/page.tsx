@@ -72,7 +72,7 @@ export default function EditGuidePage() {
       setSelectedCategoryId(guide.categoryId || null)
     } catch (error) {
       console.error('Failed to fetch guide:', error)
-      router.push(cp('/guides'))
+      router.push(cp('/contents'))
     } finally {
       setIsLoading(false)
     }
@@ -122,7 +122,7 @@ export default function EditGuidePage() {
         isPublished,
         categoryId: selectedCategoryId,
       })
-      router.push(cp('/guides'))
+      router.push(cp('/contents'))
     } catch (err: any) {
       setError(err.response?.data?.error || '저장에 실패했습니다')
     } finally {
@@ -184,7 +184,7 @@ export default function EditGuidePage() {
               슬러그 (URL)
             </label>
             <div className="flex items-center gap-2">
-              <span className="text-body text-text-tertiary">hyeso.kr/guide/</span>
+              <span className="text-body text-text-tertiary">hyeso.kr/contents/</span>
               <input
                 type="text"
                 value={slug}

@@ -45,7 +45,7 @@ const defaultLinkSections: FooterLinkSection[] = [
       { text: '카드 혜택', href: '/card' },
       { text: '인터넷 혜택', href: '/internet' },
       { text: '가전렌탈 혜택', href: '/electronics' },
-      { text: '가이드', href: '/guide' },
+      { text: '콘텐츠', href: '/contents' },
     ],
   },
   {

@@ -174,9 +174,9 @@ export default function GuidesPage() {
     <AdminLayout>
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h1 className="text-headline text-text-primary">블로그 글</h1>
+          <h1 className="text-headline text-text-primary">콘텐츠</h1>
           <button
-            onClick={() => router.push(cp('/guides/new'))}
+            onClick={() => router.push(cp('/contents/new'))}
             className="flex items-center gap-2 px-4 py-2 bg-action-primary text-white rounded-button text-body hover:bg-action-primary/90 transition-colors"
           >
             <Plus className="w-5 h-5" />
@@ -271,11 +271,11 @@ export default function GuidesPage() {
                     </div>
                     <p className="text-small text-text-tertiary">
                       {guide.isPublished ? (
-                        <a href={`/guide/${guide.slug}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-action-primary">
-                          hyeso.kr/guide/{guide.slug}
+                        <a href={`/contents/${guide.slug}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-action-primary">
+                          hyeso.kr/contents/{guide.slug}
                         </a>
                       ) : (
-                        <>/guide/{guide.slug}</>
+                        <>/contents/{guide.slug}</>
                       )}{' '}
                       · {new Date(guide.updatedAt).toLocaleDateString('ko-KR')} 수정
                     </p>
@@ -293,7 +293,7 @@ export default function GuidesPage() {
                       )}
                     </button>
                     <button
-                      onClick={() => router.push(cp(`/guides/${guide.id}`))}
+                      onClick={() => router.push(cp(`/contents/${guide.id}`))}
                       className="p-2 text-text-secondary hover:text-action-primary transition-colors"
                       title="수정"
                     >

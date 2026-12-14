@@ -6,7 +6,7 @@ import Footer from '@/components/shared/Footer'
 import JsonLd from '@/components/shared/JsonLd'
 import { getGuide, getGuides } from '@/lib/guideApi'
 import { absUrl, breadcrumbLd, pageMeta, SITE_NAME } from '@/lib/seo'
-import PostRow, { formatDate } from '@/components/guide/PostRow'
+import PostRow, { formatDate } from '@/components/contents/PostRow'
 
 // 블로그 글 본문. 본문 HTML 은 콘솔 편집기(TipTap)가 만든 것을 그대로 쓴다(운영진만 작성).
 type Props = { params: { slug: string } }
@@ -14,7 +14,7 @@ type Props = { params: { slug: string } }
 export async function generateMetadata({ params }: Props) {
   const post = await getGuide(decodeURIComponent(params.slug))
   if (!post) return { title: '글을 찾을 수 없어요', robots: { index: false } }
-  const meta = pageMeta({ title: post.title, description: post.description, path: `/guide/${post.slug}`, image: post.image })
+  const meta = pageMeta({ title: post.title, description: post.description, path: `/contents/${post.slug}`, image: post.image })
   return {
     ...meta,
     openGraph: { ...meta.openGraph, type: 'article', publishedTime: post.publishedAt, modifiedTime: post.updatedAt },
@@ -44,7 +44,7 @@ export default async function GuidePostPage({ params }: Props) {
     description: post.description,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
-    mainEntityOfPage: absUrl(`/guide/${post.slug}`),
+    mainEntityOfPage: absUrl(`/contents/${post.slug}`),
     ...(post.image ? { image: [post.image] } : {}),
     author: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') },
@@ -53,15 +53,15 @@ export default async function GuidePostPage({ params }: Props) {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
-      <JsonLd data={[articleLd, breadcrumbLd([{ name: '가이드', path: '/guide' }, { name: post.title, path: `/guide/${post.slug}` }])]} />
+      <JsonLd data={[articleLd, breadcrumbLd([{ name: '콘텐츠', path: '/contents' }, { name: post.title, path: `/contents/${post.slug}` }])]} />
       <main className="flex-1 w-full max-w-[720px] mx-auto px-6 pt-10 pb-24 lg:pt-14">
         <article data-testid="guide-post">
           <p className="text-[14px] text-[#8b95a1]">
-            <Link href="/guide" className="hover:text-[#333d4b]">가이드</Link>
+            <Link href="/contents" className="hover:text-[#333d4b]">콘텐츠</Link>
             {post.category && (
               <>
                 <span className="mx-1.5">/</span>
-                <Link href={`/guide?category=${encodeURIComponent(post.category.slug)}`} className="font-semibold text-[#ff6b92] hover:underline">
+                <Link href={`/contents?category=${encodeURIComponent(post.category.slug)}`} className="font-semibold text-[#ff6b92] hover:underline">
                   {post.category.name}
                 </Link>
               </>

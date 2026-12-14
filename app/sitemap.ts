@@ -66,9 +66,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 블로그는 공개된 글이 있을 때만 싣는다(빈 목록 페이지는 색인 대상이 아니다)
   const guidePages: MetadataRoute.Sitemap = guides.length
     ? [
-        { url: `${SITE_URL}/guide`, lastModified: new Date(guides[0].updatedAt), changeFrequency: 'weekly', priority: 0.6 },
+        { url: `${SITE_URL}/contents`, lastModified: new Date(guides[0].updatedAt), changeFrequency: 'weekly', priority: 0.6 },
         ...guides.map((g) => ({
-          url: `${SITE_URL}/guide/${encodeURIComponent(g.slug)}`,
+          url: `${SITE_URL}/contents/${encodeURIComponent(g.slug)}`,
           lastModified: new Date(g.updatedAt),
           changeFrequency: 'monthly' as const,
           priority: 0.6,

@@ -115,7 +115,7 @@ export default function NewGuidePage() {
         isPublished,
         categoryId: selectedCategoryId,
       })
-      router.push(cp('/guides'))
+      router.push(cp('/contents'))
     } catch (err: any) {
       setError(err.response?.data?.error || '저장에 실패했습니다')
     } finally {
@@ -167,7 +167,7 @@ export default function NewGuidePage() {
               슬러그 (URL)
             </label>
             <div className="flex items-center gap-2">
-              <span className="text-body text-text-tertiary">hyeso.kr/guide/</span>
+              <span className="text-body text-text-tertiary">hyeso.kr/contents/</span>
               <input
                 type="text"
                 value={slug}
