@@ -3,6 +3,7 @@ import { supabase } from '@/lib/supabase'
 import { getCarriers } from '@/lib/internetApi'
 import { getCategoryTree } from '@/lib/electronicsApi'
 import { SITE_URL } from '@/lib/site'
+import { getGuides } from '@/lib/guideApi'
 
 // 검색엔진용 페이지 목록. 실제 운영 중인 인터넷·가전렌탈 페이지만 싣는다
 // (카드·휴대폰은 준비 중이라 제외, 신청 폼·콘솔·파트너 랜딩도 제외).
@@ -30,7 +31,7 @@ async function getProductEntries(): Promise<MetadataRoute.Sitemap> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [carriers, tree, products] = await Promise.all([getCarriers(), getCategoryTree(), getProductEntries()])
+  const [carriers, tree, products, guides] = await Promise.all([getCarriers(), getCategoryTree(), getProductEntries(), getGuides()])
   const now = new Date()
 
   const fixed: MetadataRoute.Sitemap = [
@@ -62,5 +63,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
 
-  return [...fixed, ...carrierPages, ...categoryPages, ...products]
+  // 블로그는 공개된 글이 있을 때만 싣는다(빈 목록 페이지는 색인 대상이 아니다)
+  const guidePages: MetadataRoute.Sitemap = guides.length
+    ? [
+        { url: `${SITE_URL}/guide`, lastModified: new Date(guides[0].updatedAt), changeFrequency: 'weekly', priority: 0.6 },
+        ...guides.map((g) => ({
+          url: `${SITE_URL}/guide/${encodeURIComponent(g.slug)}`,
+          lastModified: new Date(g.updatedAt),
+          changeFrequency: 'monthly' as const,
+          priority: 0.6,
+        })),
+      ]
+    : []
+
+  return [...fixed, ...carrierPages, ...categoryPages, ...products, ...guidePages]
 }

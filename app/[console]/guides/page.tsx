@@ -174,13 +174,13 @@ export default function GuidesPage() {
     <AdminLayout>
       <div className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h1 className="text-headline text-text-primary">가이드 관리</h1>
+          <h1 className="text-headline text-text-primary">블로그 글</h1>
           <button
             onClick={() => router.push(cp('/guides/new'))}
             className="flex items-center gap-2 px-4 py-2 bg-action-primary text-white rounded-button text-body hover:bg-action-primary/90 transition-colors"
           >
             <Plus className="w-5 h-5" />
-            가이드 작성
+            글 작성
           </button>
         </div>
 
@@ -270,7 +270,14 @@ export default function GuidesPage() {
                       )}
                     </div>
                     <p className="text-small text-text-tertiary">
-                      /{guide.slug} · {new Date(guide.updatedAt).toLocaleDateString('ko-KR')} 수정
+                      {guide.isPublished ? (
+                        <a href={`/guide/${guide.slug}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-action-primary">
+                          hyeso.kr/guide/{guide.slug}
+                        </a>
+                      ) : (
+                        <>/guide/{guide.slug}</>
+                      )}{' '}
+                      · {new Date(guide.updatedAt).toLocaleDateString('ko-KR')} 수정
                     </p>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">

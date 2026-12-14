@@ -631,3 +631,38 @@ html[data-landing-theme='dark'] .landing-root {
 .skel { animation: skelPulse 1.6s ease-in-out infinite; }
 .skel-in { animation: skelIn 0.2s ease-out 0.15s both; }
 @media (prefers-reduced-motion: reduce) { .skel { animation: none; } .skel-in { animation: none; } }
+
+/* ── 공개 블로그 본문(app/guide/[slug]). 콘솔 편집기(TipTap)가 만든 HTML 을 읽기 좋게 ── */
+.guide-post { color: #333d4b; font-size: 17px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+.guide-post h1, .guide-post h2 { font-size: 23px; font-weight: 700; line-height: 1.4; color: #191f28; margin: 52px 0 14px; }
+.guide-post h3 { font-size: 19px; font-weight: 700; line-height: 1.45; color: #191f28; margin: 36px 0 10px; }
+.guide-post > :first-child { margin-top: 0; }
+.guide-post p { margin: 0 0 16px; }
+.guide-post p:empty { display: none; }
+.guide-post ul, .guide-post ol { margin: 8px 0 18px; padding-left: 24px; }
+.guide-post ul { list-style: disc; }
+.guide-post ol { list-style: decimal; }
+.guide-post li { margin-bottom: 6px; }
+.guide-post li > p { margin: 0; }
+.guide-post strong { font-weight: 700; color: #191f28; }
+.guide-post a { color: #e8527d; text-decoration: underline; text-underline-offset: 3px; }
+.guide-post blockquote { border-left: 3px solid #ff8fab; padding-left: 16px; color: #4e5968; margin: 20px 0; }
+.guide-post hr { border: 0; border-top: 1px solid #e5e8eb; margin: 44px 0; }
+.guide-post img { display: block; max-width: 100%; height: auto; border-radius: 14px; margin: 24px 0; }
+.guide-post iframe { max-width: 100%; border-radius: 14px; margin: 24px 0; }
+.guide-post code { background: #f2f4f6; padding: 1px 6px; border-radius: 5px; font-size: 0.9em; }
+.guide-post pre { background: #f2f4f6; padding: 14px 16px; border-radius: 12px; overflow-x: auto; margin: 20px 0; font-size: 14px; }
+.guide-post table { border-collapse: collapse; width: 100%; margin: 22px 0; font-size: 15px; line-height: 1.55; }
+.guide-post th, .guide-post td { border-bottom: 1px solid #e5e8eb; padding: 11px 10px; text-align: left; vertical-align: top; }
+.guide-post th { border-bottom-color: #333d4b; font-weight: 700; color: #191f28; }
+.guide-post th p, .guide-post td p { margin: 0; }
+.guide-post ul[data-type='taskList'] { list-style: none; padding-left: 2px; }
+.guide-post ul[data-type='taskList'] li { display: flex; align-items: flex-start; gap: 9px; }
+.guide-post ul[data-type='taskList'] li > label { flex: 0 0 auto; margin-top: 6px; pointer-events: none; }
+.guide-post ul[data-type='taskList'] input[type='checkbox'] { accent-color: #ff8fab; width: 16px; height: 16px; }
+.guide-post details { border-top: 1px solid #e5e8eb; border-bottom: 1px solid #e5e8eb; padding: 14px 0; margin: 18px 0; }
+.guide-post details + details { border-top: 0; margin-top: -18px; }
+.guide-post details > summary { cursor: pointer; font-weight: 700; color: #191f28; }
+.guide-post details > div { padding-top: 10px; }
+.guide-post .callout { background: #fff1f5; border-radius: 14px; padding: 16px 18px; margin: 22px 0; }
+.guide-post .callout p:last-child { margin-bottom: 0; }

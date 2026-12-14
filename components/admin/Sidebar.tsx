@@ -19,6 +19,7 @@ import {
   Headset,
   PanelLeftClose,
   type LucideIcon,
+  PenLine,
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import api from '@/lib/admin/api'
@@ -71,6 +72,7 @@ function sectionsFor(role: string | undefined): Section[] {
         { page: 'library', label: '라이브러리', icon: BookOpen },
         { page: 'images', label: '이미지 센터', icon: Images },
         { page: 'link', label: '상담 링크', icon: Link2 },
+        { page: 'guides', label: '블로그 글', icon: PenLine },
       ],
     },
     {

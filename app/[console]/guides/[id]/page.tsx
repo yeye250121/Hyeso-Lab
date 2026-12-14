@@ -33,6 +33,7 @@ export default function EditGuidePage() {
   const [title, setTitle] = useState('')
   const [slug, setSlug] = useState('')
   const [content, setContent] = useState('')
+  const [description, setDescription] = useState('')
   const [isPublished, setIsPublished] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
@@ -66,6 +67,7 @@ export default function EditGuidePage() {
       setTitle(guide.title)
       setSlug(guide.slug)
       setContent(guide.content)
+      setDescription(guide.description || '')
       setIsPublished(guide.isPublished)
       setSelectedCategoryId(guide.categoryId || null)
     } catch (error) {
@@ -116,6 +118,7 @@ export default function EditGuidePage() {
         title,
         slug,
         content,
+        description,
         isPublished,
         categoryId: selectedCategoryId,
       })
@@ -150,7 +153,7 @@ export default function EditGuidePage() {
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
-            <h1 className="text-headline text-text-primary">가이드 수정</h1>
+            <h1 className="text-headline text-text-primary">글 수정</h1>
           </div>
           <button
             onClick={handleSave}
@@ -172,7 +175,7 @@ export default function EditGuidePage() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               className="w-full px-4 py-3 bg-bg-primary rounded-button text-body text-text-primary placeholder:text-text-tertiary focus:ring-2 focus:ring-action-primary"
-              placeholder="가이드 제목을 입력하세요"
+              placeholder="검색할 때 쓰는 말이 들어가게. 예: 인터넷 약정 끝나면 해야 할 일"
             />
           </div>
 
@@ -181,7 +184,7 @@ export default function EditGuidePage() {
               슬러그 (URL)
             </label>
             <div className="flex items-center gap-2">
-              <span className="text-body text-text-tertiary">/guides/</span>
+              <span className="text-body text-text-tertiary">hyeso.kr/guide/</span>
               <input
                 type="text"
                 value={slug}
@@ -190,6 +193,19 @@ export default function EditGuidePage() {
                 placeholder="url-slug"
               />
             </div>
+          </div>
+
+          <div>
+            <label className="block text-small text-text-secondary mb-2">
+              요약문 <span className="text-text-tertiary">· 검색 결과와 글 목록에 보여요 ({description.length}/120)</span>
+            </label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value.slice(0, 300))}
+              rows={2}
+              className="w-full px-4 py-3 bg-bg-primary rounded-button text-body text-text-primary placeholder:text-text-tertiary focus:ring-2 focus:ring-action-primary resize-none"
+              placeholder="이 글이 어떤 질문에 답하는지 한두 문장으로. 비워 두면 본문 앞부분을 씁니다"
+            />
           </div>
 
           {/* Category Selector */}
