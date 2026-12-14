@@ -71,6 +71,7 @@ export default function LeadForm({
   initialCareType,
   initialCategory,
   lockService = false,
+  roomy = false,
   submitLabel = '혜택 안내 받기',
   source = 'apply',
   onFinish,
@@ -85,6 +86,8 @@ export default function LeadForm({
   initialCategory?: string;
   /** 서비스가 이미 정해진 자리(예: 인터넷 탭의 상담 시트)에서는 서비스 고르기를 숨긴다 */
   lockService?: boolean;
+  /** 요소 사이를 넉넉하게 띄운다(시트처럼 폼만 단독으로 보이는 자리) */
+  roomy?: boolean;
   submitLabel?: string;
   /** 어디서 접수됐는지(전환 이벤트 구분용) */
   source?: string;
@@ -279,7 +282,7 @@ export default function LeadForm({
       )}
 
       {/* 이름 · 전화번호 */}
-      <div className={`${lockService ? '' : 'mt-5 '}space-y-2.5`}>
+      <div className={`${lockService ? '' : 'mt-5 '}${roomy ? 'space-y-4' : 'space-y-2.5'}`}>
         <FieldBox label="이름">
           <input
             type="text"
@@ -306,8 +309,8 @@ export default function LeadForm({
       </div>
 
       {/* 동의 */}
-      <div className="mt-5 rounded-2xl bg-[#f2f4f6] px-4">
-        <div className="flex items-center gap-3 py-3.5">
+      <div className={`${roomy ? 'mt-7' : 'mt-5'} rounded-2xl bg-[#f2f4f6] px-4`}>
+        <div className={`flex items-center gap-3 ${roomy ? 'py-[18px]' : 'py-3.5'}`}>
           <CheckBox checked={allAgreed} onChange={toggleAll} testId="lead-agree-all" label="전체 동의" />
           <button
             type="button"
@@ -356,7 +359,7 @@ export default function LeadForm({
         onClick={submit}
         disabled={submitting}
         data-testid="lead-submit"
-        className={`mt-5 w-full h-[52px] rounded-xl font-semibold transition-colors flex items-center justify-center gap-2 ${
+        className={`${roomy ? 'mt-8 h-[56px]' : 'mt-5 h-[52px]'} w-full rounded-xl font-semibold transition-colors flex items-center justify-center gap-2 ${
           canSubmit
             ? 'bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] text-white'
             : 'bg-[#ffd0dc] text-white'

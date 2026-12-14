@@ -26,7 +26,7 @@ export default function ConsultSheet({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="consult-sheet-title"
-        className="relative w-full max-h-[92dvh] overflow-y-auto rounded-t-[24px] bg-white px-5 pt-6 pb-[max(env(safe-area-inset-bottom),20px)] animate-[sheetUp_.28s_cubic-bezier(0.22,1,0.36,1)] lg:w-[430px] lg:rounded-[24px] lg:px-7 lg:pt-7 lg:pb-7"
+        className="relative w-full max-h-[92dvh] overflow-y-auto rounded-t-[24px] bg-white px-6 pt-8 pb-[max(env(safe-area-inset-bottom),28px)] animate-[sheetUp_.28s_cubic-bezier(0.22,1,0.36,1)] lg:w-[430px] lg:rounded-[24px] lg:px-8 lg:pt-9 lg:pb-9"
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id="consult-sheet-title" className="text-[20px] font-bold text-[#191f28]">상담부터 받아보세요</h2>
@@ -34,12 +34,12 @@ export default function ConsultSheet({ onClose }: { onClose: () => void }) {
             <X className="h-6 w-6" />
           </button>
         </div>
-        <p className="mt-3 mb-5 text-[14px] leading-relaxed text-[#4e5968] break-keep">
+        <p className="mt-4 mb-8 text-[14px] leading-relaxed text-[#4e5968] break-keep">
           상품은 상담 후에 결정해도 괜찮아요.
           <br />
           연락처를 남겨주시면 전화로 상담해드릴게요.
         </p>
-        <LeadForm initialService="internet" lockService submitLabel="상담 신청하기" source="internet_float" onFinish={onClose} className="" />
+        <LeadForm initialService="internet" lockService roomy submitLabel="상담 신청하기" source="internet_float" onFinish={onClose} className="" />
       </div>
     </div>,
     document.body
