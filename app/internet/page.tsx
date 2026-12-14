@@ -6,6 +6,7 @@ import RecommendShelf from '@/components/internet/RecommendShelf';
 import { buildPicks } from '@/lib/internetPicks';
 import CarrierGrid from '@/components/internet/CarrierGrid';
 import InternetNotes from '@/components/internet/InternetNotes';
+import ConsultFloat from '@/components/internet/ConsultFloat';
 import { getCarriers, getInternetProducts } from '@/lib/internetApi';
 import JsonLd from '@/components/shared/JsonLd';
 import { breadcrumbLd, manwon, pageMeta } from '@/lib/seo';
@@ -69,6 +70,9 @@ export default async function InternetHubPage() {
       </main>
 
       <Footer />
+      {/* 떠 있는 상담 버튼이 푸터 끝을 가리지 않게 그만큼 비운다 */}
+      <div className="h-24 bg-[var(--l-soft,#f8f9fa)]" aria-hidden />
+      <ConsultFloat />
     </div>
   );
 }
