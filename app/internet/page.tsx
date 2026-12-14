@@ -1,10 +1,9 @@
 import Link from 'next/link';
-import { ChevronRight, Headset, Search, Wifi } from 'lucide-react';
+import { ChevronRight, Search } from 'lucide-react';
 import Navbar from '@/components/shared/Navbar';
 import Footer from '@/components/shared/Footer';
 import RecommendShelf from '@/components/internet/RecommendShelf';
 import { buildPicks } from '@/lib/internetPicks';
-import CircleShortcuts from '@/components/electronics/toss/CircleShortcuts';
 import CarrierGrid from '@/components/internet/CarrierGrid';
 import InternetNotes from '@/components/internet/InternetNotes';
 import { getCarriers, getInternetProducts } from '@/lib/internetApi';
@@ -24,11 +23,6 @@ export async function generateMetadata() {
   });
 }
 
-const SHORTCUTS = [
-  { label: '상담 신청', href: '/apply?service=internet', icon: Headset },
-  { label: '요금제 추천', href: '/internet/recommend', icon: Wifi },
-];
-
 export default async function InternetHubPage() {
   const [carriers, products] = await Promise.all([getCarriers(), getInternetProducts()]);
 
@@ -46,15 +40,6 @@ export default async function InternetHubPage() {
           <RecommendShelf picks={picks} />
         </div>
 
-        <section className="pt-8">
-          <CircleShortcuts items={SHORTCUTS} align="left" />
-        </section>
-
-        <section id="carriers" className="pt-12 scroll-mt-20">
-          <h2 className="mb-4 text-xl font-bold text-[#333d4b]">통신사부터 고르기</h2>
-          <CarrierGrid carriers={carriers} />
-        </section>
-
         <section className="pt-12">
           <h2 className="text-xl font-bold text-[#333d4b]">조건을 직접 고르고 싶다면</h2>
           <Link
@@ -71,6 +56,11 @@ export default async function InternetHubPage() {
             </span>
             <ChevronRight className="w-5 h-5 text-gray-400 shrink-0" />
           </Link>
+        </section>
+
+        <section id="carriers" className="pt-12 scroll-mt-20">
+          <h2 className="mb-4 text-xl font-bold text-[#333d4b]">통신사부터 고르기</h2>
+          <CarrierGrid carriers={carriers} />
         </section>
 
         <section className="pt-14">
