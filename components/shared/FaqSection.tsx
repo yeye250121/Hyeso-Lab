@@ -3,7 +3,8 @@ import { ChevronDown } from 'lucide-react'
 import type { FaqItem } from '@/lib/content/rentalFaq'
 
 // 펼침식 FAQ + FAQPage JSON-LD. 메인 FAQ(components/home/Faq.tsx)와 같은 모양이고, 답변 아래에 바로 누를 링크를 둘 수 있다.
-export default function FaqSection({ title = '자주 묻는 질문', items, className = '' }: { title?: string; items: FaqItem[]; className?: string }) {
+// structured=false 는 질문·답변이 아닌 안내 목록(예: 꼭 알아두세요)에 쓴다. 한 페이지에 FAQPage 는 하나만 둔다.
+export default function FaqSection({ title = '자주 묻는 질문', items, className = '', structured = true }: { title?: string; items: FaqItem[]; className?: string; structured?: boolean }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -11,7 +12,7 @@ export default function FaqSection({ title = '자주 묻는 질문', items, clas
   }
   return (
     <section className={className} data-testid="faq-section">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {structured && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       <h2 className="text-xl font-bold text-[#333d4b] mb-3">{title}</h2>
       <div className="divide-y divide-[#e5e8eb] border-y border-[#e5e8eb]">
         {items.map((f) => (

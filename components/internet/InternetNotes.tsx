@@ -1,14 +1,11 @@
-'use client';
-
-import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import FaqSection from '@/components/shared/FaqSection';
 
 // 아정당의 긴 "필독사항" 대신, 정책표 공통 시트에서 고객에게 꼭 필요한 것만 접어 둔다.
 const NOTES = [
-  { t: '약정은 3년이에요', d: '재약정·무약정·1~2년 약정은 접수할 수 없어요.' },
-  { t: '설치비는 첫 달 요금에 합산돼요', d: '통신사 설치비가 첫 달 청구서에 함께 나와요.' },
-  { t: '중도 해지하면 사은품이 환수될 수 있어요', d: '개통 후 1년 이내 해지·명의변경·상품 하향 시 통신사 규정에 따라 환수돼요.' },
-  { t: '휴대폰 결합은 설치 후 직접 신청해요', d: '인터넷 설치가 끝나면 통신사 고객센터에서 결합 할인을 등록할 수 있어요.' },
+  { q: '약정은 3년이에요', a: '재약정·무약정·1~2년 약정은 접수할 수 없어요.' },
+  { q: '설치비는 첫 달 요금에 합산돼요', a: '통신사 설치비가 첫 달 청구서에 함께 나와요.' },
+  { q: '중도 해지하면 사은품이 환수될 수 있어요', a: '개통 후 1년 이내 해지·명의변경·상품 하향 시 통신사 규정에 따라 환수돼요.' },
+  { q: '휴대폰 결합은 설치 후 직접 신청해요', a: '인터넷 설치가 끝나면 통신사 고객센터에서 결합 할인을 등록할 수 있어요.' },
 ];
 
 const FAQ = [
@@ -19,51 +16,12 @@ const FAQ = [
   { q: '사업자(가게·사무실)도 신청할 수 있나요?', a: 'LG U+ 소호 상품으로 신청할 수 있어요. 070 전화·CCTV 결합도 함께 고를 수 있어요.' },
 ];
 
+// 가전렌탈 탭과 같은 펼침 목록(FaqSection)을 쓴다.
 export default function InternetNotes({ compact = false }: { compact?: boolean }) {
-  const [open, setOpen] = useState<number | null>(null);
-  const [openNote, setOpenNote] = useState<number | null>(null);
   return (
-    <div className="space-y-10">
-      <section>
-        <h2 className="text-[17px] font-bold text-[#333d4b]">꼭 알아두세요</h2>
-        <ul className="mt-3 rounded-2xl bg-[#f4f5f7] divide-y divide-white" data-testid="internet-notes">
-          {NOTES.slice(0, compact ? 3 : NOTES.length).map((n, i) => (
-            <li key={n.t}>
-              <button
-                type="button"
-                onClick={() => setOpenNote(openNote === i ? null : i)}
-                aria-expanded={openNote === i}
-                className="w-full flex items-center justify-between gap-3 px-4 py-3.5 text-left"
-              >
-                <span className="text-[14px] font-semibold text-[#333d4b]">{n.t}</span>
-                <ChevronDown className={`w-4 h-4 text-gray-400 shrink-0 transition-transform ${openNote === i ? 'rotate-180' : ''}`} />
-              </button>
-              {openNote === i && <p className="px-4 pb-3.5 -mt-1 text-[13px] text-gray-500 leading-relaxed">{n.d}</p>}
-            </li>
-          ))}
-        </ul>
-      </section>
-      {!compact && (
-        <section>
-          <h2 className="text-[17px] font-bold text-[#333d4b]">자주 묻는 질문</h2>
-          <ul className="mt-3 divide-y divide-gray-100">
-            {FAQ.map((f, i) => (
-              <li key={f.q}>
-                <button
-                  type="button"
-                  onClick={() => setOpen(open === i ? null : i)}
-                  aria-expanded={open === i}
-                  className="w-full flex items-center justify-between gap-3 py-3.5 text-left"
-                >
-                  <span className="text-[14px] font-medium text-[#333d4b]">{f.q}</span>
-                  <ChevronDown className={`w-4 h-4 text-gray-400 shrink-0 transition-transform ${open === i ? 'rotate-180' : ''}`} />
-                </button>
-                {open === i && <p className="pb-4 text-[13px] text-gray-500 leading-relaxed">{f.a}</p>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+    <div className="space-y-14" data-testid="internet-notes">
+      <FaqSection title="꼭 알아두세요" items={NOTES.slice(0, compact ? 3 : NOTES.length)} structured={false} />
+      {!compact && <FaqSection items={FAQ} />}
     </div>
   );
 }
