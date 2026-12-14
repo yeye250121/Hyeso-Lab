@@ -71,7 +71,7 @@ export default async function InternetHubPage() {
 
       <Footer />
       {/* 떠 있는 상담 버튼이 푸터 끝을 가리지 않게 그만큼 비운다 */}
-      <div className="h-24 bg-[var(--l-soft,#f8f9fa)]" aria-hidden />
+      <div className="h-28 bg-[var(--l-soft,#f8f9fa)]" aria-hidden />
       <ConsultFloat />
     </div>
   );
