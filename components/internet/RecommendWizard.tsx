@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ChevronDown, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { addonLabel, CONTRACT_MONTHS, effectiveFee, giftLabel, type Carrier, type InternetProduct } from '@/lib/internetApi';
 import CarrierLogo from './CarrierLogo';
+import { scrollScreenTop } from '@/lib/scrollScreen';
 
 // 맞춤 추천 위자드. 신청서(ApplyForm)와 같은 생김새: 진행 점, 큰 제목, 선택지 버튼.
 // 선택지를 누르면 바로 다음 질문으로 넘어가고(다음 버튼 없음), 마지막 답을 고르면 결과가 뜬다.
@@ -84,7 +85,7 @@ export default function RecommendWizard({
 
   const go = (next: number) => {
     setStep(next);
-    requestAnimationFrame(() => window.scrollTo({ top: 0 }));
+    requestAnimationFrame(scrollScreenTop);
   };
   const reset = () => {
     setHousehold(null);
@@ -255,12 +256,11 @@ export default function RecommendWizard({
         </button>
 
         <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-5 pt-3 pb-[max(env(safe-area-inset-bottom),12px)]">
-          <div className="max-w-[560px] mx-auto flex items-center gap-3">
-            <p className="flex-1 text-[13px] text-gray-500 leading-snug">고르기 어려우면<br />상담으로 정해도 돼요</p>
+          <div className="max-w-[560px] mx-auto">
             <Link
               href="/apply?service=internet"
               data-testid="rec-consult"
-              className="shrink-0 inline-flex items-center justify-center h-12 px-6 rounded-xl bg-[#333d4b] text-white text-[15px] font-semibold hover:bg-[#191f28] transition-colors"
+              className="flex items-center justify-center w-full h-[52px] rounded-xl bg-[#333d4b] text-white text-[15px] font-semibold hover:bg-[#191f28] transition-colors"
             >
               상담 후 결정하기
             </Link>

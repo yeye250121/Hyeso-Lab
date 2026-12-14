@@ -134,7 +134,8 @@ window.daum.Postcode = function (options) {
 
     // 연락처: 이름 → 통신사 고르면 번호 칸으로 넘어간다
     await page.getByPlaceholder('이름').fill('E2E테스트');
-    await page.getByRole('button', { name: 'KT', exact: true }).click();
+    // 신청서는 설정기 위에 모달로 뜬다. 뒤에 남은 설정기의 통신사 버튼과 겹치지 않게 모달 안에서 찾는다
+    await page.getByTestId('route-modal').getByRole('button', { name: 'KT', exact: true }).click();
     await expect(page.getByPlaceholder('010-0000-0000')).toBeFocused();
     await page.getByPlaceholder('010-0000-0000').fill('01012345678');
     await page.getByTestId('iapply-next').click();
@@ -143,7 +144,7 @@ window.daum.Postcode = function (options) {
     await page.getByTestId('iapply-next').click();
     await expect(page.locator('[data-field-error]').first()).toBeVisible();
     await page.getByRole('button', { name: '쓰고 있어요', exact: true }).click();
-    await page.getByRole('button', { name: 'LG U+' }).click();
+    await page.getByTestId('route-modal').getByRole('button', { name: 'LG U+' }).click();
     await page.getByRole('button', { name: '네', exact: true }).click();
     await page.getByTestId('address-search').click();
     await expect(page.getByText('우편번호 51234')).toBeVisible();
