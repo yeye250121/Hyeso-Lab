@@ -56,6 +56,29 @@ test.describe('인터넷 메인 · 맞춤 추천', () => {
     await expect(page).toHaveURL(/\/internet\/[a-z-]+\?addon=tv&speed=500M/);
     await expect(page.getByTestId('cfg-summary-inline')).toContainText('월');
   });
+
+  test('하단 상담 버튼 → 시트에서 이름·전화번호만 받아 인터넷 상담으로 접수한다', async ({ page }) => {
+    // 실제 DB에 쓰지 않게 접수 요청은 가로챈다
+    let lead: Record<string, unknown> | null = null;
+    await page.route('**/api/leads', async (route) => {
+      lead = route.request().postDataJSON();
+      await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ id: 'e2e-mock-id' }) });
+    });
+    await page.goto('/internet');
+    await page.getByTestId('consult-float-cta').click();
+    const sheet = page.getByTestId('consult-sheet');
+    await expect(sheet.getByText('상담부터 받아보세요')).toBeVisible();
+    await expect(sheet.getByTestId('lead-service-internet')).toHaveCount(0);
+    await sheet.getByTestId('lead-name').fill('E2E테스트');
+    await sheet.getByTestId('lead-phone').fill('01012345678');
+    await sheet.getByTestId('lead-agree-all').check({ force: true });
+    await sheet.getByTestId('lead-submit').click();
+    await expect(page.getByTestId('lead-done')).toHaveAttribute('data-done', 'true');
+    expect(lead).toMatchObject({ service: 'internet', phoneNumber: '010-1234-5678', applicantName: 'E2E테스트' });
+    await page.getByTestId('lead-done-close').click();
+    await expect(sheet).toHaveCount(0);
+    await expect(page).toHaveURL(/\/internet$/);
+  });
 });
 
 test.describe('통신사 설정기', () => {

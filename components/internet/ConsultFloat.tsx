@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import ConsultSheet from './ConsultSheet';
 
-// 인터넷 메인 하단에 떠 있는 상담 입구. 한 줄로 묻고 상담으로 보낸다.
+// 인터넷 메인 하단에 떠 있는 상담 입구. 한 줄로 묻고, 누르면 상담 신청 시트를 연다.
 // 내려 읽는 동안에는 아래로 숨고, 위로 올리거나 스크롤을 멈추면 다시 올라온다.
 export default function ConsultFloat() {
   const [shown, setShown] = useState(true);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     let last = window.scrollY;
@@ -39,16 +40,18 @@ export default function ConsultFloat() {
       <div className="bg-[linear-gradient(to_top,#fff_0%,#fff_74%,rgba(255,255,255,0)_100%)] px-5 pt-10 pb-[max(env(safe-area-inset-bottom),16px)]">
         <div className={`mx-auto max-w-[420px] ${shown ? 'pointer-events-auto' : ''}`}>
           <p className="mb-2.5 text-center text-[14px] text-[#4e5968]">인터넷이 처음이신가요?</p>
-          <Link
-            href="/apply?service=internet"
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
             data-testid="consult-float-cta"
             tabIndex={shown ? undefined : -1}
             className="flex h-[54px] w-full items-center justify-center rounded-2xl bg-[#ff8fab] text-[16px] font-bold text-white transition-[background-color,transform] hover:bg-[#ff7a9c] active:scale-[0.98]"
           >
             상담 후 결정하기
-          </Link>
+          </button>
         </div>
       </div>
+      {open && <ConsultSheet onClose={() => setOpen(false)} />}
     </div>
   );
 }

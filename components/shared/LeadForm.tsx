@@ -70,6 +70,11 @@ export default function LeadForm({
   initialContractMonths,
   initialCareType,
   initialCategory,
+  lockService = false,
+  submitLabel = '혜택 안내 받기',
+  source = 'apply',
+  onFinish,
+  className = 'px-5 py-6 sm:px-7 sm:py-8',
 }: {
   initialService?: LeadService;
   /** 가전렌탈 상세에서 고른 상품. 있으면 서비스는 가전렌탈로 고정해 시작한다 */
@@ -78,6 +83,14 @@ export default function LeadForm({
   initialContractMonths?: number;
   initialCareType?: string;
   initialCategory?: string;
+  /** 서비스가 이미 정해진 자리(예: 인터넷 탭의 상담 시트)에서는 서비스 고르기를 숨긴다 */
+  lockService?: boolean;
+  submitLabel?: string;
+  /** 어디서 접수됐는지(전환 이벤트 구분용) */
+  source?: string;
+  /** 완료 화면의 "완료"를 눌렀을 때. 없으면 홈으로 보낸다 */
+  onFinish?: () => void;
+  className?: string;
 }) {
   const [service, setService] = useState<LeadService | null>(
     initialProduct || initialCategory ? 'electronics' : initialService ?? null
@@ -138,7 +151,7 @@ export default function LeadForm({
           productName: withProduct ? `${product.brand} ${product.display_name}` : null,
         });
       }
-      trackEvent('lead_submit', { service: service ?? '', source: 'apply', partner: readMarketerCode() || undefined });
+      trackEvent('lead_submit', { service: service ?? '', source, partner: readMarketerCode() || undefined });
       setDoneId(json.id ?? '');
     } catch (err) {
       setSubmitError(err instanceof Error ? err.message : '신청 처리 중 문제가 발생했습니다.');
@@ -151,7 +164,7 @@ export default function LeadForm({
   const showApplication = service === 'electronics' && doneId;
 
   return (
-    <div className="px-5 py-6 sm:px-7 sm:py-8" data-testid="lead-form">
+    <div className={className} data-testid="lead-form">
       {/* 제출이 시작되면 폼 위를 뿌옇게 덮고 로딩 → 체크 애니메이션을 보여준다 */}
       {(submitting || done) && (
         <SuccessOverlay
@@ -181,22 +194,33 @@ export default function LeadForm({
                   지금 바로 신청서 작성하기
                 </Link>
               )}
-              <Link
-                href="/"
-                className={`inline-flex items-center justify-center h-[52px] rounded-xl font-semibold transition-colors ${
+{onFinish ? (
+                <button type="button" onClick={onFinish} data-testid="lead-done-close" className={`inline-flex items-center justify-center h-[52px] rounded-xl font-semibold transition-colors ${
                   showApplication
                     ? 'bg-[#f2f4f6] hover:bg-[#eceef1] text-[#333d4b]'
                     : 'bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] text-white'
-                }`}
-              >
-                완료
-              </Link>
+                }`}>
+                  완료
+                </button>
+              ) : (
+                <Link
+                  href="/"
+                  className={`inline-flex items-center justify-center h-[52px] rounded-xl font-semibold transition-colors ${
+                    showApplication
+                      ? 'bg-[#f2f4f6] hover:bg-[#eceef1] text-[#333d4b]'
+                      : 'bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] text-white'
+                  }`}
+                >
+                  완료
+                </Link>
+              )}
             </>
           }
         />
       )}
 
       {/* 서비스 선택 */}
+      {!lockService && (
       <div className="grid grid-cols-3 gap-2.5">
         {LEAD_SERVICES.map((s) => {
           const active = service === s.key;
@@ -221,6 +245,7 @@ export default function LeadForm({
           );
         })}
       </div>
+      )}
       {touched && serviceError && <p className="mt-1.5 text-xs text-red-500">{serviceError}</p>}
 
       {/* 가전렌탈 상세에서 고른 상품 */}
@@ -254,7 +279,7 @@ export default function LeadForm({
       )}
 
       {/* 이름 · 전화번호 */}
-      <div className="mt-5 space-y-2.5">
+      <div className={`${lockService ? '' : 'mt-5 '}space-y-2.5`}>
         <FieldBox label="이름">
           <input
             type="text"
@@ -338,7 +363,7 @@ export default function LeadForm({
         } disabled:opacity-60`}
       >
         {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
-        {submitting ? '접수 중…' : '혜택 안내 받기'}
+        {submitting ? '접수 중…' : submitLabel}
       </button>
     </div>
   );
