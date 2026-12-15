@@ -66,21 +66,23 @@ export default function RecommendShelf({ picks }: { picks: InternetPick[] }) {
               <p className={`mt-1 text-[13px] ${tone.dim}`}>{p.sub}</p>
 
               <div className="mt-auto">
-                <div className="flex items-center gap-3">
-                  {/* 로고는 배경 없이 그대로 얹는다. 어두운 카드에서는 흰색 단색으로 바꿔 보이게 한다 */}
-                  <CarrierLogo
-                    src={p.carrier.logo_url}
-                    name={p.carrier.name}
-                    className={`h-6 w-auto max-w-[96px] ${lead ? '[filter:brightness(0)_invert(1)] !text-white' : ''}`}
-                  />
-                  <span className={`text-[12px] font-medium ${tone.dim}`}>{p.reason}</span>
-                </div>
+                {/* 로고는 배경 없이 그대로 얹는다. 어두운 카드에서는 흰색 단색으로 바꿔 보이게 한다 */}
+                <CarrierLogo
+                  src={p.carrier.logo_url}
+                  name={p.carrier.name}
+                  className={`h-6 w-auto max-w-[96px] ${lead ? '[filter:brightness(0)_invert(1)] !text-white' : ''}`}
+                />
+                <p className={`mt-2 text-[12px] font-medium ${tone.dim}`}>{p.reason}</p>
                 <p className={`mt-5 text-[11px] ${tone.dim}`}>{eff != null ? '사은품 반영 체감가' : '월 요금'}</p>
                 <p className="mt-0.5 text-[31px] lg:text-[34px] font-bold tabular-nums leading-none tracking-[-0.02em]" data-testid="pick-price">
                   월 {(eff ?? p.product.monthly_fee).toLocaleString()}원
                 </p>
                 <p className={`mt-2.5 text-[12px] tabular-nums ${tone.dim}`}>
-                  {addonLabel(p.product)} · 실제 월 {p.product.monthly_fee.toLocaleString()}원 · 사은품 {giftLabel(p.product)}
+                  {addonLabel(p.product)} · 실제 월 {p.product.monthly_fee.toLocaleString()}원
+                </p>
+                <p className="mt-2 text-[15px] font-bold tabular-nums" data-testid="pick-gift">
+                  <span className={`mr-1.5 text-[12px] font-medium ${tone.dim}`}>사은품</span>
+                  {giftLabel(p.product)}
                 </p>
 
                 <div className={`mt-5 pt-4 border-t flex items-center justify-between ${tone.line}`}>

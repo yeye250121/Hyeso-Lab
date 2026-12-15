@@ -50,7 +50,7 @@ export function buildPicks(carriers: Carrier[], products: InternetProduct[]): In
       carrier: byId.get(best.carrier_id)!,
       product: best,
       compared,
-      reason: compared > 1 ? `통신사 ${compared}곳 중 가장 저렴해요` : '이 조건의 유일한 상품이에요',
+      reason: compared > 1 ? '가장 저렴해요' : '유일한 상품이에요',
       compareHref: `/internet/recommend?tier=${s.tier}&tv=${s.tv ? 'yes' : 'no'}`,
     });
   }
@@ -68,7 +68,7 @@ export function buildPicks(carriers: Carrier[], products: InternetProduct[]): In
         carrier: byId.get(top.carrier_id)!,
         product: top,
         compared: new Set(gifted.map((p) => p.carrier_id)).size,
-        reason: '전체 상품 중 사은품 최대',
+        reason: '사은품 최대',
         compareHref: tier ? `/internet/recommend?tier=${tier}&tv=${top.addon_type === 'tv' ? 'yes' : 'no'}&sort=gift` : '/internet/recommend',
       });
   }
