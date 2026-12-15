@@ -1,24 +1,17 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
-import { Download, FileArchive, Search } from 'lucide-react'
+import { Download, FileArchive, Loader2, Search } from 'lucide-react'
 import api from '@/lib/admin/api'
+import { saveFile, shareFile, type PendingSave } from '@/lib/admin/saveFile'
+import Sheet from './ui/Sheet'
 
 // 이미지 센터. 토스플레이스 이미지 센터처럼 카테고리 탭 + 썸네일 격자 + 다운로드.
 type Item = { id: string; slug: string; brand: string; name: string; category: string; categorySlug: string; image: string; minFee: number }
 type TemplateFile = { key: string; name: string; size: number; width: number; height: number; type: string; url: string }
 type Template = { id: string; name: string; folder: string; description: string | null; files: TemplateFile[] }
 
-// 받은 바이트를 그대로 저장한다(재인코딩 없음). 다른 도메인이라 <a download> 는 안 먹는다.
-async function saveBlob(url: string, filename: string) {
-  const blob = await (await fetch(url, { credentials: 'same-origin' })).blob()
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob)
-  a.download = filename
-  a.click()
-  URL.revokeObjectURL(a.href)
-}
 const mb = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)}MB` : `${Math.round(n / 1024)}KB`)
 
 export default function ImageCenter() {
@@ -27,7 +20,9 @@ export default function ImageCenter() {
   const [cat, setCat] = useState('')
   const [q, setQ] = useState('')
   const [templates, setTemplates] = useState<Template[]>([])
-  const [zipping, setZipping] = useState<string | null>(null)
+  const [saving, setSaving] = useState<string | null>(null) // 받는 중인 파일의 URL
+  const [pending, setPending] = useState<PendingSave | null>(null)
+  const closePending = useCallback(() => setPending(null), [])
 
   useEffect(() => {
     api.get('/admin/images').then((res) => {
@@ -37,30 +32,23 @@ export default function ImageCenter() {
     api.get('/admin/images/templates').then((res) => setTemplates(res.data.templates)).catch(() => {})
   }, [])
 
-  // ZIP 은 서버가 원본 바이트를 무압축으로 묶는다. 파일명·해상도 그대로.
-  const downloadZip = async (t: Template) => {
-    setZipping(t.id)
+  const save = async (url: string, filename: string) => {
+    setSaving(url)
     try {
-      await saveBlob(`/api/admin/images/templates/zip?id=${t.id}`, `${t.name}.zip`)
+      setPending(await saveFile(url, filename))
+    } catch {
+      window.alert('파일을 받지 못했어요. 잠시 뒤 다시 시도해 주세요.')
     } finally {
-      setZipping(null)
+      setSaving(null)
     }
   }
+  // ZIP 은 서버가 원본 바이트를 무압축으로 묶는다. 파일명·해상도 그대로.
+  const zipUrl = (t: Template) => `/api/admin/images/templates/zip?id=${t.id}`
 
   const shown = useMemo(() => {
     const t = q.trim().toLowerCase()
     return items.filter((i) => (!cat || i.categorySlug === cat) && (!t || `${i.brand} ${i.name}`.toLowerCase().includes(t)))
   }, [items, cat, q])
-
-  const download = async (item: Item) => {
-    const res = await fetch(item.image)
-    const blob = await res.blob()
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = `${item.brand}_${item.name}.webp`.replace(/[\\/:*?"<>|]/g, '_')
-    a.click()
-    URL.revokeObjectURL(a.href)
-  }
 
   return (
     <div className="space-y-5">
@@ -90,8 +78,8 @@ export default function ImageCenter() {
                     <p className="mt-0.5 text-[12px] text-text-tertiary">{t.files.length}장 · {mb(t.files.reduce((n, f) => n + f.size, 0))}</p>
                     {t.description && <p className="mt-1.5 text-[13px] text-text-secondary">{t.description}</p>}
                   </div>
-                  <button type="button" onClick={() => downloadZip(t)} disabled={zipping === t.id} data-testid="template-zip" className="shrink-0 inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-action-primary text-white text-[13px] font-semibold disabled:opacity-60">
-                    <FileArchive className="w-4 h-4" /> {zipping === t.id ? '묶는 중…' : 'ZIP 다운로드'}
+                  <button type="button" onClick={() => save(zipUrl(t), `${t.name}.zip`)} disabled={saving !== null} data-testid="template-zip" className="shrink-0 inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-action-primary text-white text-[13px] font-semibold disabled:opacity-60">
+                    <FileArchive className="w-4 h-4" /> {saving === zipUrl(t) ? '묶는 중…' : 'ZIP 다운로드'}
                   </button>
                 </div>
                 <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 [&::-webkit-scrollbar]:hidden [scrollbar-width:none]">
@@ -101,8 +89,8 @@ export default function ImageCenter() {
                         {/* 세로로 긴 템플릿이라 위쪽만 보여준다 */}
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={f.url} alt={f.name} className="absolute inset-x-0 top-0 w-full h-auto" loading="lazy" />
-                        <button type="button" onClick={() => saveBlob(f.url, f.name)} title={`${f.name} 저장`} aria-label={`${f.name} 저장`} data-testid="template-file-download" className="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-full bg-text-primary/80 text-bg-card flex items-center justify-center">
-                          <Download className="w-3.5 h-3.5" />
+                        <button type="button" onClick={() => save(f.url, f.name)} disabled={saving !== null} title={`${f.name} 저장`} aria-label={`${f.name} 저장`} data-testid="template-file-download" className="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-full bg-text-primary/80 text-bg-card flex items-center justify-center">
+                          {saving === f.url ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
                         </button>
                       </div>
                       <p className="mt-1 text-[11px] text-text-tertiary text-center">{i + 1}장 · {f.width}×{f.height}</p>
@@ -130,8 +118,8 @@ export default function ImageCenter() {
           <li key={i.id} className="group rounded-2xl bg-bg-card overflow-hidden">
             <div className="relative aspect-square bg-white">
               <Image src={i.image} alt={i.name} fill sizes="200px" className="object-contain p-4" />
-              <button onClick={() => download(i)} title="다운로드" data-testid="image-download" className="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-text-primary/80 text-bg-card flex items-center justify-center md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                <Download className="w-4 h-4" />
+              <button onClick={() => save(i.image, `${i.brand}_${i.name}.webp`)} disabled={saving !== null} title="다운로드" aria-label={`${i.name} 다운로드`} data-testid="image-download" className="absolute bottom-2 right-2 w-9 h-9 rounded-full bg-text-primary/80 text-bg-card flex items-center justify-center [@media(hover:hover)]:md:opacity-0 [@media(hover:hover)]:md:group-hover:opacity-100 focus-visible:!opacity-100 transition-opacity">
+                {saving === i.image ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
               </button>
             </div>
             <div className="px-3 py-2.5">
@@ -142,6 +130,39 @@ export default function ImageCenter() {
         ))}
       </ul>
       {shown.length === 0 && <p className="py-12 text-center text-[13px] text-text-secondary">조건에 맞는 이미지가 없어요.</p>}
+
+      {/* 아이폰에서 공유 시트를 바로 못 열었을 때만 뜬다 */}
+      <Sheet open={!!pending} onClose={closePending} title={pending?.file.name} testId="save-sheet">
+        {pending && <PendingSaveView pending={pending} onDone={closePending} />}
+      </Sheet>
+    </div>
+  )
+}
+
+function PendingSaveView({ pending, onDone }: { pending: PendingSave; onDone: () => void }) {
+  const { file, url, shareable } = pending
+  const isImage = file.type.startsWith('image/')
+  return (
+    <div className="space-y-4">
+      {shareable && (
+        <button type="button" onClick={async () => { if (await shareFile(file)) onDone() }} data-testid="save-share" className="w-full h-12 rounded-xl bg-action-primary text-white text-[15px] font-semibold">
+          {isImage ? '이미지 저장하기' : '파일 저장하기'}
+        </button>
+      )}
+      <p className="text-[13px] text-text-secondary">
+        {isImage
+          ? shareable
+            ? '버튼이 안 되면 아래 사진을 길게 눌러 저장해 주세요.'
+            : '아래 사진을 길게 눌러 저장해 주세요.'
+          : shareable
+            ? '버튼을 누른 뒤 ‘파일에 저장’을 골라 주세요.'
+            : '이 화면에서는 ZIP 을 받을 수 없어요. 사파리로 열거나, 이미지를 한 장씩 저장해 주세요.'}
+      </p>
+      {isImage && (
+        // 앱 웹뷰는 전역에서 길게 누르기 메뉴를 꺼 두어(globals.css) 여기서만 다시 켠다
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={url} alt={file.name} style={{ WebkitTouchCallout: 'default' }} className="w-full h-auto rounded-xl bg-white" />
+      )}
     </div>
   )
 }
