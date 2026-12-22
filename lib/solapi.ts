@@ -40,6 +40,15 @@ function authHeader(apiKey: string, apiSecret: string): string {
   return `HMAC-SHA256 apiKey=${apiKey}, date=${date}, salt=${salt}, signature=${signature}`
 }
 
+/** 잔액 조회. 발송 없이 키가 살아 있는지 확인하는 데도 쓴다(app/api/cron/solapi-keepalive) */
+export async function getBalance(): Promise<{ balance: number; point: number }> {
+  const { apiKey, apiSecret } = config()
+  const res = await fetch(`${API_BASE}/cash/v1/balance`, { headers: { Authorization: authHeader(apiKey, apiSecret) }, cache: 'no-store' })
+  const json = (await res.json().catch(() => ({}))) as { balance?: number; point?: number; errorCode?: string; errorMessage?: string }
+  if (!res.ok) throw new Error(`${json.errorCode ?? res.status}: ${json.errorMessage ?? '잔액 조회 실패'}`)
+  return { balance: Number(json.balance ?? 0), point: Number(json.point ?? 0) }
+}
+
 /**
  * 알림톡 1건 발송. 카카오 미수신 시 문자 대체발송은 하지 않는다(disableSms).
  */

@@ -1,0 +1,3 @@
+{
+  "crons": [{ "path": "/api/cron/solapi-keepalive", "schedule": "0 0 * * *" }]
+}
