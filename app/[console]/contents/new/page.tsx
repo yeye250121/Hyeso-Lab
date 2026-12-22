@@ -31,6 +31,22 @@ export default function NewGuidePage() {
   const [slug, setSlug] = useState('')
   const [content, setContent] = useState('')
   const [description, setDescription] = useState('')
+  const [coverUrl, setCoverUrl] = useState('')
+  const [coverUploading, setCoverUploading] = useState(false)
+
+  const uploadCover = async (file: File) => {
+    setCoverUploading(true)
+    try {
+      const formData = new FormData()
+      formData.append('file', file)
+      const res = await api.post('/admin/guides/upload', formData, { headers: { 'Content-Type': 'multipart/form-data' } })
+      setCoverUrl(res.data.url)
+    } catch (err: any) {
+      alert(err.response?.data?.error || '이미지 업로드에 실패했습니다')
+    } finally {
+      setCoverUploading(false)
+    }
+  }
   const [isPublished, setIsPublished] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState('')
@@ -112,6 +128,7 @@ export default function NewGuidePage() {
         slug,
         content,
         description,
+        coverUrl,
         isPublished,
         categoryId: selectedCategoryId,
       })
@@ -189,6 +206,41 @@ export default function NewGuidePage() {
               className="w-full px-4 py-3 bg-bg-primary rounded-button text-body text-text-primary placeholder:text-text-tertiary focus:ring-2 focus:ring-action-primary resize-none"
               placeholder="이 글이 어떤 질문에 답하는지 한두 문장으로. 비워 두면 본문 앞부분을 씁니다"
             />
+          </div>
+
+          <div>
+            <label className="block text-small text-text-secondary mb-2">
+              커버 이미지 <span className="text-text-tertiary">· 목록 썸네일, 글 맨 위, 카톡·검색 미리보기에 쓰여요. 가로 1200px 이상 16:9 권장, 글자 없는 사진·그림으로</span>
+            </label>
+            <div className="flex items-center gap-4">
+              {coverUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={coverUrl} alt="" className="h-[90px] w-[160px] rounded-button object-cover bg-bg-primary" />
+              ) : (
+                <div className="flex h-[90px] w-[160px] items-center justify-center rounded-button bg-bg-primary text-small text-text-tertiary">없음</div>
+              )}
+              <div className="flex flex-col items-start gap-2">
+                <label className="cursor-pointer px-4 py-2 bg-bg-primary rounded-button text-small text-text-primary hover:bg-border transition-colors">
+                  {coverUploading ? '올리는 중...' : coverUrl ? '바꾸기' : '이미지 올리기'}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={coverUploading}
+                    onChange={(e) => {
+                      const f = e.target.files?.[0]
+                      if (f) uploadCover(f)
+                      e.target.value = ''
+                    }}
+                  />
+                </label>
+                {coverUrl && (
+                  <button type="button" onClick={() => setCoverUrl('')} className="text-small text-text-tertiary hover:text-error">
+                    지우기
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Category Selector */}

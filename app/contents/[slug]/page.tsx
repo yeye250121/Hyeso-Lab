@@ -7,6 +7,8 @@ import JsonLd from '@/components/shared/JsonLd'
 import { getGuide, getGuides } from '@/lib/guideApi'
 import { absUrl, breadcrumbLd, pageMeta, SITE_NAME } from '@/lib/seo'
 import PostRow, { formatDate } from '@/components/contents/PostRow'
+import PostToc from '@/components/contents/PostToc'
+import ShareButton from '@/components/contents/ShareButton'
 
 // 블로그 글 본문. 본문 HTML 은 콘솔 편집기(TipTap)가 만든 것을 그대로 쓴다(운영진만 작성).
 type Props = { params: { slug: string } }
@@ -46,7 +48,7 @@ export default async function GuidePostPage({ params }: Props) {
     dateModified: post.updatedAt,
     mainEntityOfPage: absUrl(`/contents/${post.slug}`),
     ...(post.image ? { image: [post.image] } : {}),
-    author: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') },
+    author: { '@type': 'Organization', name: '혜소', url: absUrl('/') },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: absUrl('/') },
   }
 
@@ -54,59 +56,76 @@ export default async function GuidePostPage({ params }: Props) {
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
       <JsonLd data={[articleLd, breadcrumbLd([{ name: '콘텐츠', path: '/contents' }, { name: post.title, path: `/contents/${post.slug}` }])]} />
-      <main className="flex-1 w-full max-w-[720px] mx-auto px-6 pt-10 pb-24 lg:pt-14">
-        <article data-testid="guide-post">
-          <p className="text-[14px] text-[#8b95a1]">
-            <Link href="/contents" className="hover:text-[#333d4b]">콘텐츠</Link>
-            {post.category && (
-              <>
-                <span className="mx-1.5">/</span>
-                <Link href={`/contents?category=${encodeURIComponent(post.category.slug)}`} className="font-semibold text-[#ff6b92] hover:underline">
+      <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 pt-8 pb-28 lg:pt-12">
+        {/* 본문 700px 한 단 + 데스크톱에서만 오른쪽에 따라오는 목차 */}
+        <div className="lg:grid lg:grid-cols-[minmax(0,700px)_220px] lg:justify-between lg:gap-x-14">
+          <div className="min-w-0">
+            <article data-testid="guide-post">
+              {post.hasCover && post.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={post.image} alt="" className="mb-9 aspect-[16/9] w-full rounded-3xl bg-[#f2f4f6] object-cover lg:mb-11" />
+              )}
+              {post.category && (
+                <Link href={`/contents?category=${encodeURIComponent(post.category.slug)}`} className="inline-block rounded-md bg-[#fff0f4] px-2 py-1 text-[13px] font-semibold text-[#e8527d] hover:bg-[#ffe3eb]">
                   {post.category.name}
                 </Link>
-              </>
+              )}
+              <h1 className="mt-4 text-[30px] font-bold leading-[1.35] text-[#333d4b] break-keep lg:text-[44px] lg:leading-[1.28]">{post.title}</h1>
+              <p className="mt-7 text-[16px] font-semibold text-[#4e5968] lg:mt-9">혜소</p>
+              <p className="mt-0.5 text-[14px] text-[#8b95a1]">
+                <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                {formatDate(post.updatedAt) !== formatDate(post.publishedAt) && <span> · {formatDate(post.updatedAt)} 수정</span>}
+              </p>
+
+              <div className="mt-8 lg:hidden">
+                <PostToc headings={post.headings} variant="inline" />
+              </div>
+
+              <div className="guide-post mt-10 lg:mt-14" dangerouslySetInnerHTML={{ __html: post.content }} />
+            </article>
+
+            <div className="mt-14 border-b border-[#e5e8eb] pb-8">
+              <ShareButton title={post.title} />
+            </div>
+
+            <section className="mt-10" aria-label="다음으로">
+              <ul className="space-y-3">
+                {steps.map((s) => (
+                  <li key={s.key}>
+                    <Link href={s.href} className="group flex items-center justify-between gap-4 rounded-2xl bg-[#f2f4f6] px-6 py-5 transition-colors hover:bg-[#eceef1]" data-testid={`guide-next-${s.key}`}>
+                      <span>
+                        <span className="block text-[17px] font-bold text-[#191f28]">{s.title}</span>
+                        <span className="mt-0.5 block text-[14px] text-[#6b7684]">{s.sub}</span>
+                      </span>
+                      <ChevronRight className="h-5 w-5 shrink-0 text-[#8b95a1]" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/apply"
+                className="mt-4 flex h-[56px] w-full items-center justify-center rounded-2xl bg-[#ff8fab] text-[16px] font-bold text-white transition-colors hover:bg-[#ff7a9c]"
+              >
+                상담으로 물어보기
+              </Link>
+            </section>
+
+            {related.length > 0 && (
+              <section className="mt-20">
+                <h2 className="text-[22px] font-bold text-[#333d4b] lg:text-[26px]">다른 글</h2>
+                <ul className="mt-9 space-y-12">
+                  {related.map((p) => (
+                    <PostRow key={p.slug} post={p} />
+                  ))}
+                </ul>
+              </section>
             )}
-          </p>
-          <h1 className="mt-3 text-[26px] lg:text-[34px] font-bold leading-[1.35] text-[#191f28] break-keep">{post.title}</h1>
-          <p className="mt-4 border-b border-[#e5e8eb] pb-7 text-[14px] text-[#8b95a1]">
-            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-            {formatDate(post.updatedAt) !== formatDate(post.publishedAt) && <span> · {formatDate(post.updatedAt)} 수정</span>}
-          </p>
-          <div className="guide-post mt-9" dangerouslySetInnerHTML={{ __html: post.content }} />
-        </article>
+          </div>
 
-        <section className="mt-16 border-t border-[#e5e8eb] pt-8" aria-label="다음으로">
-          <ul className="divide-y divide-[#e5e8eb] border-b border-[#e5e8eb]">
-            {steps.map((s) => (
-              <li key={s.key}>
-                <Link href={s.href} className="group flex items-center justify-between gap-4 py-5" data-testid={`guide-next-${s.key}`}>
-                  <span>
-                    <span className="block text-[17px] font-bold text-[#191f28] group-hover:underline underline-offset-4">{s.title}</span>
-                    <span className="mt-0.5 block text-[14px] text-[#6b7684]">{s.sub}</span>
-                  </span>
-                  <ChevronRight className="h-5 w-5 shrink-0 text-[#8b95a1]" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link
-            href="/apply"
-            className="mt-6 flex h-[54px] w-full items-center justify-center rounded-2xl bg-[#ff8fab] text-[16px] font-bold text-white transition-colors hover:bg-[#ff7a9c]"
-          >
-            상담으로 물어보기
-          </Link>
-        </section>
-
-        {related.length > 0 && (
-          <section className="mt-16">
-            <h2 className="text-xl font-bold text-[#333d4b]">다른 글</h2>
-            <ul className="mt-3 border-t border-[#e5e8eb]">
-              {related.map((p) => (
-                <PostRow key={p.slug} post={p} />
-              ))}
-            </ul>
-          </section>
-        )}
+          <aside className="hidden lg:block">
+            <PostToc headings={post.headings} variant="side" />
+          </aside>
+        </div>
       </main>
       <Footer />
     </div>

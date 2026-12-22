@@ -17,6 +17,8 @@ const notoSansKR = Noto_Sans_KR({
 export const metadata: Metadata = {
   // 상대 경로(canonical·og:image)를 대표 주소 기준 절대 주소로 바꿔 준다
   metadataBase: new URL(SITE_URL),
+  // 검색·디스커버에서 큰 이미지 미리보기를 허용한다(없으면 작은 썸네일만 쓴다)
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },
   title: { default: "혜택연구소 | 인터넷 가입 사은품 · 가전렌탈 지원금", template: "%s | 혜택연구소" },
   description: "인터넷 가입 사은품과 가전렌탈 지원금을 비교하세요. 다른 곳이 더 주면 차액의 120% 보상, 설치 당일 현금 지급.",
   applicationName: "혜택연구소",

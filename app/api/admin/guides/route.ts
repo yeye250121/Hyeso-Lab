@@ -17,6 +17,7 @@ const guideSchema = z.object({
   categoryId: z.string().uuid().nullable().optional(),
   // 검색 결과·목록에 보이는 요약문. 목록의 공개 토글처럼 이 값을 안 보내는 요청은 기존 값을 건드리지 않는다
   description: z.string().trim().max(300).nullable().optional(),
+  coverUrl: z.string().trim().url().max(1000).nullable().optional().or(z.literal('')),
 })
 
 function normalizeCategory(category: any) {
@@ -32,6 +33,7 @@ function mapGuide(guide: any) {
     content: guide.content,
     isPublished: guide.is_published,
     description: guide.description ?? '',
+    coverUrl: guide.cover_url ?? '',
     publishedAt: guide.published_at,
     categoryId: guide.category_id,
     category: normalizeCategory(guide.category),
@@ -47,7 +49,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await getSupabaseAdmin()
       .from('guides')
       .select(
-        'id, title, slug, content, description, published_at, is_published, category_id, created_at, updated_at, category:guide_categories(id, name, slug, display_order)'
+        'id, title, slug, content, description, cover_url, published_at, is_published, category_id, created_at, updated_at, category:guide_categories(id, name, slug, display_order)'
       )
       .order('updated_at', { ascending: false })
     if (error) throw error
@@ -76,12 +78,13 @@ export async function POST(request: NextRequest) {
         content: parsed.data.content,
         is_published: parsed.data.isPublished,
         description: parsed.data.description || null,
+        cover_url: parsed.data.coverUrl || null,
         published_at: parsed.data.isPublished ? new Date().toISOString() : null,
         category_id: parsed.data.categoryId ?? null,
         created_by: admin.id,
       })
       .select(
-        'id, title, slug, content, description, published_at, is_published, category_id, created_at, updated_at, category:guide_categories(id, name, slug, display_order)'
+        'id, title, slug, content, description, cover_url, published_at, is_published, category_id, created_at, updated_at, category:guide_categories(id, name, slug, display_order)'
       )
       .single()
     if (error) {

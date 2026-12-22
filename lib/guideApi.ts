@@ -14,22 +14,27 @@ export type GuideSummary = {
   category: GuideCategory | null
   publishedAt: string
   updatedAt: string
+  /** 커버 이미지. 없으면 본문 첫 이미지 */
   image: string | null
+  /** 커버로 따로 올린 이미지가 있는지(본문 위에 크게 보여줄지 정한다) */
+  hasCover: boolean
 }
-export type GuidePost = GuideSummary & { content: string }
+export type GuideHeading = { id: string; text: string; level: 2 | 3 }
+export type GuidePost = GuideSummary & { content: string; headings: GuideHeading[] }
 
 type Row = {
   slug: string
   title: string
   description: string | null
   content: string
+  cover_url: string | null
   published_at: string | null
   created_at: string
   updated_at: string
   category: GuideCategory | GuideCategory[] | null
 }
 
-const COLUMNS = 'slug, title, description, content, published_at, created_at, updated_at, category:guide_categories(id, name, slug)'
+const COLUMNS = 'slug, title, description, content, cover_url, published_at, created_at, updated_at, category:guide_categories(id, name, slug)'
 
 /** 본문 HTML 에서 글자만 뽑는다(요약문이 비었을 때 대신 쓴다) */
 export function plainText(html: string): string {
@@ -50,6 +55,20 @@ function firstImage(html: string): string | null {
   return m ? m[1] : null
 }
 
+// 본문 소제목(h1~h3)에 id 를 달고 목차를 뽑는다. 편집기의 h1 은 본문에서 h2 로 내린다(페이지 h1 은 글 제목 하나).
+function withHeadings(html: string): { content: string; headings: GuideHeading[] } {
+  const headings: GuideHeading[] = []
+  const content = html.replace(/<h([1-3])([^>]*)>([\s\S]*?)<\/h\1>/gi, (_m, lv: string, attrs: string, inner: string) => {
+    const text = plainText(inner)
+    const level = lv === '3' ? 3 : 2
+    if (!text) return `<h${level}${attrs}>${inner}</h${level}>`
+    const id = `s-${headings.length + 1}`
+    headings.push({ id, text, level })
+    return `<h${level}${attrs.replace(/\sid=("[^"]*"|'[^']*')/i, '')} id="${id}">${inner}</h${level}>`
+  })
+  return { content, headings }
+}
+
 function toPost(r: Row): GuidePost {
   const text = r.description?.trim() || plainText(r.content).slice(0, 110)
   return {
@@ -59,17 +78,19 @@ function toPost(r: Row): GuidePost {
     category: Array.isArray(r.category) ? r.category[0] ?? null : r.category,
     publishedAt: r.published_at ?? r.created_at,
     updatedAt: r.updated_at,
-    image: firstImage(r.content),
-    content: r.content,
+    image: r.cover_url || firstImage(r.content),
+    hasCover: !!r.cover_url,
+    ...withHeadings(r.content),
   }
 }
 
-const loadPublished = unstable_cache(
-  async (): Promise<GuidePost[]> => {
-    const { data, error } = await getSupabaseAdmin()
-      .from('guides')
-      .select(COLUMNS)
-      .eq('is_published', true)
+// 로컬에서 비공개 초안까지 화면으로 확인할 때만 쓴다: GUIDE_PREVIEW_DRAFTS=1 npm run dev (운영 빌드에서는 무시된다)
+const PREVIEW_DRAFTS = process.env.NODE_ENV !== 'production' && process.env.GUIDE_PREVIEW_DRAFTS === '1'
+
+async function fetchPosts(includeDrafts: boolean): Promise<GuidePost[]> {
+    let q = getSupabaseAdmin().from('guides').select(COLUMNS)
+    if (!includeDrafts) q = q.eq('is_published', true)
+    const { data, error } = await q
       .order('published_at', { ascending: false, nullsFirst: false })
       .order('created_at', { ascending: false })
     if (error) {
@@ -77,14 +98,14 @@ const loadPublished = unstable_cache(
       return []
     }
     return ((data ?? []) as unknown as Row[]).map(toPost)
-  },
-  ['guides-published'],
-  { revalidate: 3600, tags: [GUIDE_CACHE_TAG] }
-)
+}
+
+const loadCached = unstable_cache(() => fetchPosts(false), ['guides-published'], { revalidate: 3600, tags: [GUIDE_CACHE_TAG] })
+const loadPublished = () => (PREVIEW_DRAFTS ? fetchPosts(true) : loadCached())
 
 /** 공개된 글 목록(최신순). 목록에는 본문을 싣지 않는다 */
 export async function getGuides(): Promise<GuideSummary[]> {
-  return (await loadPublished()).map(({ content: _content, ...rest }) => rest)
+  return (await loadPublished()).map(({ content: _content, headings: _headings, ...rest }) => rest)
 }
 
 export async function getGuide(slug: string): Promise<GuidePost | null> {

@@ -17,6 +17,7 @@ const updateSchema = z.object({
   categoryId: z.string().uuid().nullable().optional(),
   // 검색 결과·목록에 보이는 요약문. 목록의 공개 토글처럼 이 값을 안 보내는 요청은 기존 값을 건드리지 않는다
   description: z.string().trim().max(300).nullable().optional(),
+  coverUrl: z.string().trim().url().max(1000).nullable().optional().or(z.literal('')),
 })
 
 function normalizeCategory(category: any) {
@@ -32,6 +33,7 @@ function mapGuide(guide: any) {
     content: guide.content,
     isPublished: guide.is_published,
     description: guide.description ?? '',
+    coverUrl: guide.cover_url ?? '',
     publishedAt: guide.published_at,
     categoryId: guide.category_id,
     category: normalizeCategory(guide.category),
@@ -41,7 +43,7 @@ function mapGuide(guide: any) {
 }
 
 const selectFields =
-  'id, title, slug, content, description, published_at, is_published, category_id, created_at, updated_at, category:guide_categories(id, name, slug, display_order)'
+  'id, title, slug, content, description, cover_url, published_at, is_published, category_id, created_at, updated_at, category:guide_categories(id, name, slug, display_order)'
 
 export async function GET(
   request: NextRequest,
@@ -89,6 +91,7 @@ export async function PUT(
         is_published: parsed.data.isPublished,
         category_id: parsed.data.categoryId ?? null,
         ...(parsed.data.description !== undefined ? { description: parsed.data.description || null } : {}),
+        ...(parsed.data.coverUrl !== undefined ? { cover_url: parsed.data.coverUrl || null } : {}),
         ...(parsed.data.isPublished && !before?.published_at ? { published_at: new Date().toISOString() } : {}),
       })
       .eq('id', params.id)

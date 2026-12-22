@@ -3,10 +3,11 @@ import Navbar from '@/components/shared/Navbar'
 import Footer from '@/components/shared/Footer'
 import JsonLd from '@/components/shared/JsonLd'
 import PostRow from '@/components/contents/PostRow'
+import FeaturedPosts from '@/components/contents/FeaturedPosts'
 import { getGuides } from '@/lib/guideApi'
 import { breadcrumbLd, pageMeta } from '@/lib/seo'
 
-// 공개 콘텐츠 목록. 글은 콘솔의 "콘텐츠"에서 쓰고, 공개로 바꾸면 여기에 뜬다.
+// 콘텐츠 목록. 글은 콘솔의 "콘텐츠"에서 쓰고, 공개로 바꾸면 여기에 뜬다.
 // 분류(?category=)는 같은 목록을 걸러 보여주는 것이라 대표 주소는 /contents 하나다.
 export async function generateMetadata() {
   const posts = await getGuides()
@@ -21,6 +22,8 @@ export async function generateMetadata() {
   }
 }
 
+const FEATURED_COUNT = 3
+
 export default async function GuideListPage({ searchParams }: { searchParams?: { category?: string } }) {
   const posts = await getGuides()
   const categories = Array.from(new Map(posts.filter((p) => p.category).map((p) => [p.category!.slug, p.category!])).values())
@@ -31,28 +34,35 @@ export default async function GuideListPage({ searchParams }: { searchParams?: {
     <div className="min-h-screen flex flex-col bg-white">
       <Navbar />
       <JsonLd data={breadcrumbLd([{ name: '콘텐츠', path: '/contents' }])} />
-      <main className="flex-1 w-full max-w-[760px] mx-auto px-6 pt-10 pb-24 lg:pt-14" data-testid="guide-list">
-        <h1 className="text-[26px] lg:text-[32px] font-bold leading-snug text-[#191f28]">
-          콘텐츠. <span className="text-[#8b95a1]">가입 전에 알아두면 좋은 것들.</span>
-        </h1>
+      <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 pt-8 pb-28 lg:pt-12" data-testid="guide-list">
+        <h1 className="sr-only">혜소 콘텐츠: 인터넷·가전렌탈 가입 전에 알아두면 좋은 것들</h1>
 
-        {categories.length > 1 && (
-          <nav className="mt-7 flex flex-wrap gap-2" aria-label="분류">
-            <Chip href="/contents" active={!active} label="전체" />
-            {categories.map((c) => (
-              <Chip key={c.slug} href={`/contents?category=${encodeURIComponent(c.slug)}`} active={active === c.slug} label={c.name} />
-            ))}
-          </nav>
-        )}
-
-        {shown.length === 0 ? (
-          <p className="mt-16 border-t border-[#e5e8eb] pt-10 text-[15px] text-[#6b7684]">첫 글을 준비하고 있어요.</p>
+        {posts.length === 0 ? (
+          <p className="py-24 text-[17px] text-[#6b7684]">첫 글을 준비하고 있어요.</p>
         ) : (
-          <ul className="mt-8 border-t border-[#e5e8eb]">
-            {shown.map((p) => (
-              <PostRow key={p.slug} post={p} />
-            ))}
-          </ul>
+          <>
+            {/* 대표 글은 분류로 거르지 않은 첫 화면에만 둔다 */}
+            {!active && <FeaturedPosts posts={posts.slice(0, FEATURED_COUNT)} />}
+
+            <section className={active ? '' : 'mt-20 lg:mt-28'}>
+              <h2 className="text-[24px] font-bold text-[#333d4b] lg:text-[32px]">{active ? categories.find((c) => c.slug === active)!.name : '전체 글'}</h2>
+
+              {categories.length > 1 && (
+                <nav className="mt-6 flex flex-wrap gap-2" aria-label="분류">
+                  <Chip href="/contents" active={!active} label="전체" />
+                  {categories.map((c) => (
+                    <Chip key={c.slug} href={`/contents?category=${encodeURIComponent(c.slug)}`} active={active === c.slug} label={c.name} />
+                  ))}
+                </nav>
+              )}
+
+              <ul className="mt-10 max-w-[760px] space-y-14 lg:mt-12 lg:space-y-16">
+                {shown.map((p) => (
+                  <PostRow key={p.slug} post={p} />
+                ))}
+              </ul>
+            </section>
+          </>
         )}
       </main>
       <Footer />
