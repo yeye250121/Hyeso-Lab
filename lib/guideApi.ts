@@ -1,5 +1,5 @@
 import { unstable_cache } from 'next/cache'
-import { getSupabaseAdmin } from './supabase-admin'
+import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 // 공개 콘텐츠(/guide) 데이터 접근 레이어. 글은 콘솔의 "콘텐츠"(guides 테이블)에서 쓴다.
 // guides 는 RLS 로 막혀 있어 서버에서만 읽고, 공개(is_published)된 글만 내보낸다.
@@ -87,21 +87,39 @@ function toPost(r: Row): GuidePost {
 // 로컬에서 비공개 초안까지 화면으로 확인할 때만 쓴다: GUIDE_PREVIEW_DRAFTS=1 npm run dev (운영 빌드에서는 무시된다)
 const PREVIEW_DRAFTS = process.env.NODE_ENV !== 'production' && process.env.GUIDE_PREVIEW_DRAFTS === '1'
 
+// 공개 글 조회 전용 클라이언트. 공용 관리자 클라이언트는 fetch 를 no-store 로 고정하는데,
+// 정적으로 만들어지는 페이지(/contents, sitemap)에서는 그 fetch 가 "Dynamic server usage" 오류를 낸다.
+// 여기서는 Next 기본 fetch 를 쓰고, 갱신은 바깥의 unstable_cache(태그 guides)가 맡는다.
+let reader: SupabaseClient | null = null
+function getReader(): SupabaseClient {
+  if (!reader) {
+    reader = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+      auth: { autoRefreshToken: false, persistSession: false },
+    })
+  }
+  return reader
+}
+
 async function fetchPosts(includeDrafts: boolean): Promise<GuidePost[]> {
-    let q = getSupabaseAdmin().from('guides').select(COLUMNS)
+    let q = getReader().from('guides').select(COLUMNS)
     if (!includeDrafts) q = q.eq('is_published', true)
     const { data, error } = await q
       .order('published_at', { ascending: false, nullsFirst: false })
       .order('created_at', { ascending: false })
-    if (error) {
-      console.error('[guideApi] load failed:', error.message)
-      return []
-    }
+    // 실패를 빈 목록으로 돌려주면 그 빈 목록이 캐시에 남는다. 던져서 캐시에 넣지 않는다.
+    if (error) throw new Error(error.message)
     return ((data ?? []) as unknown as Row[]).map(toPost)
 }
 
 const loadCached = unstable_cache(() => fetchPosts(false), ['guides-published'], { revalidate: 3600, tags: [GUIDE_CACHE_TAG] })
-const loadPublished = () => (PREVIEW_DRAFTS ? fetchPosts(true) : loadCached())
+const loadPublished = async (): Promise<GuidePost[]> => {
+  try {
+    return await (PREVIEW_DRAFTS ? fetchPosts(true) : loadCached())
+  } catch (e) {
+    console.error('[guideApi] load failed:', e instanceof Error ? e.message : e)
+    return []
+  }
+}
 
 /** 공개된 글 목록(최신순). 목록에는 본문을 싣지 않는다 */
 export async function getGuides(): Promise<GuideSummary[]> {
