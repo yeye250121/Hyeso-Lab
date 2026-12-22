@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react'
 import Navbar from '@/components/shared/Navbar'
 import Footer from '@/components/shared/Footer'
 import JsonLd from '@/components/shared/JsonLd'
-import { getGuide, getGuides } from '@/lib/guideApi'
+import { getGuide, getGuides, RSS_PATH } from '@/lib/guideApi'
 import { absUrl, breadcrumbLd, pageMeta, SITE_NAME } from '@/lib/seo'
 import PostRow, { formatDate } from '@/components/contents/PostRow'
 import PostToc from '@/components/contents/PostToc'
@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: Props) {
   const meta = pageMeta({ title: post.title, description: post.description, path: `/contents/${post.slug}`, image: post.image })
   return {
     ...meta,
+    alternates: { ...meta.alternates, types: { 'application/rss+xml': [{ url: RSS_PATH, title: '혜택연구소 콘텐츠' }] } },
     openGraph: { ...meta.openGraph, type: 'article', publishedTime: post.publishedAt, modifiedTime: post.updatedAt },
   }
 }

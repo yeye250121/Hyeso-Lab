@@ -4,19 +4,18 @@ import Footer from '@/components/shared/Footer'
 import JsonLd from '@/components/shared/JsonLd'
 import PostRow from '@/components/contents/PostRow'
 import FeaturedPosts from '@/components/contents/FeaturedPosts'
-import { getGuides } from '@/lib/guideApi'
+import { CONTENTS_DESCRIPTION, getGuides, RSS_PATH } from '@/lib/guideApi'
 import { breadcrumbLd, pageMeta } from '@/lib/seo'
 
 // 콘텐츠 목록. 글은 콘솔의 "콘텐츠"에서 쓰고, 공개로 바꾸면 여기에 뜬다.
 // 분류(?category=)는 같은 목록을 걸러 보여주는 것이라 대표 주소는 /contents 하나다.
 export async function generateMetadata() {
   const posts = await getGuides()
+  const meta = pageMeta({ title: '인터넷·가전렌탈 콘텐츠', description: CONTENTS_DESCRIPTION, path: '/contents' })
   return {
-    ...pageMeta({
-      title: '인터넷·가전렌탈 콘텐츠',
-      description: '약정, 위약금, 사은품, 이사 이전까지. 인터넷과 가전렌탈을 가입하기 전에 알아두면 좋은 내용을 정리했어요.',
-      path: '/contents',
-    }),
+    ...meta,
+    // RSS 자동 발견용 <link rel="alternate" type="application/rss+xml">
+    alternates: { ...meta.alternates, types: { 'application/rss+xml': [{ url: RSS_PATH, title: '혜택연구소 콘텐츠' }] } },
     // 글이 하나도 없을 때는 빈 페이지가 색인되지 않게 한다
     ...(posts.length === 0 ? { robots: { index: false } } : {}),
   }

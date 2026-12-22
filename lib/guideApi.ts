@@ -6,6 +6,11 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 export const GUIDE_CACHE_TAG = 'guides'
 
+/** /contents 의 meta description. RSS 채널 설명도 같은 문장을 쓴다 */
+export const CONTENTS_DESCRIPTION = '약정, 위약금, 사은품, 이사 이전까지. 인터넷과 가전렌탈을 가입하기 전에 알아두면 좋은 내용을 정리했어요.'
+/** RSS 피드 주소. 목록·글 페이지 head 의 alternate 링크와 피드 자신이 함께 쓴다 */
+export const RSS_PATH = '/rss.xml'
+
 export type GuideCategory = { id: string; name: string; slug: string }
 export type GuideSummary = {
   slug: string
@@ -128,4 +133,9 @@ export async function getGuides(): Promise<GuideSummary[]> {
 
 export async function getGuide(slug: string): Promise<GuidePost | null> {
   return (await loadPublished()).find((g) => g.slug === slug) ?? null
+}
+
+/** 공개된 글 전체(본문 포함, 최신순). RSS 피드가 쓴다 */
+export async function getGuidePosts(limit = 50): Promise<GuidePost[]> {
+  return (await loadPublished()).slice(0, limit)
 }
