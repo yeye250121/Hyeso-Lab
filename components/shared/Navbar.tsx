@@ -34,7 +34,7 @@ export default function Navbar() {
         <Link href="/">
           <Image
             src={NAV_LOGO_URL}
-            alt="혜택 연구소"
+            alt="혜택연구소"
             width={720}
             height={264}
             priority

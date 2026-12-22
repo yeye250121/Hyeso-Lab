@@ -72,7 +72,7 @@ export default function AdminLayout({ children, wide = false }: AdminLayoutProps
       {/* 모바일 헤더 */}
       <div className="lg:hidden fixed top-0 left-0 right-0 h-16 bg-bg-card border-b border-border flex items-center justify-between px-4 z-40">
         <Link href={cp('/')} className="flex items-center gap-2">
-          <Image src={LOGO_URL} alt="혜택 연구소" width={512} height={512} className="h-6 w-6" />
+          <Image src={LOGO_URL} alt="혜택연구소" width={512} height={512} className="h-6 w-6" />
           <span className="text-body font-semibold text-text-primary">혜택연구소</span>
         </Link>
         <button

@@ -143,7 +143,7 @@ export default function Sidebar({ isMobile = false }: { isMobile?: boolean }) {
       <div className={`${collapsed ? 'px-3' : 'px-4'} pt-4 pb-3`}>
         <div className="flex items-center gap-2 h-8">
           <Link href={cp('/')} className="flex items-center gap-2 min-w-0" title="혜택연구소">
-            <Image src={LOGO_URL} alt="혜택 연구소" width={512} height={512} className="h-6 w-6 shrink-0" />
+            <Image src={LOGO_URL} alt="혜택연구소" width={512} height={512} className="h-6 w-6 shrink-0" />
             {!collapsed && <span className="text-[14px] font-bold text-text-primary tracking-[-0.02em] whitespace-nowrap">혜택연구소</span>}
           </Link>
           {!collapsed && (

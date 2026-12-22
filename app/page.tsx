@@ -15,13 +15,18 @@ export const revalidate = 600
 
 import JsonLd from '@/components/shared/JsonLd'
 import { pageMeta } from '@/lib/seo'
+// 줄임말 "혜소" 검색에도 잡히도록 title·description 맨 앞에 둔다. title 은 absolute 라 공통 템플릿(%s | 혜택연구소)과 무관하다.
+const HOME_DESCRIPTION = '혜소는 광고 모델 대신 그 돈을 사은품으로 드려요. 인터넷·TV 최대 지원금과 가전렌탈 비교, 다른 곳이 더 주면 차액의 120% 보상, 설치 당일 현금 지급.'
+const homeMeta = pageMeta({
+  title: '혜소 - 인터넷 가입 사은품 · 가전렌탈 지원금 | 혜택연구소',
+  description: HOME_DESCRIPTION,
+  path: '/',
+  absoluteTitle: true,
+})
 export const metadata: Metadata = {
-  ...pageMeta({
-    title: '인터넷 가입 사은품 · 가전렌탈 지원금 | 혜택연구소',
-    description: '광고 모델 대신 그 돈을 사은품으로. 인터넷·TV 최대 지원금과 가전렌탈 552종 비교, 다른 곳이 더 주면 차액의 120% 보상, 설치 당일 현금 지급.',
-    path: '/',
-    absoluteTitle: true,
-  }),
+  ...homeMeta,
+  // 공유 카드 제목(og·twitter)은 그대로 두고 twitter 설명만 본문 description 과 맞춘다
+  twitter: { ...homeMeta.twitter, title: '인터넷 가입 사은품 · 가전렌탈 지원금 | 혜택연구소', description: HOME_DESCRIPTION },
   openGraph: { title: '놓치고 있던 혜택, 대신 알아볼게요 | 혜택연구소', description: '광고 모델 대신, 그 돈을 사은품으로 드려요. 차액 120% 보상 · 설치 당일 현금 · 권유 없음', url: '/', siteName: '혜택연구소', images: [{ url: '/og-home.png', width: 1200, height: 630 }], locale: 'ko_KR', type: 'website' },
 }
 

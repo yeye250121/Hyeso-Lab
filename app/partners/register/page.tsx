@@ -54,7 +54,7 @@ export default function PartnersRegisterPage() {
     <div className="min-h-screen bg-white">
       <main className="max-w-md mx-auto px-6 py-10">
         <Link href="/" className="inline-flex items-center gap-2">
-          <Image src={LOGO_URL} alt="혜택 연구소" width={512} height={512} className="h-7 w-7" />
+          <Image src={LOGO_URL} alt="혜택연구소" width={512} height={512} className="h-7 w-7" />
           <span className="text-[15px] font-bold text-[#191f28]">혜택연구소 파트너스</span>
         </Link>
         <h1 className="mt-6 text-[26px] font-bold text-[#191f28] leading-snug">파트너스 가입 신청</h1>

@@ -24,6 +24,7 @@ export default function HowPossible() {
           <p className="text-[12px] font-medium text-[#ff9fb8]">어떻게 가능할까요?</p>
           <h2 className="mt-3 text-[22px] lg:text-[32px] font-semibold tracking-[-0.02em] leading-[1.3] break-keep">광고 모델을 쓰지 않아요</h2>
           <p className="mt-5 text-[15px] lg:text-[16px] leading-relaxed text-white/70 max-w-[40ch] break-keep">광고에 쓸 돈을 전부 고객에게 돌려드려요. 월 요금은 어디서 가입해도 같아요. 다른 건 사은품뿐이에요.</p>
+          <p className="mt-6 pt-6 border-t border-white/10 text-[13px] lg:text-[14px] leading-relaxed text-white/55 max-w-[40ch] break-keep" data-testid="brand-note">{"혜소는 '혜택연구소'의 줄임말이에요. 놓치고 있던 인터넷·렌탈 혜택을 대신 찾아드려요."}</p>
         </Reveal>
         <div ref={ref} className="rounded-[24px] bg-white/[0.06] ring-1 ring-white/10 p-6 lg:p-8">
           <div className="grid grid-cols-2 gap-8 items-end h-[280px]">

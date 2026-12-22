@@ -73,7 +73,7 @@ export default function Footer({
               // 로컬(public) 로고는 변환 없이 그대로. 최적화 한도(402)에 걸려도 보이게
               unoptimized={logoSrc.startsWith('/')}
               src={logoSrc}
-              alt="혜택 연구소"
+              alt="혜택연구소"
               width={720}
               height={264}
               className="h-5 w-auto opacity-80"
@@ -116,7 +116,7 @@ export default function Footer({
         {showCopyright && (
           <div className="mt-12 pt-8 border-t border-[var(--l-line,#e5e7eb)]">
             <p className="text-[var(--l-muted,#6b7280)] text-sm text-center">
-              © {new Date().getFullYear()} 혜택 연구소. All rights reserved.
+              © {new Date().getFullYear()} 혜택연구소. All rights reserved.
             </p>
           </div>
         )}

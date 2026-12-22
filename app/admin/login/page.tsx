@@ -45,7 +45,7 @@ export default function AdminLoginPage() {
         <div className="bg-bg-card rounded-card p-8">
           <div className="text-center mb-8">
             <div className="flex items-center justify-center gap-2 mb-4">
-              <Image src={LOGO_URL} alt="혜택 연구소" width={512} height={512} className="h-8 w-8" />
+              <Image src={LOGO_URL} alt="혜택연구소" width={512} height={512} className="h-8 w-8" />
               <span className="text-headline text-text-primary">Admin</span>
             </div>
             <p className="text-body text-text-secondary">관리자 로그인</p>
