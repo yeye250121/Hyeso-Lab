@@ -39,7 +39,7 @@ export default function PostToc({ headings, variant }: { headings: GuideHeading[
               aria-current={on ? 'location' : undefined}
               className={
                 variant === 'side'
-                  ? `-ml-px block border-l-2 py-1.5 text-[14px] leading-snug break-keep transition-colors ${h.level === 3 ? 'pl-7' : 'pl-4'} ${
+                  ? `-ml-px block border-l-2 py-1.5 text-[13px] leading-snug break-keep transition-colors ${h.level === 3 ? 'pl-6' : 'pl-3.5'} ${
                       on ? 'border-[#ff8fab] font-semibold text-[#191f28]' : 'border-transparent text-[#8b95a1] hover:text-[#333d4b]'
                     }`
                   : `block py-1.5 text-[15px] leading-snug text-[#4e5968] break-keep ${h.level === 3 ? 'pl-4' : ''}`

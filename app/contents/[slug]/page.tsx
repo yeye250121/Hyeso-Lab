@@ -57,9 +57,10 @@ export default async function GuidePostPage({ params }: Props) {
       <Navbar />
       <JsonLd data={[articleLd, breadcrumbLd([{ name: '콘텐츠', path: '/contents' }, { name: post.title, path: `/contents/${post.slug}` }])]} />
       <main className="flex-1 w-full max-w-[1100px] mx-auto px-6 pt-8 pb-28 lg:pt-12">
-        {/* 본문 700px 한 단 + 데스크톱에서만 오른쪽에 따라오는 목차 */}
-        <div className="lg:grid lg:grid-cols-[minmax(0,700px)_220px] lg:justify-between lg:gap-x-14">
-          <div className="min-w-0">
+        {/* 본문은 700px 한 단을 가운데에 둔다. 넓은 화면에서는 오른쪽 여백에 목차가 따라온다 */}
+        <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_700px_minmax(0,1fr)] xl:gap-x-8">
+          <div className="hidden xl:block" aria-hidden />
+          <div className="mx-auto min-w-0 max-w-[700px] xl:mx-0 xl:max-w-none">
             <article data-testid="guide-post">
               {post.hasCover && post.image && (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -70,14 +71,14 @@ export default async function GuidePostPage({ params }: Props) {
                   {post.category.name}
                 </Link>
               )}
-              <h1 className="mt-4 text-[30px] font-bold leading-[1.35] text-[#333d4b] break-keep lg:text-[44px] lg:leading-[1.28]">{post.title}</h1>
+              <h1 className="mt-4 text-[30px] font-bold leading-[1.35] text-[#333d4b] break-keep lg:text-[48px] lg:leading-[1.25]">{post.title}</h1>
               <p className="mt-7 text-[16px] font-semibold text-[#4e5968] lg:mt-9">혜소</p>
               <p className="mt-0.5 text-[14px] text-[#8b95a1]">
                 <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
                 {formatDate(post.updatedAt) !== formatDate(post.publishedAt) && <span> · {formatDate(post.updatedAt)} 수정</span>}
               </p>
 
-              <div className="mt-8 lg:hidden">
+              <div className="mt-8 xl:hidden">
                 <PostToc headings={post.headings} variant="inline" />
               </div>
 
@@ -122,7 +123,7 @@ export default async function GuidePostPage({ params }: Props) {
             )}
           </div>
 
-          <aside className="hidden lg:block">
+          <aside className="hidden xl:block">
             <PostToc headings={post.headings} variant="side" />
           </aside>
         </div>

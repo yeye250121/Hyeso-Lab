@@ -17,10 +17,10 @@ export default function FeaturedPosts({ posts }: { posts: GuideSummary[] }) {
     <section className="flex flex-col gap-7 lg:flex-row lg:items-center lg:gap-12" data-testid="guide-featured" aria-label="대표 글">
       <div className="min-w-0 flex-1 lg:py-4">
         <Link href={`/contents/${post.slug}`} className="group block" key={post.slug}>
-          <h2 className="animate-[fadeIn_.25s_ease-out] text-[26px] font-bold leading-[1.38] text-[#191f28] break-keep group-hover:text-[#e8527d] lg:text-[36px]">
+          <h2 className="animate-[fadeIn_.25s_ease-out] line-clamp-3 text-[22px] font-bold leading-[1.4] text-[#191f28] break-keep lg:line-clamp-2 lg:text-[36px] lg:leading-[1.36] lg:group-hover:text-[#e8527d]">
             {post.title}
           </h2>
-          <p className="mt-4 line-clamp-3 animate-[fadeIn_.25s_ease-out] text-[16px] leading-[1.65] text-[#6b7684] break-keep lg:text-[17px]">{post.description}</p>
+          <p className="mt-3 line-clamp-2 animate-[fadeIn_.25s_ease-out] text-[16px] leading-[1.65] lg:mt-4 text-[#6b7684] break-keep lg:text-[17px]">{post.description}</p>
         </Link>
         {posts.length > 1 && (
           <div className="mt-7 flex items-center gap-3 lg:mt-10">

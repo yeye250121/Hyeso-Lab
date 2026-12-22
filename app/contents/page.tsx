@@ -47,8 +47,9 @@ export default async function GuideListPage({ searchParams }: { searchParams?: {
             <section className={active ? '' : 'mt-20 lg:mt-28'}>
               <h2 className="text-[24px] font-bold text-[#333d4b] lg:text-[32px]">{active ? categories.find((c) => c.slug === active)!.name : '전체 글'}</h2>
 
+              {/* 모바일: 분류 칩 */}
               {categories.length > 1 && (
-                <nav className="mt-6 flex flex-wrap gap-2" aria-label="분류">
+                <nav className="mt-6 flex flex-wrap gap-2 lg:hidden" aria-label="분류">
                   <Chip href="/contents" active={!active} label="전체" />
                   {categories.map((c) => (
                     <Chip key={c.slug} href={`/contents?category=${encodeURIComponent(c.slug)}`} active={active === c.slug} label={c.name} />
@@ -56,11 +57,30 @@ export default async function GuideListPage({ searchParams }: { searchParams?: {
                 </nav>
               )}
 
-              <ul className="mt-10 max-w-[760px] space-y-14 lg:mt-12 lg:space-y-16">
-                {shown.map((p) => (
-                  <PostRow key={p.slug} post={p} />
-                ))}
-              </ul>
+              <div className="mt-10 lg:mt-12 lg:flex lg:items-start lg:gap-[72px]">
+                <ul className="min-w-0 flex-1 space-y-14 lg:space-y-16">
+                  {shown.map((p) => (
+                    <PostRow key={p.slug} post={p} />
+                  ))}
+                </ul>
+
+                {/* 데스크톱: 오른쪽 분류 상자 */}
+                <nav className="sticky top-24 hidden w-[300px] shrink-0 rounded-3xl bg-[#f2f4f6] p-6 lg:block" aria-label="분류" data-testid="guide-categories">
+                  <p className="text-[17px] font-bold text-[#333d4b]">분류</p>
+                  <ul className="mt-4 space-y-1">
+                    <CategoryRow href="/contents" active={!active} label="전체" count={posts.length} />
+                    {categories.map((c) => (
+                      <CategoryRow
+                        key={c.slug}
+                        href={`/contents?category=${encodeURIComponent(c.slug)}`}
+                        active={active === c.slug}
+                        label={c.name}
+                        count={posts.filter((p) => p.category?.slug === c.slug).length}
+                      />
+                    ))}
+                  </ul>
+                </nav>
+              </div>
             </section>
           </>
         )}
@@ -81,5 +101,22 @@ function Chip({ href, active, label }: { href: string; active: boolean; label: s
     >
       {label}
     </Link>
+  )
+}
+
+function CategoryRow({ href, active, label, count }: { href: string; active: boolean; label: string; count: number }) {
+  return (
+    <li>
+      <Link
+        href={href}
+        aria-current={active ? 'page' : undefined}
+        className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-[15px] transition-colors ${
+          active ? 'bg-white font-bold text-[#191f28]' : 'font-medium text-[#4e5968] hover:bg-[#e9ecef]'
+        }`}
+      >
+        {label}
+        <span className={`text-[13px] tabular-nums ${active ? 'text-[#e8527d]' : 'text-[#8b95a1]'}`}>{count}</span>
+      </Link>
+    </li>
   )
 }

@@ -25,7 +25,7 @@ export function PostChips({ post }: { post: GuideSummary }) {
 export default function PostRow({ post }: { post: GuideSummary }) {
   return (
     <li>
-      <Link href={`/contents/${post.slug}`} className="group flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8" data-testid="guide-row">
+      <Link href={`/contents/${post.slug}`} className="group flex flex-col gap-5 sm:flex-row sm:items-end sm:gap-8" data-testid="guide-row">
         {post.image && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -37,7 +37,7 @@ export default function PostRow({ post }: { post: GuideSummary }) {
         )}
         <div className="min-w-0 flex-1">
           <PostChips post={post} />
-          <h3 className="mt-3 text-[19px] font-bold leading-[1.45] text-[#191f28] break-keep group-hover:text-[#e8527d] lg:text-[21px]">{post.title}</h3>
+          <h3 className="mt-3 text-[19px] font-bold leading-[1.45] text-[#191f28] break-keep lg:text-[20px] lg:group-hover:text-[#e8527d]">{post.title}</h3>
           <p className="mt-2 line-clamp-2 text-[15px] leading-[1.6] text-[#6b7684] break-keep lg:text-[16px]">{post.description}</p>
         </div>
       </Link>
