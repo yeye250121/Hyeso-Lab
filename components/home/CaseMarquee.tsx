@@ -19,17 +19,17 @@ export default function CaseMarquee({ cases, title = '지원금 지급 사례', 
   return (
     <section ref={ref} className={`bg-[var(--l-soft,#f9fafb)] py-16 overflow-hidden ${className}`} data-testid="landing-cases">
       <div className="px-6">
-        <h2 className="text-[18px] font-semibold tracking-[-0.02em]">{title}</h2>
-        <p className="mt-1 text-[13px] text-[var(--l-muted-2,#8b95a1)]">{subtitle}</p>
+        <h2 className="text-[length:var(--lt-title,18px)] font-[number:var(--lt-title-w,600)] leading-[1.35] tracking-[-0.02em]">{title}</h2>
+        <p className="mt-[var(--lt-sub-gap,4px)] text-[length:var(--lt-sub,13px)] text-[var(--lt-sub-color,var(--l-muted-2,#8b95a1))]">{subtitle}</p>
       </div>
-      <div className="mt-5" onTouchStart={() => setPaused(true)} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="mt-[var(--lt-gap,20px)]" onTouchStart={() => setPaused(true)} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <ul className={`flex gap-3 w-max pl-6 ${started ? 'landing-marquee' : ''} ${paused ? 'is-paused' : ''}`} style={{ ['--marquee-duration' as string]: `${cases.length * 6}s` }}>
           {items.map((c, i) => (
             <li key={i} className="w-[220px] shrink-0 rounded-2xl bg-[var(--l-card,#ffffff)] p-4 shadow-[0_2px_12px_rgba(0,0,0,0.03)]" data-testid="landing-case">
-              <p className="text-[12px] text-[var(--l-muted-2,#8b95a1)]">{c.name}{c.region ? ` · ${c.region}` : ''}</p>
-              <p className="mt-1 text-[14px] font-medium text-[var(--l-text-2,#333d4b)] truncate">{c.product}</p>
-              <p className="mt-2.5 text-[18px] font-semibold tabular-nums text-[var(--action-primary)]">{c.amount.toLocaleString('ko-KR')}원</p>
-              <p className="mt-0.5 text-[11px] text-[var(--l-faint,#b0b8c1)]">{c.date ? `${c.date.replace(/-/g, '.')} 지급` : '설치 후 지급'}</p>
+              <p className="text-[length:var(--lt-note,12px)] text-[var(--l-muted-2,#8b95a1)]">{c.name}{c.region ? ` · ${c.region}` : ''}</p>
+              <p className="mt-1 text-[length:var(--lt-sub,14px)] font-medium text-[var(--l-text-2,#333d4b)] truncate">{c.product}</p>
+              <p className="mt-2.5 text-[18px] font-[number:var(--lt-title-w,600)] tabular-nums text-[var(--action-primary)]">{c.amount.toLocaleString('ko-KR')}원</p>
+              <p className="mt-0.5 text-[length:var(--lt-note,11px)] text-[var(--lt-note-color,var(--l-faint,#b0b8c1))]">{c.date ? `${c.date.replace(/-/g, '.')} 지급` : '설치 후 지급'}</p>
             </li>
           ))}
         </ul>

@@ -10,6 +10,7 @@ import SuccessOverlay from '@/components/shared/SuccessOverlay'
 import Footer from '@/components/shared/Footer'
 import { pushMyLead } from '@/components/shared/localActivity'
 import { trackEvent } from '@/lib/analytics'
+import PretendardLink from '@/components/home/PretendardLink'
 import CaseMarquee from '@/components/home/CaseMarquee'
 import RecommendShelf from '@/components/internet/RecommendShelf'
 import type { InternetPick } from '@/lib/internetPicks'
@@ -35,6 +36,13 @@ const LINEUP_IMAGE = '/landing/rental-lineup.webp'
 
 const won = (n: number) => `${n.toLocaleString('ko-KR')}원`
 const man = (n: number) => (n % 10000 === 0 ? `${n / 10000}만원` : won(n))
+
+// 글자 단계(랜딩 전체 공통). 새 요소도 이 안에서 고른다.
+// 섹션 제목 22/700 · 섹션 설명 15/400 · 소제목 15/600 · 본문·목록 15 · 보조 13 · 버튼·입력 16 · 강조 금액 18/700
+const T_TITLE = 'text-[22px] leading-[1.35] font-bold tracking-[-0.02em] text-[var(--l-text,#191f28)] break-keep'
+const T_SUB = 'mt-2 text-[15px] leading-[1.6] text-[var(--l-muted,#6b7684)] break-keep'
+const T_LABEL = 'text-[15px] font-semibold text-[var(--l-text-2,#333d4b)]'
+const T_NOTE = 'text-[13px] leading-[1.5] text-[var(--l-muted-2,#8b95a1)] break-keep'
 
 export default function PartnerLanding({
   code,
@@ -133,10 +141,11 @@ export default function PartnerLanding({
 
   const done = doneId !== null
   const applicationHref = service === 'internet' ? `/internet/application?lead=${doneId}` : `/electronics/application?lead=${doneId}`
-  const chip = (active: boolean) => `h-14 rounded-2xl text-center px-4 transition-colors ${active ? 'bg-[var(--l-pink-soft,#fff1f5)] ring-[1.5px] ring-[var(--action-primary)]' : 'bg-[var(--l-sub,#f2f4f6)] hover:bg-[var(--l-sub-hover,#eceef1)]'}`
+  const chip = (active: boolean) => `h-[52px] rounded-2xl text-center px-4 transition-colors ${active ? 'bg-[var(--l-pink-soft,#fff1f5)] ring-[1.5px] ring-[var(--action-primary)]' : 'bg-[var(--l-sub,#f2f4f6)] hover:bg-[var(--l-sub-hover,#eceef1)]'}`
 
   return (
     <div className="landing-root min-h-screen bg-[var(--l-outer,#f2f4f6)] text-[var(--l-text,#191f28)]" data-theme={theme} data-testid="partner-landing">
+      <PretendardLink />
       <div className="max-w-[480px] mx-auto min-h-screen bg-[var(--l-card,#ffffff)] md:shadow-[0_0_40px_rgba(0,0,0,0.06)]">
       {(submitting || done) && (
         <SuccessOverlay
@@ -173,15 +182,15 @@ export default function PartnerLanding({
       </div>
 
       {/* 히어로 */}
-      <section className="px-6 pt-14 pb-16 text-center">
+      <section className="px-6 py-16 text-center">
         <Image src={LOGO} alt="혜택연구소" width={720} height={264} priority className="l-light h-6 w-auto mx-auto" />
         <Image src={LOGO_DARK} alt="" aria-hidden width={360} height={132} unoptimized className="l-dark h-6 w-auto mx-auto" />
         <p className="mt-6 text-[16px] font-medium text-[var(--l-muted-2,#8b95a1)]">혜소보다 더 주면</p>
         <p className="mt-1 leading-none">
-          <span className="text-[18px] font-semibold text-[var(--l-text-2,#333d4b)] align-middle">차액의</span>{' '}
-          <span className="text-[56px] font-bold tracking-[-0.03em] text-[var(--action-primary)] align-middle tabular-nums" data-testid="landing-120">120%</span>
+          <span className="text-[22px] font-bold tracking-[-0.02em] text-[var(--l-text,#191f28)] align-middle">차액의</span>{' '}
+          <span className="text-[56px] font-bold tracking-[-0.03em] text-[var(--action-primary)] align-middle" data-testid="landing-120">120%</span>
         </p>
-        <p className="mt-1 text-[20px] font-semibold text-[var(--l-text-2,#333d4b)] tracking-[-0.01em]">보상해드려요.</p>
+        <p className="mt-1 text-[22px] font-bold tracking-[-0.02em] text-[var(--l-text,#191f28)]">보상해드려요.</p>
         {maxGift > 0 && (
           <p className="mt-4 text-[15px] text-[var(--l-muted,#6b7684)]">
             인터넷 최대 지원금 <span className="text-[18px] font-bold text-[var(--l-text-2,#333d4b)] tabular-nums">{won(maxGift)}</span>
@@ -190,23 +199,23 @@ export default function PartnerLanding({
         <button type="button" onClick={scrollToForm} className="mt-6 w-full h-[52px] rounded-2xl bg-[var(--action-primary)] hover:bg-[var(--action-primary-hover)] text-white text-[16px] font-semibold transition-colors" data-testid="landing-cta-top">
           내 사은품 확인하기
         </button>
-        <p className="mt-3 text-[12px] text-[var(--l-faint,#b0b8c1)]">동일 상품 · 약정 · 관리 조건 기준</p>
+        <p className={`mt-3 ${T_NOTE}`}>동일 상품 · 약정 · 관리 조건 기준</p>
       </section>
 
       {/* 상황별 추천: 인터넷 탭의 추천 선반을 그대로 쓴다. 카드에서 바로 비교·신청으로 간다(파트너 코드는 쿠키 hl_m 으로 이어진다) */}
       {picks.length > 0 && (
-        <section className="bg-[var(--l-soft,#f9fafb)] px-6 py-14 overflow-hidden" data-testid="landing-picks">
+        <section className="bg-[var(--l-soft,#f9fafb)] px-6 py-16 overflow-hidden" data-testid="landing-picks">
           <RecommendShelf picks={picks} arrows="always" />
         </section>
       )}
 
       {/* 폼 */}
       <section ref={formRef} id="form" className="px-6 py-16 scroll-mt-10" data-testid="landing-form">
-        <h2 className="text-[20px] font-semibold tracking-[-0.02em]">내 사은품 확인하기</h2>
-        <p className="mt-1 text-[14px] text-[var(--l-muted-2,#8b95a1)]">번호만 남기면 혜택연구소에서 전화 드려요.</p>
+        <h2 className={T_TITLE}>내 사은품 확인하기</h2>
+        <p className={T_SUB}>번호만 남기면 혜택연구소에서 전화 드려요.</p>
 
-        <p className="mt-8 text-[13px] font-medium text-[var(--l-muted,#6b7684)]">찾는 혜택</p>
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <p className={`mt-6 ${T_LABEL}`}>찾는 혜택</p>
+        <div className="mt-2.5 grid grid-cols-2 gap-2">
           {SERVICES.map((s) => {
             const active = service === s.key
             return (
@@ -217,8 +226,8 @@ export default function PartnerLanding({
           })}
         </div>
 
-        <p className="mt-5 text-[13px] font-medium text-[var(--l-muted,#6b7684)]">지금 쓰는 게 있나요?</p>
-        <div className="mt-2 grid grid-cols-2 gap-2">
+        <p className={`mt-6 ${T_LABEL}`}>지금 쓰는 게 있나요?</p>
+        <div className="mt-2.5 grid grid-cols-2 gap-2">
           {(
             [
               ['new', '처음이에요'],
@@ -244,18 +253,18 @@ export default function PartnerLanding({
           onChange={(e) => setPhone(formatPhone(e.target.value))}
           placeholder="휴대폰 번호"
           data-testid="landing-phone"
-          className={`mt-5 w-full h-[52px] px-4 rounded-2xl bg-[var(--l-sub,#f2f4f6)] text-[16px] font-medium tracking-wide placeholder:font-normal placeholder:text-[var(--l-faint,#b0b8c1)] focus:outline-none focus:ring-[1.5px] ${touched && !isValidPhone(phone) ? 'ring-[1.5px] ring-[#f04452]' : 'focus:ring-[var(--action-primary)]'}`}
+          className={`mt-6 w-full h-[52px] px-4 rounded-2xl bg-[var(--l-sub,#f2f4f6)] text-[16px] font-medium placeholder:font-normal placeholder:text-[var(--l-faint,#b0b8c1)] focus:outline-none focus:ring-[1.5px] ${touched && !isValidPhone(phone) ? 'ring-[1.5px] ring-[#f04452]' : 'focus:ring-[var(--action-primary)]'}`}
         />
 
         {/* 동의 */}
-        <div className="mt-3 rounded-2xl bg-[var(--l-sub,#f2f4f6)] px-4 py-3">
+        <div className="mt-2 rounded-2xl bg-[var(--l-sub,#f2f4f6)] px-4 py-3">
           <div className="flex items-center justify-between">
             <label className="flex items-center gap-2.5 cursor-pointer">
               <span className={`w-6 h-6 rounded-full flex items-center justify-center ${allAgreed ? 'bg-[var(--action-primary)] text-white' : 'bg-[var(--l-card,#ffffff)] text-[var(--l-line-strong,#d1d6db)] border border-[var(--l-line,#e5e8eb)]'}`}>
                 <Check className="w-3.5 h-3.5" strokeWidth={3} />
               </span>
               <input type="checkbox" className="sr-only" checked={allAgreed} onChange={(e) => toggleAll(e.target.checked)} data-testid="landing-agree-all" />
-              <span className="text-[14px] font-medium">전체 동의</span>
+              <span className="text-[15px] font-medium">전체 동의</span>
             </label>
             <button type="button" onClick={() => setAgreementsOpen((v) => !v)} aria-expanded={agreementsOpen} className="p-1 text-[var(--l-muted-2,#8b95a1)]">
               <ChevronDown className={`w-5 h-5 transition-transform ${agreementsOpen ? 'rotate-180' : ''}`} />
@@ -286,14 +295,13 @@ export default function PartnerLanding({
         </button>
       </section>
 
-      {/* 사은품 표 (연회색 섹션, 금액은 보일 때 뿅) */}
       {/* 왜 가능한가: 광고 모델을 쓰지 않는다 (연회색 섹션) */}
       <section className="bg-[var(--l-soft,#f9fafb)] px-6 py-16" data-testid="landing-why">
-        <p className="text-[12px] font-medium text-[var(--action-primary)]">어떻게 가능할까요?</p>
-        <h2 className="mt-1.5 text-[22px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--l-text,#191f28)]">
+        <p className="text-[13px] font-semibold text-[var(--action-primary)]">어떻게 가능할까요?</p>
+        <h2 className={`mt-1.5 ${T_TITLE}`}>
           광고 모델을 쓰지 않아요.
         </h2>
-        <p className="mt-3 text-[14px] leading-relaxed text-[var(--l-muted,#6b7684)]">
+        <p className={T_SUB}>
           광고에 쓸 돈을 <span className="text-[var(--l-text-2,#333d4b)] font-medium">전부 고객에게</span> 돌려드려요.
           <br />
           그래서 더 드릴 수 있어요.
@@ -301,9 +309,10 @@ export default function PartnerLanding({
 
         <CompareChart />
 
-        <p className="mt-5 text-[12px] text-[var(--l-muted-2,#8b95a1)]">월 요금은 어디나 같아요. 다른 건 사은품뿐.</p>
+        <p className={`mt-3 ${T_NOTE}`}>월 요금은 어디나 같아요. 다른 건 사은품뿐.</p>
       </section>
 
+      {/* 사은품 표. 위 섹션과 같은 연회색이라 위 여백 없이 이어 붙인다(금액은 누르면 뿅) */}
       {carriers.length > 0 && <GiftTable carriers={carriers} />}
 
       {/* 렌탈 가능한 가전 */}
@@ -314,25 +323,25 @@ export default function PartnerLanding({
 
       {/* 절차 */}
       <section className="px-6 py-16">
-        <h2 className="text-[18px] font-semibold tracking-[-0.02em]">이렇게 진행돼요</h2>
-        <ol className="mt-4 space-y-2.5">
+        <h2 className={T_TITLE}>이렇게 진행돼요</h2>
+        <ol className="mt-6 space-y-2">
           {[
             ['번호를 남겨요', '이름은 필요 없어요.'],
             ['혜택연구소에서 전화 드려요', '사은품 금액을 먼저 확정해 드려요.'],
             ['설치 후 현금으로 받아요', '정해진 금액이 계좌로 들어가요.'],
           ].map(([t, d], i) => (
             <li key={t} className="flex gap-3.5 rounded-2xl bg-[var(--l-soft,#f9fafb)] px-4 py-4">
-              <span className="w-6 h-6 shrink-0 rounded-full bg-[var(--l-pink-soft,#fff1f5)] text-[var(--action-primary)] text-[12px] font-semibold flex items-center justify-center">{i + 1}</span>
+              <span className="w-6 h-6 shrink-0 rounded-full bg-[var(--l-pink-soft,#fff1f5)] text-[var(--action-primary)] text-[13px] font-semibold flex items-center justify-center">{i + 1}</span>
               <div>
-                <p className="text-[14px] font-medium text-[var(--l-text-2,#333d4b)]">{t}</p>
-                <p className="mt-0.5 text-[13px] text-[var(--l-muted-2,#8b95a1)]">{d}</p>
+                <p className={T_LABEL}>{t}</p>
+                <p className={`mt-0.5 ${T_NOTE}`}>{d}</p>
               </div>
             </li>
           ))}
         </ol>
 
-        <details className="group mt-6 rounded-2xl bg-[var(--l-soft,#f9fafb)] px-4" data-testid="landing-terms">
-          <summary className="flex items-center justify-between h-13 py-3.5 cursor-pointer list-none text-[14px] font-medium text-[var(--l-text-2,#333d4b)]">
+        <details className="group mt-2 rounded-2xl bg-[var(--l-soft,#f9fafb)] px-4" data-testid="landing-terms">
+          <summary className="flex items-center justify-between py-4 cursor-pointer list-none text-[15px] font-semibold text-[var(--l-text-2,#333d4b)]">
             120% 보상, 꼭 알아두세요
             <ChevronDown className="w-5 h-5 text-[var(--l-muted-2,#8b95a1)] transition-transform group-open:rotate-180" />
           </summary>
@@ -353,7 +362,7 @@ export default function PartnerLanding({
 
       {/* 하단 고정 CTA (폼이 안 보일 때만) */}
       {!formInView && !done && (
-        <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-5 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 bg-gradient-to-t from-white via-white/95 to-transparent">
+        <div className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 px-6 pb-[max(16px,env(safe-area-inset-bottom))] pt-3 bg-gradient-to-t from-[var(--l-card,#ffffff)] from-60% to-transparent">
           <div className="flex gap-2">
             <a href="tel:01074694385" aria-label="전화하기" className="w-[52px] h-[52px] shrink-0 rounded-2xl bg-[var(--l-sub,#f2f4f6)] flex items-center justify-center text-[var(--l-text-2,#333d4b)]">
               <Phone className="w-5 h-5" />
@@ -380,12 +389,12 @@ export function CompareChart({ word = '지원금' }: { word?: string } = {}) {
     return () => io.disconnect()
   }, [])
   const seg = (h: number, cls: string, label: string, delay: number) => (
-    <div className={`${grow ? 'landing-grow' : 'scale-y-0'} w-full rounded-[10px] flex items-center justify-center text-[12px] ${cls}`} style={{ height: h, animationDelay: `${delay}ms` }}>
+    <div className={`${grow ? 'landing-grow' : 'scale-y-0'} w-full rounded-[10px] flex items-center justify-center text-[length:var(--lt-chart,12px)] ${cls}`} style={{ height: h, animationDelay: `${delay}ms` }}>
       <span className={`${grow ? 'landing-fade' : 'opacity-0'}`} style={{ animationDelay: `${delay + 350}ms` }}>{label}</span>
     </div>
   )
   return (
-    <div ref={ref} className="mt-7 rounded-[20px] bg-[var(--l-card,#ffffff)] p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]" data-testid="landing-chart" data-grown={grow ? '1' : '0'}>
+    <div ref={ref} className="mt-[var(--lt-gap,28px)] rounded-[20px] bg-[var(--l-card,#ffffff)] p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]" data-testid="landing-chart" data-grown={grow ? '1' : '0'}>
       <div className="grid grid-cols-2 gap-5 items-end h-[196px]">
         {/* 다른 곳: 광고비·마진이 위를 차지하고 지원금은 아래 조금 */}
         <div className="flex flex-col justify-end gap-1 h-full">
@@ -395,18 +404,21 @@ export function CompareChart({ word = '지원금' }: { word?: string } = {}) {
         </div>
         {/* 혜택연구소: 전부 지원금 + 보상 배지 */}
         <div className="relative flex flex-col justify-end gap-1 h-full">
-          <div className={`${grow ? 'landing-pop landing-float' : 'opacity-0'} absolute -top-1 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 h-7 rounded-full bg-[#191f28] text-white text-[11px] font-semibold flex items-center gap-1 shadow-md`} style={{ animationDelay: '700ms, 1200ms' }}>
-            <span className="text-[var(--action-primary)]">+</span> 차액 × 120%
-            <span className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-2 h-2 rotate-45 bg-[#191f28]" />
+          {/* 떠다니는 애니메이션이 transform 을 쓰므로 가운데 정렬은 바깥 상자가 맡는다 */}
+          <div className="absolute -top-1 inset-x-0 flex justify-center">
+            <div className={`${grow ? 'landing-pop landing-float' : 'opacity-0'} relative whitespace-nowrap px-2.5 h-7 rounded-full bg-[var(--l-lead,#191f28)] text-white text-[length:var(--lt-legend,11px)] font-semibold flex items-center gap-1 shadow-md`} style={{ animationDelay: '700ms, 1200ms' }}>
+              <span className="text-[var(--action-primary)]">+</span> 차액 × 120%
+              <span className="absolute left-1/2 -bottom-1 -translate-x-1/2 w-2 h-2 rotate-45 bg-[var(--l-lead,#191f28)]" />
+            </div>
           </div>
-          {seg(152, 'bg-gradient-to-t from-[#ff7096] to-[#ff9fb8] text-white font-semibold text-[13px] shadow-[0_8px_20px_rgba(255,143,171,0.35)]', word, 240)}
+          {seg(152, 'bg-gradient-to-t from-[#ff7096] to-[#ff9fb8] text-white font-semibold !text-[13px] shadow-[0_8px_20px_rgba(255,143,171,0.35)]', word, 240)}
         </div>
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-5 text-center text-[12px]">
+      <div className="mt-3 grid grid-cols-2 gap-5 text-center text-[length:var(--lt-chart,12px)]">
         <span className="text-[var(--l-muted-2,#8b95a1)]">다른 곳</span>
         <span className="text-[var(--l-text-2,#333d4b)] font-medium">혜택연구소</span>
       </div>
-      <div className="mt-4 pt-3 border-t border-[var(--l-sub,#f2f4f6)] flex items-center justify-center gap-4 text-[11px] text-[var(--l-muted-2,#8b95a1)]">
+      <div className="mt-4 pt-3 border-t border-[var(--l-sub,#f2f4f6)] flex items-center justify-center gap-x-3.5 gap-y-1 flex-wrap text-[length:var(--lt-legend,11px)] text-[var(--l-muted-2,#8b95a1)]">
         <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-[3px] bg-[var(--l-sub,#f2f4f6)] border border-[var(--l-line,#e5e8eb)]" /> 광고비 · 마진</span>
         <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-[3px] bg-[var(--l-line-strong,#d1d6db)]" /> {word}</span>
         <span className="inline-flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-[3px] bg-[var(--action-primary)]" /> 혜택연구소 {word}</span>
@@ -441,22 +453,22 @@ function GiftTable({ carriers }: { carriers: Carrier[] }) {
   }
 
   return (
-    <section className="bg-[var(--l-soft,#f9fafb)] px-6 py-16" data-testid="landing-gifts">
+    <section className="bg-[var(--l-soft,#f9fafb)] px-6 pb-16" data-testid="landing-gifts">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <h2 className="text-[18px] font-semibold tracking-[-0.02em]">통신사별 최대 지원금</h2>
-          <p className="mt-1 text-[13px] text-[var(--l-muted-2,#8b95a1)]">눌러서 확인해 보세요.</p>
+          <h2 className={T_TITLE}>통신사별 최대 지원금</h2>
+          <p className={T_SUB}>눌러서 확인해 보세요.</p>
         </div>
         {!allRevealed && (
-          <button type="button" onClick={() => carriers.forEach((_, i) => setTimeout(() => reveal(i), i * 140))} className="shrink-0 text-[12px] font-medium text-[var(--l-muted-2,#8b95a1)] underline underline-offset-2" data-testid="landing-gift-reveal-all">
+          <button type="button" onClick={() => carriers.forEach((_, i) => setTimeout(() => reveal(i), i * 140))} className="shrink-0 text-[13px] font-medium text-[var(--l-muted-2,#8b95a1)] underline underline-offset-2" data-testid="landing-gift-reveal-all">
             전부 보기
           </button>
         )}
       </div>
-      <ul className="mt-4 rounded-2xl bg-[var(--l-card,#ffffff)] divide-y divide-[var(--l-sub,#f2f4f6)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+      <ul className="mt-6 rounded-2xl bg-[var(--l-card,#ffffff)] divide-y divide-[var(--l-sub,#f2f4f6)] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
         {carriers.map((c, i) => (
-          <li key={c.name} className={`relative flex items-center justify-between px-4 h-[56px] ${revealed[i] ? 'landing-row-flash' : ''}`}>
-            <span className="text-[14px] font-medium text-[var(--l-text-2,#333d4b)]">{c.name}</span>
+          <li key={c.name} className={`relative flex items-center justify-between px-4 h-[56px] first:rounded-t-2xl last:rounded-b-2xl ${revealed[i] ? 'landing-row-flash' : ''}`}>
+            <span className="text-[15px] font-medium text-[var(--l-text-2,#333d4b)]">{c.name}</span>
             <span className="relative inline-flex items-center justify-end min-w-[88px] h-9">
               {revealed[i] ? (
                 <>
@@ -482,7 +494,7 @@ function GiftTable({ carriers }: { carriers: Carrier[] }) {
                   {/* 금액 배지: 크게 튀어나왔다가 제자리 */}
                   <span className="landing-badge relative inline-flex items-baseline gap-1 h-9 px-3 rounded-full bg-[var(--action-primary)] text-white shadow-[0_6px_18px_rgba(255,143,171,0.45)]" data-testid="landing-gift-amount">
                     <span className="text-[15px] font-bold tabular-nums leading-9">{man(c.gift)}</span>
-                    {c.voucher > 0 && <span className="text-[11px] font-medium opacity-90">+ 상품권 {man(c.voucher)}</span>}
+                    {c.voucher > 0 && <span className="text-[13px] font-medium opacity-90">+ 상품권 {man(c.voucher)}</span>}
                   </span>
                 </>
               ) : (
@@ -499,7 +511,7 @@ function GiftTable({ carriers }: { carriers: Carrier[] }) {
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[12px] text-[var(--l-faint,#b0b8c1)]">가전렌탈 사은품은 상담 때 알려드려요.</p>
+      <p className={`mt-3 ${T_NOTE}`}>가전렌탈 사은품은 상담 때 알려드려요.</p>
     </section>
   )
 }
@@ -510,14 +522,14 @@ function RentalCatalog({ catalog }: { catalog: Catalog }) {
   const visible = open ? catalog.categories : catalog.categories.slice(0, 8)
   return (
     <section className="px-6 py-16" data-testid="landing-catalog">
-      <h2 className="text-[18px] font-semibold tracking-[-0.02em]">어떤 가전을 렌탈할 수 있나요?</h2>
-      <p className="mt-1 text-[13px] text-[var(--l-muted-2,#8b95a1)]">{catalog.productCount}종을 비교해요.</p>
+      <h2 className={T_TITLE}>어떤 가전을 렌탈할 수 있나요?</h2>
+      <p className={T_SUB}>{catalog.productCount}종을 비교해요.</p>
       {/* 대표 이미지 한 장(배경 투명 webp, 1200px). 라이트·다크 모두 그대로 쓴다 */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={LINEUP_IMAGE} alt="정수기, 공기청정기, 안마의자, 비데 등 렌탈 가전" width={1200} height={839} loading="lazy" className="mt-9 mb-3 w-1/2 h-auto mx-auto" data-testid="landing-lineup" />
+      <img src={LINEUP_IMAGE} alt="정수기, 공기청정기, 안마의자, 비데 등 렌탈 가전" width={1200} height={839} loading="lazy" className="mt-6 w-1/2 h-auto mx-auto" data-testid="landing-lineup" />
       {catalog.brands.length > 0 && (
         <>
-          <p className="mt-7 text-[14px] font-medium text-[var(--l-text-2,#333d4b)]">함께하는 브랜드</p>
+          <p className={`mt-8 ${T_LABEL}`}>함께하는 브랜드</p>
           <ul className="mt-2.5 grid grid-cols-4 gap-y-3 rounded-2xl bg-[var(--l-soft,#f9fafb)] px-3 py-4 text-center" data-testid="landing-brands">
             {catalog.brands.map((b) => (
               <li key={b} className="text-[13px] font-medium text-[var(--l-text-3,#4e5968)]">{b}</li>
@@ -527,18 +539,18 @@ function RentalCatalog({ catalog }: { catalog: Catalog }) {
       )}
       {catalog.categories.length > 0 && (
         <>
-          <p className="mt-7 text-[14px] font-medium text-[var(--l-text-2,#333d4b)]">이런 품목을 상담할 수 있어요</p>
+          <p className={`mt-8 ${T_LABEL}`}>이런 품목을 상담할 수 있어요</p>
           <ul className="mt-2.5 grid grid-cols-2 gap-y-2.5 gap-x-4" data-testid="landing-categories">
             {visible.map((c) => (
               <li key={c.slug}>
-                <Link href={`/electronics/${c.slug}`} className="inline-flex items-center gap-1.5 py-0.5 text-[13px] text-[var(--l-text-3,#4e5968)] hover:text-[var(--action-primary)]" data-testid="landing-category-link">
+                <Link href={`/electronics/${c.slug}`} className="inline-flex items-center gap-1.5 py-0.5 text-[15px] text-[var(--l-text-3,#4e5968)] hover:text-[var(--action-primary)]" data-testid="landing-category-link">
                   <span className="w-1 h-1 rounded-full bg-[var(--l-faint,#b0b8c1)]" /> {c.name}
                 </Link>
               </li>
             ))}
           </ul>
           {catalog.categories.length > 8 && (
-            <button type="button" onClick={() => setOpen((v) => !v)} className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-[var(--action-primary)]" data-testid="landing-categories-toggle">
+            <button type="button" onClick={() => setOpen((v) => !v)} className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-[var(--action-primary)]" data-testid="landing-categories-toggle">
               {open ? '접기' : '전체 품목 보기'} <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} />
             </button>
           )}

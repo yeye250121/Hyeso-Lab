@@ -552,8 +552,8 @@ body {
   100% { transform: scale(2.6); opacity: 0; }
 }
 @keyframes landingRowFlash {
-  0% { background-color: #fff1f5; }
-  100% { background-color: #ffffff; }
+  0% { background-color: var(--l-pink-soft, #fff1f5); }
+  100% { background-color: var(--l-card, #ffffff); }
 }
 @keyframes landingButtonOut {
   to { transform: scale(0.6); opacity: 0; }
@@ -611,6 +611,12 @@ html[data-landing-theme='dark'] .landing-root {
   --l-text-3: #c9c9d1;
   --l-muted: #a3a3ad;
   --l-muted-2: #8d8d98;
+}
+/* 랜딩 글꼴·글자 단계. 다른 화면과 함께 쓰는 부품(지급 사례, 비교 그래프)은 --lt-* 가 있으면 그 값을, 없으면 원래 값을 쓴다 */
+.landing-root {
+  font-family: 'Pretendard Variable', Pretendard, var(--font-noto-sans-kr), sans-serif;
+  --lt-title: 22px; --lt-title-w: 700; --lt-sub: 15px; --lt-sub-gap: 8px; --lt-sub-color: var(--l-muted, #6b7684);
+  --lt-note: 13px; --lt-note-color: var(--l-muted-2, #8b95a1); --lt-chart: 13px; --lt-legend: 12px; --lt-gap: 24px;
 }
 /* 라이트로 명시하면(시스템은 다크여도) 변수를 비워 폴백(라이트)으로 */
 .landing-root[data-theme='light'] {

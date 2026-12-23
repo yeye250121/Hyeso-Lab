@@ -37,16 +37,21 @@ export default function RecommendShelf({ picks, arrows = 'desktop' }: { picks: I
   };
 
   if (picks.length === 0) return null;
+  // 랜딩(480px 한 단): 화면이 넓어도 데스크톱 크기로 커지지 않게 하고, 글자는 랜딩 단계(22·15·13)에 맞춘다
+  const narrow = arrows === 'always';
+  const z = narrow
+    ? { h2: 'text-[22px] leading-[1.35] tracking-[-0.02em] break-keep', ul: 'mt-4 gap-3', card: 'w-[80vw] max-w-[330px] h-[430px] rounded-[20px] p-6', speed: 'text-[22px]', price: 'text-[30px]', note: 'text-[13px]', small: 'text-[13px]' }
+    : { h2: 'text-[20px] lg:text-[25px] leading-snug tracking-[-0.01em]', ul: 'mt-5 lg:mt-7 gap-3 lg:gap-5', card: 'w-[80vw] max-w-[330px] lg:w-[372px] lg:max-w-none h-[430px] lg:h-[480px] rounded-[24px] p-6 lg:p-7', speed: 'text-[22px] lg:text-[24px]', price: 'text-[31px] lg:text-[34px]', note: 'text-[12px]', small: 'text-[11px]' };
   return (
     <section data-testid="pick-shelf">
-      <h2 className="text-[20px] lg:text-[25px] font-bold leading-snug tracking-[-0.01em]">
+      <h2 className={`font-bold ${z.h2}`}>
         <span className="text-[var(--l-text,#191f28)]">상황별 추천.</span>{' '}
         <span className="text-[var(--l-muted-2,#8b95a1)]">비교는 저희가 끝냈어요.</span>
       </h2>
 
       <ul
         ref={ref}
-        className="mt-5 lg:mt-7 flex gap-3 lg:gap-5 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-6 px-6 scroll-px-6 py-2"
+        className={`${z.ul} flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-6 px-6 scroll-px-6 py-2`}
       >
         {picks.map((p, i) => {
           const lead = i === 0;
@@ -58,10 +63,10 @@ export default function RecommendShelf({ picks, arrows = 'desktop' }: { picks: I
             <li
               key={p.key}
               data-testid="pick-card"
-              className={`snap-start shrink-0 w-[80vw] max-w-[330px] lg:w-[372px] lg:max-w-none h-[430px] lg:h-[480px] rounded-[24px] p-6 lg:p-7 flex flex-col transition-transform duration-300 lg:hover:scale-[1.012] ${tone.card}`}
+              className={`snap-start shrink-0 ${z.card} flex flex-col transition-transform duration-300 lg:hover:scale-[1.012] ${tone.card}`}
             >
-              <p className={`text-[12px] font-semibold ${tone.dim}`}>{p.eyebrow}</p>
-              <p className="mt-1.5 text-[22px] lg:text-[24px] font-bold leading-tight">
+              <p className={`${z.note} font-semibold ${tone.dim}`}>{p.eyebrow}</p>
+              <p className={`mt-1.5 ${z.speed} font-bold leading-tight`}>
                 {p.product.speed}
                 {p.product.addon_type === 'tv' ? ' + TV' : ' 인터넷만'}
               </p>
@@ -76,16 +81,16 @@ export default function RecommendShelf({ picks, arrows = 'desktop' }: { picks: I
                     className={`h-6 w-auto max-w-[96px] ${lead ? '[filter:brightness(0)_invert(1)] !text-white' : ''}`}
                   />
                 </span>
-                <p className={`mt-2 text-[12px] font-medium ${tone.dim}`}>{p.reason}</p>
-                <p className={`mt-5 text-[11px] ${tone.dim}`}>{eff != null ? '사은품 반영 체감가' : '월 요금'}</p>
-                <p className="mt-0.5 text-[31px] lg:text-[34px] font-bold tabular-nums leading-none tracking-[-0.02em]" data-testid="pick-price">
+                <p className={`mt-2 ${z.note} font-medium ${tone.dim}`}>{p.reason}</p>
+                <p className={`mt-5 ${z.small} ${tone.dim}`}>{eff != null ? '사은품 반영 체감가' : '월 요금'}</p>
+                <p className={`mt-0.5 ${z.price} font-bold tabular-nums leading-none tracking-[-0.02em]`} data-testid="pick-price">
                   월 {(eff ?? p.product.monthly_fee).toLocaleString()}원
                 </p>
-                <p className={`mt-2.5 text-[12px] tabular-nums ${tone.dim}`}>
+                <p className={`mt-2.5 ${z.note} tabular-nums ${tone.dim}`}>
                   {addonLabel(p.product)} · 실제 월 {p.product.monthly_fee.toLocaleString()}원
                 </p>
                 <p className="mt-2 text-[15px] font-bold tabular-nums" data-testid="pick-gift">
-                  <span className={`mr-1.5 text-[12px] font-medium ${tone.dim}`}>사은품</span>
+                  <span className={`mr-1.5 ${z.note} font-medium ${tone.dim}`}>사은품</span>
                   {giftLabel(p.product)}
                 </p>
 
