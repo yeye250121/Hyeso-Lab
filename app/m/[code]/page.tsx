@@ -2,6 +2,8 @@ import { redirect } from 'next/navigation'
 import { getSupabaseAdmin } from '@/lib/supabase-admin'
 import PartnerLanding, { type LandingService, type GiftCase } from '@/components/landing/PartnerLanding'
 import { maskName } from '@/lib/admin/mask'
+import { getCarriers, getInternetProducts } from '@/lib/internetApi'
+import { buildPicks } from '@/lib/internetPicks'
 
 // 파트너 전용 유입 랜딩. /m/<구성원 코드>
 // 블로그·SNS 글 → 여기 → 번호 하나만 받는 1차 여과 페이지. 코드는 미들웨어가 쿠키(hl_m)에 남기고,
@@ -90,6 +92,10 @@ export default async function PartnerLandingPage({ params, searchParams }: { par
   const sampleCases = cases.length < 4
 
   // 방문 기록(파트너 홈 퍼널). 파트너 본인이 미리보기로 여는 건 제외
+  // 상황별 추천 카드(인터넷 탭과 같은 데이터·같은 기준)
+  const [pickCarriers, pickProducts] = await Promise.all([getCarriers(), getInternetProducts()])
+  const picks = buildPicks(pickCarriers.filter((c) => !c.business_only), pickProducts)
+
   const preview = Array.isArray(searchParams?.preview) ? searchParams?.preview[0] : searchParams?.preview
   if (!preview) await db.from('landing_views').insert({ marketer_code: partner.unique_code, service })
 
@@ -104,6 +110,7 @@ export default async function PartnerLandingPage({ params, searchParams }: { par
       carriers={carriers}
       catalog={{ brands, categories, productCount }}
       cases={sampleCases ? SAMPLE_CASES : cases.slice(0, 10)}
+      picks={picks}
       />
     </>
   )

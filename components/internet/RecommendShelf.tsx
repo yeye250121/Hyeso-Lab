@@ -10,7 +10,9 @@ import CarrierLogo from './CarrierLogo';
 // 인터넷 메인의 상황별 추천 선반. 카드를 가로로 넘겨 본다.
 // 첫 카드는 본문 왼쪽 선에 맞추고, 오른쪽은 본문 여백(px-6)을 넘어 페이지 틀 끝까지 흘려 다음 카드가 걸쳐 보이게 한다.
 // 데스크톱은 아래 화살표로, 모바일은 손가락으로 넘긴다(스냅).
-export default function RecommendShelf({ picks }: { picks: InternetPick[] }) {
+// 파트너 랜딩(/m/코드)에도 같은 선반을 쓴다. 거기는 다크 모드가 있어서 색을 --l-* 변수(폴백 = 여기 원래 색)로 쓴다.
+// arrows='always' 는 화면 폭과 관계없이 화살표를 보여준다(랜딩은 데스크톱에서도 480px 한 단이라 손가락으로 못 넘긴다).
+export default function RecommendShelf({ picks, arrows = 'desktop' }: { picks: InternetPick[]; arrows?: 'desktop' | 'always' }) {
   const ref = useRef<HTMLUListElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
 
@@ -38,8 +40,8 @@ export default function RecommendShelf({ picks }: { picks: InternetPick[] }) {
   return (
     <section data-testid="pick-shelf">
       <h2 className="text-[20px] lg:text-[25px] font-bold leading-snug tracking-[-0.01em]">
-        <span className="text-[#191f28]">상황별 추천.</span>{' '}
-        <span className="text-[#8b95a1]">비교는 저희가 끝냈어요.</span>
+        <span className="text-[var(--l-text,#191f28)]">상황별 추천.</span>{' '}
+        <span className="text-[var(--l-muted-2,#8b95a1)]">비교는 저희가 끝냈어요.</span>
       </h2>
 
       <ul
@@ -50,8 +52,8 @@ export default function RecommendShelf({ picks }: { picks: InternetPick[] }) {
           const lead = i === 0;
           const eff = effectiveFee(p.product);
           const tone = lead
-            ? { card: 'bg-[#191f28] text-white', dim: 'text-white/60', line: 'border-white/15', link: 'text-white/80 hover:text-white' }
-            : { card: 'bg-[#f4f5f7] text-[#191f28]', dim: 'text-[#6b7684]', line: 'border-[#e5e8eb]', link: 'text-[#4e5968] hover:text-[#191f28]' };
+            ? { card: 'bg-[var(--l-lead,#191f28)] text-white', dim: 'text-white/60', line: 'border-white/15', link: 'text-white/80 hover:text-white' }
+            : { card: 'bg-[var(--l-sub,#f4f5f7)] text-[var(--l-text,#191f28)]', dim: 'text-[var(--l-muted,#6b7684)]', line: 'border-[var(--l-line,#e5e8eb)]', link: 'text-[var(--l-text-3,#4e5968)] hover:text-[var(--l-text,#191f28)]' };
           return (
             <li
               key={p.key}
@@ -67,11 +69,13 @@ export default function RecommendShelf({ picks }: { picks: InternetPick[] }) {
 
               <div className="mt-auto">
                 {/* 로고는 배경 없이 그대로 얹는다. 어두운 카드에서는 흰색 단색으로 바꿔 보이게 한다 */}
-                <CarrierLogo
-                  src={p.carrier.logo_url}
-                  name={p.carrier.name}
-                  className={`h-6 w-auto max-w-[96px] ${lead ? '[filter:brightness(0)_invert(1)] !text-white' : ''}`}
-                />
+                <span data-pick-logo className="block">
+                  <CarrierLogo
+                    src={p.carrier.logo_url}
+                    name={p.carrier.name}
+                    className={`h-6 w-auto max-w-[96px] ${lead ? '[filter:brightness(0)_invert(1)] !text-white' : ''}`}
+                  />
+                </span>
                 <p className={`mt-2 text-[12px] font-medium ${tone.dim}`}>{p.reason}</p>
                 <p className={`mt-5 text-[11px] ${tone.dim}`}>{eff != null ? '사은품 반영 체감가' : '월 요금'}</p>
                 <p className="mt-0.5 text-[31px] lg:text-[34px] font-bold tabular-nums leading-none tracking-[-0.02em]" data-testid="pick-price">
@@ -93,7 +97,7 @@ export default function RecommendShelf({ picks }: { picks: InternetPick[] }) {
                     href={`/internet/application?product=${p.product.id}`}
                     data-testid="pick-apply"
                     className={`inline-flex items-center justify-center h-10 px-5 rounded-full text-[13px] font-bold transition-colors ${
-                      lead ? 'bg-[var(--action-primary)] text-white hover:bg-[var(--action-primary-hover)]' : 'bg-[#191f28] text-white hover:bg-[#333d4b]'
+                      lead ? 'bg-[var(--action-primary)] text-white hover:bg-[var(--action-primary-hover)]' : 'bg-[var(--l-text,#191f28)] text-[var(--l-card,#ffffff)] hover:opacity-85'
                     }`}
                   >
                     신청하기
@@ -105,7 +109,7 @@ export default function RecommendShelf({ picks }: { picks: InternetPick[] }) {
         })}
       </ul>
 
-      <div className="hidden lg:flex justify-end gap-3 mt-4">
+      <div className={`${arrows === 'always' ? 'flex' : 'hidden lg:flex'} justify-end gap-3 mt-4`}>
         {([[-1, ChevronLeft, edge.start, '이전'], [1, ChevronRight, edge.end, '다음']] as const).map(([dir, Icon, off, label]) => (
           <button
             key={label}
@@ -114,7 +118,7 @@ export default function RecommendShelf({ picks }: { picks: InternetPick[] }) {
             disabled={off}
             aria-label={`${label} 추천`}
             data-testid={`pick-${dir === 1 ? 'next' : 'prev'}`}
-            className="flex items-center justify-center w-9 h-9 rounded-full bg-[#e8ebed] text-[#4e5968] transition-colors hover:bg-[#d9dde1] disabled:opacity-40 disabled:hover:bg-[#e8ebed]"
+            className="flex items-center justify-center w-9 h-9 rounded-full bg-[var(--l-sub,#e8ebed)] text-[var(--l-text-3,#4e5968)] transition-colors hover:bg-[var(--l-sub-hover,#d9dde1)] disabled:opacity-40 disabled:hover:bg-[var(--l-sub,#e8ebed)]"
           >
             <Icon className="w-5 h-5" strokeWidth={2.4} />
           </button>

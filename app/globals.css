@@ -600,6 +600,7 @@ html[data-landing-theme='dark'] .landing-root {
   --l-soft: #1f1f24;
   --l-sub: #26262c;
   --l-sub-hover: #30303a;
+  --l-lead: #34343d;
   --l-pink-soft: #3a1f2a;
   --l-pink-mid: #6b3246;
   --l-line: #2e2e36;
@@ -614,11 +615,13 @@ html[data-landing-theme='dark'] .landing-root {
 /* 라이트로 명시하면(시스템은 다크여도) 변수를 비워 폴백(라이트)으로 */
 .landing-root[data-theme='light'] {
   color-scheme: light;
-  --l-outer: initial; --l-card: initial; --l-soft: initial; --l-sub: initial; --l-sub-hover: initial;
+  --l-outer: initial; --l-card: initial; --l-soft: initial; --l-sub: initial; --l-sub-hover: initial; --l-lead: initial;
   --l-pink-soft: initial; --l-pink-mid: initial; --l-line: initial; --l-line-strong: initial; --l-faint: initial;
   --l-text: initial; --l-text-2: initial; --l-text-3: initial; --l-muted: initial; --l-muted-2: initial;
 }
 /* 워드마크 로고: 라이트/다크용 이미지를 둘 다 두고 테마에 따라 하나만 보인다(첫 페인트부터 맞음) */
+/* 추천 선반의 통신사 로고: 다크에서는 흰 단색으로 */
+.landing-root[data-theme='dark'] [data-pick-logo] img, html[data-landing-theme='dark'] .landing-root [data-pick-logo] img { filter: brightness(0) invert(1); }
 .landing-root .l-dark { display: none; }
 .landing-root[data-theme='dark'] .l-light, html[data-landing-theme='dark'] .landing-root .l-light { display: none; }
 .landing-root[data-theme='dark'] .l-dark, html[data-landing-theme='dark'] .landing-root .l-dark { display: block; }

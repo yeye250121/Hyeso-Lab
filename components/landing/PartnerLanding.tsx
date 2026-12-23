@@ -11,8 +11,10 @@ import Footer from '@/components/shared/Footer'
 import { pushMyLead } from '@/components/shared/localActivity'
 import { trackEvent } from '@/lib/analytics'
 import CaseMarquee from '@/components/home/CaseMarquee'
+import RecommendShelf from '@/components/internet/RecommendShelf'
+import type { InternetPick } from '@/lib/internetPicks'
 
-// 파트너 랜딩. 약속 한 줄(차액 120% 보상) → 번호 폼 → 왜 가능한가(광고비 0) → 사은품 표 → 절차 → 조건 → 공통 푸터.
+// 파트너 랜딩. 약속 한 줄(차액 120% 보상) → 상황별 추천 선반 → 번호 폼 → 왜 가능한가(광고비 0) → 사은품 표 → 절차 → 조건 → 공통 푸터.
 // 데스크톱에서도 모바일 폭(480px) 한 컬럼으로 보여준다. 추천인은 코드로만 잡고 화면엔 안 보인다.
 // 토스식: 흰/연회색 섹션을 번갈아 쓰고, 큰 숫자는 120% 하나, 분홍 CTA 하나. 글자는 작고 무게는 가볍게.
 export type LandingService = 'internet' | 'electronics'
@@ -41,6 +43,7 @@ export default function PartnerLanding({
   carriers,
   catalog,
   cases,
+  picks,
 }: {
   code: string
   initialService: LandingService | null
@@ -48,6 +51,7 @@ export default function PartnerLanding({
   carriers: Carrier[]
   catalog: Catalog
   cases: GiftCase[]
+  picks: InternetPick[]
 }) {
   const [service, setService] = useState<LandingService | null>(initialService)
   const [existing, setExisting] = useState<'new' | 'existing' | null>(null)
@@ -189,22 +193,12 @@ export default function PartnerLanding({
         <p className="mt-3 text-[12px] text-[var(--l-faint,#b0b8c1)]">동일 상품 · 약정 · 관리 조건 기준</p>
       </section>
 
-      {/* 왜 가능한가: 광고 모델을 쓰지 않는다 (연회색 섹션) */}
-      <section className="bg-[var(--l-soft,#f9fafb)] px-6 py-16" data-testid="landing-why">
-        <p className="text-[12px] font-medium text-[var(--action-primary)]">어떻게 가능할까요?</p>
-        <h2 className="mt-1.5 text-[22px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--l-text,#191f28)]">
-          광고 모델을 쓰지 않아요.
-        </h2>
-        <p className="mt-3 text-[14px] leading-relaxed text-[var(--l-muted,#6b7684)]">
-          광고에 쓸 돈을 <span className="text-[var(--l-text-2,#333d4b)] font-medium">전부 고객에게</span> 돌려드려요.
-          <br />
-          그래서 더 드릴 수 있어요.
-        </p>
-
-        <CompareChart />
-
-        <p className="mt-5 text-[12px] text-[var(--l-muted-2,#8b95a1)]">월 요금은 어디나 같아요. 다른 건 사은품뿐.</p>
-      </section>
+      {/* 상황별 추천: 인터넷 탭의 추천 선반을 그대로 쓴다. 카드에서 바로 비교·신청으로 간다(파트너 코드는 쿠키 hl_m 으로 이어진다) */}
+      {picks.length > 0 && (
+        <section className="bg-[var(--l-soft,#f9fafb)] px-6 py-14 overflow-hidden" data-testid="landing-picks">
+          <RecommendShelf picks={picks} arrows="always" />
+        </section>
+      )}
 
       {/* 폼 */}
       <section ref={formRef} id="form" className="px-6 py-16 scroll-mt-10" data-testid="landing-form">
@@ -293,6 +287,23 @@ export default function PartnerLanding({
       </section>
 
       {/* 사은품 표 (연회색 섹션, 금액은 보일 때 뿅) */}
+      {/* 왜 가능한가: 광고 모델을 쓰지 않는다 (연회색 섹션) */}
+      <section className="bg-[var(--l-soft,#f9fafb)] px-6 py-16" data-testid="landing-why">
+        <p className="text-[12px] font-medium text-[var(--action-primary)]">어떻게 가능할까요?</p>
+        <h2 className="mt-1.5 text-[22px] leading-[1.35] font-semibold tracking-[-0.02em] text-[var(--l-text,#191f28)]">
+          광고 모델을 쓰지 않아요.
+        </h2>
+        <p className="mt-3 text-[14px] leading-relaxed text-[var(--l-muted,#6b7684)]">
+          광고에 쓸 돈을 <span className="text-[var(--l-text-2,#333d4b)] font-medium">전부 고객에게</span> 돌려드려요.
+          <br />
+          그래서 더 드릴 수 있어요.
+        </p>
+
+        <CompareChart />
+
+        <p className="mt-5 text-[12px] text-[var(--l-muted-2,#8b95a1)]">월 요금은 어디나 같아요. 다른 건 사은품뿐.</p>
+      </section>
+
       {carriers.length > 0 && <GiftTable carriers={carriers} />}
 
       {/* 렌탈 가능한 가전 */}
